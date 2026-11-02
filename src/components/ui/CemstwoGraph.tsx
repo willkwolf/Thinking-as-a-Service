@@ -165,6 +165,34 @@ export function CemstwoGraph() {
   return (
     <Reveal delay={0.15}>
       <div className="cemstwo-section panel">
+        {/* Telemetry HUD Bar inspired by Option Peppermint */}
+        <div className="cemstwo-telemetry-hud" role="status" aria-label="Telemetría de Red Sistémica CEMSTWO">
+          <div className="cemstwo-telemetry-hud__item">
+            <span className="cemstwo-telemetry-hud__label">
+              {locale === 'es' ? 'ÍNDICE DE COHERENCIA' : 'COHERENCE INDEX'}
+            </span>
+            <strong className="cemstwo-telemetry-hud__value">94.2% [EQUILIBRIUM]</strong>
+          </div>
+          <div className="cemstwo-telemetry-hud__item">
+            <span className="cemstwo-telemetry-hud__label">
+              {locale === 'es' ? 'DERIVA DE ENTROPÍA' : 'ENTROPY DRIFT'}
+            </span>
+            <strong className="cemstwo-telemetry-hud__value">-0.18 Δ [ESTABLE]</strong>
+          </div>
+          <div className="cemstwo-telemetry-hud__item">
+            <span className="cemstwo-telemetry-hud__label">
+              {locale === 'es' ? 'ATRACTORES ACTIVOS' : 'ACTIVE ATTRACTORS'}
+            </span>
+            <strong className="cemstwo-telemetry-hud__value">7/7 DIMENSIONES</strong>
+          </div>
+          <div className="cemstwo-telemetry-hud__item">
+            <span className="cemstwo-telemetry-hud__label">
+              {locale === 'es' ? 'NÚCLEO ONTOLÓGICO' : 'ONTOLOGICAL KERNEL'}
+            </span>
+            <strong className="cemstwo-telemetry-hud__value">ISO 30401 COMPLIANT</strong>
+          </div>
+        </div>
+
         <div className="cemstwo-grid">
           {/* Left Column: Interactive D3 Graph */}
           <div className="cemstwo-graph__visualization">

@@ -1,0 +1,188 @@
+/* Agent Terminal - Inspired by morluto/rea & Option Peppermint Telemetry */
+.agent-terminal {
+  background: #0e1110;
+  color: #d1d5db;
+  border-radius: 6px;
+  border: 1px solid rgba(22, 60, 38, 0.35);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.agent-terminal:focus-within {
+  border-color: var(--blueprint, #b08d3e);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(176, 141, 62, 0.3);
+}
+
+.agent-terminal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 1rem;
+  background: #141816;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.agent-terminal__dots {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.agent-terminal__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.agent-terminal__dot--red { background: #ff5f56; }
+.agent-terminal__dot--yellow { background: #ffbd2e; }
+.agent-terminal__dot--green { background: #27c93f; }
+
+.agent-terminal__title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #9ca3af;
+  text-transform: uppercase;
+}
+
+.agent-terminal__status {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  color: #34d399;
+}
+
+.agent-terminal__status-pulse {
+  width: 6px;
+  height: 6px;
+  background: #34d399;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #34d399;
+  animation: terminalPulse 2s infinite ease-in-out;
+}
+
+@keyframes terminalPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.agent-terminal__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: #121514;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.agent-terminal__cmd-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #9ca3af;
+  font-family: inherit;
+  font-size: 0.76rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.agent-terminal__cmd-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f3f4f6;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.agent-terminal__cmd-btn--active {
+  background: rgba(176, 141, 62, 0.18);
+  border-color: #b08d3e;
+  color: #f59e0b;
+}
+
+.agent-terminal__body {
+  padding: 1.25rem 1.25rem 1.5rem;
+  min-height: 220px;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.agent-terminal__line {
+  margin: 0.25rem 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.agent-terminal__prompt {
+  color: #b08d3e;
+  user-select: none;
+  font-weight: 700;
+}
+
+.agent-terminal__cmd-text {
+  color: #f9fafb;
+  font-weight: 600;
+}
+
+.agent-terminal__output {
+  margin-top: 0.85rem;
+  color: #d1d5db;
+}
+
+.agent-terminal__output-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.2rem 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.07);
+}
+
+.agent-terminal__metric-label {
+  color: #9ca3af;
+}
+
+.agent-terminal__metric-value {
+  font-weight: 600;
+}
+
+.agent-terminal__metric-value--good { color: #34d399; }
+.agent-terminal__metric-value--warn { color: #fbbf24; }
+.agent-terminal__metric-value--danger { color: #f87171; }
+
+.agent-terminal__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background: #141816;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.72rem;
+  color: #6b7280;
+}
+
+.agent-terminal__copy-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #9ca3af;
+  padding: 0.2rem 0.6rem;
+  border-radius: 3px;
+  font-size: 0.7rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.agent-terminal__copy-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f3f4f6;
+  border-color: rgba(255, 255, 255, 0.3);
+}

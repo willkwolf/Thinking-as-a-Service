@@ -2,12 +2,60 @@ import { useState, useCallback } from 'react';
 import { useI18n } from '../../hooks/useI18n';
 import './PlaybookCards.css';
 
+const PAPERMIND_DATA_ES = [
+  {
+    action: 'Auditar licencias y silos antes de autorizar nuevo gasto en copilotos de IA.',
+    ref: 'MIT/BCG 2024 (74% estancamiento) · Warwick/GSI (10.2% drenaje de EBITDA).',
+    backburner: 'Suspender despliegue de agentes autónomos hasta tener mapa de decisiones.',
+  },
+  {
+    action: 'Cartografiar la red real de decisiones y dependencias invisibles en Kumu.',
+    ref: 'Topología CEMSTWO (7 dimensiones) · Ciencia de redes complejas.',
+    backburner: 'Diferir reestructuraciones de organigramas tradicionales de RRHH.',
+  },
+  {
+    action: 'Podar interfaces operacionales redundantes y cancelar iniciativas zombis.',
+    ref: 'Hackman 2002 · Bain Decision Latency Benchmark · Poda matemática.',
+    backburner: 'Bloquear comités consultivos de más de 5 personas para acelerar ejecución.',
+  },
+  {
+    action: 'Desplegar sprint de ~14 días y transferir activos ontológicos según ISO 30401.',
+    ref: 'Estándar ISO 30401 Knowledge Management · Retainer Forward Deployed Engineer.',
+    backburner: 'Evitar contratos abiertos de horas de consultoría sin entregables cerrados.',
+  },
+];
+
+const PAPERMIND_DATA_EN = [
+  {
+    action: 'Audit licenses and silos before committing capital to enterprise copilots.',
+    ref: 'MIT/BCG 2024 (74% stall rate) · Warwick/GSI (10.2% annual EBITDA drain).',
+    backburner: 'Suspend autonomous agent rollouts until decision topology is stabilized.',
+  },
+  {
+    action: 'Map the real informal decision network and hidden interdependencies in Kumu.',
+    ref: 'CEMSTWO 7-D Topology · Complex adaptive network science.',
+    backburner: 'Defer HR departmental org-chart reshuffling exercises.',
+  },
+  {
+    action: 'Prune redundant operational interfaces and terminate zombie initiatives.',
+    ref: 'Hackman 2002 · Bain Decision Latency Benchmark · Mathematical pruning.',
+    backburner: 'Reject advisory committees exceeding 5 members to preserve velocity.',
+  },
+  {
+    action: 'Execute ~14-day sprint and institutionalize ISO 30401 knowledge assets.',
+    ref: 'ISO 30401 Knowledge Management Standard · Forward Deployed Engineer Retainer.',
+    backburner: 'Reject open-ended time-and-materials consulting agreements without artifacts.',
+  },
+];
+
 export function PlaybookCards() {
-  const { content } = useI18n();
+  const { content, locale } = useI18n();
   const { playbook } = content;
   const [activeIndex, setActiveIndex] = useState(0);
   const [viewMode, setViewMode] = useState<'step' | 'grid'>('step');
   const total = playbook.items.length;
+
+  const papermindData = locale === 'es' ? PAPERMIND_DATA_ES : PAPERMIND_DATA_EN;
 
   const nextStep = useCallback(() => {
     setActiveIndex((prev) => (prev + 1) % total);
@@ -33,6 +81,35 @@ export function PlaybookCards() {
     }
   };
 
+  const renderPapermindBox = (idx: number) => {
+    const item = papermindData[idx] || papermindData[0];
+    return (
+      <div className="playbook-papermind" role="group" aria-label="Artefacto Action PaperMind (ISO 30401)">
+        <div className="papermind-col">
+          <span className="papermind-col__badge papermind-col__badge--action">
+            {locale === 'es' ? '⚡ PASO DE ACCIÓN' : '⚡ ACTION STEP'}
+          </span>
+          <strong className="papermind-col__title">{locale === 'es' ? 'Verbo Rector' : 'Active Verb'}</strong>
+          <p className="papermind-col__desc">{item.action}</p>
+        </div>
+        <div className="papermind-col">
+          <span className="papermind-col__badge papermind-col__badge--ref">
+            {locale === 'es' ? '📖 REFERENCIA' : '📖 REFERENCE'}
+          </span>
+          <strong className="papermind-col__title">{locale === 'es' ? 'Respaldo Normativo' : 'Normative Citation'}</strong>
+          <p className="papermind-col__desc">{item.ref}</p>
+        </div>
+        <div className="papermind-col">
+          <span className="papermind-col__badge papermind-col__badge--backburner">
+            {locale === 'es' ? '⏳ EN RESERVA' : '⏳ BACKBURNER'}
+          </span>
+          <strong className="papermind-col__title">{locale === 'es' ? 'Freno de Alcance' : 'Scope Guard'}</strong>
+          <p className="papermind-col__desc">{item.backburner}</p>
+        </div>
+      </div>
+    );
+  };
+
   const ctaHref = `${playbook.whatsappBase}?text=${encodeURIComponent(playbook.ctaMessage)}`;
 
   return (
@@ -56,10 +133,10 @@ export function PlaybookCards() {
             >
               <span className="playbook-step-btn__num">0{idx + 1}</span>
               <span className="playbook-step-btn__label">
-                {idx === 0 && 'Filtro'}
-                {idx === 1 && 'Estructura'}
-                {idx === 2 && 'Playbook'}
-                {idx === 3 && 'Fases'}
+                {idx === 0 && (locale === 'es' ? 'Filtro' : 'Filter')}
+                {idx === 1 && (locale === 'es' ? 'Estructura' : 'Structure')}
+                {idx === 2 && (locale === 'es' ? 'Playbook' : 'Playbook')}
+                {idx === 3 && (locale === 'es' ? 'Fases' : 'Phases')}
               </span>
             </button>
           ))}
@@ -72,7 +149,7 @@ export function PlaybookCards() {
             onClick={() => setViewMode('step')}
             aria-label="Ver paso a paso"
           >
-            Secuencia
+            {locale === 'es' ? 'Secuencia' : 'Sequence'}
           </button>
           <button
             type="button"
@@ -80,7 +157,7 @@ export function PlaybookCards() {
             onClick={() => setViewMode('grid')}
             aria-label="Ver todos los pasos"
           >
-            Ver todos
+            {locale === 'es' ? 'Ver todos' : 'View all'}
           </button>
         </div>
       </div>
@@ -103,7 +180,9 @@ export function PlaybookCards() {
               <div className="playbook-card__header">
                 <span className="playbook-card__index">0{activeIndex + 1}</span>
                 <div className="playbook-card__title-group">
-                  <span className="playbook-card__badge">Paso 0{activeIndex + 1} de 0{total}</span>
+                  <span className="playbook-card__badge">
+                    {locale === 'es' ? `Paso 0${activeIndex + 1} de 0${total}` : `Step 0${activeIndex + 1} of 0${total}`}
+                  </span>
                   <h3>{playbook.items[activeIndex].title}</h3>
                 </div>
               </div>
@@ -121,6 +200,9 @@ export function PlaybookCards() {
                     ))}
                   </div>
                 )}
+
+                {/* Action PaperMind Tripartite Container */}
+                {renderPapermindBox(activeIndex)}
               </div>
 
               {/* Carousel Controls */}
@@ -134,7 +216,7 @@ export function PlaybookCards() {
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M15 18l-6-6 6-6" />
                   </svg>
-                  <span>Anterior</span>
+                  <span>{locale === 'es' ? 'Anterior' : 'Previous'}</span>
                 </button>
 
                 <div className="playbook-carousel__dots" aria-hidden="true">
@@ -153,7 +235,7 @@ export function PlaybookCards() {
                   onClick={nextStep}
                   aria-label="Paso siguiente"
                 >
-                  <span>Siguiente</span>
+                  <span>{locale === 'es' ? 'Siguiente' : 'Next'}</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M9 18l6-6-6-6" />
                   </svg>
@@ -185,6 +267,7 @@ export function PlaybookCards() {
                     ))}
                   </div>
                 )}
+                {renderPapermindBox(i)}
               </div>
             </article>
           ))}
@@ -200,4 +283,3 @@ export function PlaybookCards() {
     </div>
   );
 }
-
