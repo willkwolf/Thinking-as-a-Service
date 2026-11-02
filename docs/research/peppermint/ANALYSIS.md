@@ -1,0 +1,74 @@
+# Reverse Engineering Analysis: Option Peppermint (Axiom Research)
+
+- **URL:** `https://axiom.peppermint.id/`
+- **Title:** Axiom Research
+- **Meta Description:** Institute for the study of intelligence as a physical phenomenon
+- **Desktop Screenshot:** `..\..\design-references\peppermint\peppermint_desktop_full.png`
+- **Mobile Screenshot:** `..\..\design-references\peppermint\peppermint_mobile_full.png`
+
+## 1. Typography Hierarchy
+- `ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"`
+- `"Space Mono", "Space Mono Fallback"`
+- `"Funnel Display", "Funnel Display Fallback"`
+
+### Headings Sample
+- **H3**: "Field Coherence 
+in Cognitive Drift" (Font: `"Funnel Display", "Funnel Display Fallback"`, Size: `40px`, Weight: `400`)
+- **H3**: "Attractor Formation 
+in Abstract Reasoning" (Font: `"Funnel Display", "Funnel Display Fallback"`, Size: `40px`, Weight: `400`)
+- **H3**: "Bifurcation Points 
+in Decision Systems" (Font: `"Funnel Display", "Funnel Display Fallback"`, Size: `40px`, Weight: `400`)
+- **H1**: "AxiomResearch" (Font: `"Funnel Display", "Funnel Display Fallback"`, Size: `164px`, Weight: `500`)
+- **H2**: "We stopped designinginterfaces that explain." (Font: `"Funnel Display", "Funnel Display Fallback"`, Size: `48px`, Weight: `400`)
+- **H2**: "We do not build systems." (Font: `"Funnel Display", "Funnel Display Fallback"`, Size: `48px`, Weight: `400`)
+- **H2**: "" (Font: `"Space Mono", "Space Mono Fallback"`, Size: `16px`, Weight: `400`)
+- **H3**: "Field Coherence 
+in Cognitive Drift" (Font: `"Funnel Display", "Funnel Display Fallback"`, Size: `40px`, Weight: `400`)
+- **H3**: "Attractor Formation 
+in Abstract Reasoning" (Font: `"Funnel Display", "Funnel Display Fallback"`, Size: `40px`, Weight: `400`)
+- **H3**: "Bifurcation Points 
+in Decision Systems" (Font: `"Funnel Display", "Funnel Display Fallback"`, Size: `40px`, Weight: `400`)
+- **H2**: "The emergence of intelligence appearsdependent on unstable environmentalconditions." (Font: `"Funnel Display", "Funnel Display Fallback"`, Size: `40px`, Weight: `400`)
+- **H3**: "FieldDensity" (Font: `"Funnel Display", "Funnel Display Fallback"`, Size: `48px`, Weight: `400`)
+- **H3**: "SignalLatency" (Font: `"Funnel Display", "Funnel Display Fallback"`, Size: `48px`, Weight: `400`)
+- **H3**: "CriticalThreshold" (Font: `"Funnel Display", "Funnel Display Fallback"`, Size: `48px`, Weight: `400`)
+- **H2**: "Intelligence is not something we build.It is something we encounter." (Font: `"Funnel Display", "Funnel Display Fallback"`, Size: `40px`, Weight: `400`)
+- **H2**: "AxiomResearch" (Font: `"Funnel Display", "Funnel Display Fallback"`, Size: `120px`, Weight: `500`)
+
+## 2. Palette & Design Tokens
+### Text Colors
+- `rgb(0, 0, 0)`
+- `rgb(255, 255, 255)`
+- `rgba(0, 0, 0, 0)`
+- `rgb(12, 12, 13)`
+- `oklab(0.999994 0.0000455677 0.0000200868 / 0.6)`
+
+### Backgrounds
+- `rgb(12, 12, 13)`
+- `rgb(218, 132, 10)`
+- `rgb(255, 255, 255)`
+- `rgb(242, 242, 242)`
+- `rgba(255, 255, 255, 0.1)`
+
+## 3. Visual & Interactive Engines
+- **Canvases / WebGL:** 1
+  - Canvas `block block w-full h-full` (WebGL: False, Dimensions: 1440x900)
+- **SVGs detected:** 0
+- **Smooth Scroll / Lenis:** True
+- **Parallax / Dynamic Transforms:** True
+- **Total Scroll Height:** 7361px (Viewport: 900px)
+
+## 4. Key Page Sections
+- `<header>` ID: `#` Class: `.px-[40px] max-sm:px-[20px] pt-[30px]` (Height: 73.171875px, Pos: static)
+- `<nav>` ID: `#` Class: `.flex flex-col font-mono text-[12px] leading-[1.2] uppercase w-[80px] max-md:ml-[151px]` (Height: 43.171875px, Pos: static)
+- `<div>` ID: `#scale-outer` Class: `.` (Height: 7361px, Pos: static)
+- `<div>` ID: `#scale-inner` Class: `.` (Height: 7361.15625px, Pos: static)
+- `<main>` ID: `#` Class: `.relative z-[1]` (Height: 7361.15625px, Pos: relative)
+- `<section>` ID: `#` Class: `.relative h-[900px] max-lg:h-[768px] max-md:h-[950px] max-sm:h-[730px] w-full overflow-hidden px-[40px] max-sm:px-[20px] pt-[30px] max-md:pb-[40px] max-sm:pb-[60px] flex flex-col gap-[260px] max-lg:gap-[240px] max-md:gap-0 max-md:justify-between` (Height: 900px, Pos: relative)
+- `<section>` ID: `#statement` Class: `.relative h-[800px] max-md:h-[1024px] max-sm:h-[812px] w-full overflow-hidden flex items-center justify-end px-[40px] max-sm:px-[20px] py-[100px] max-md:items-end max-md:pb-[60px] max-sm:py-[60px]` (Height: 800px, Pos: relative)
+- `<section>` ID: `#about` Class: `.relative h-[800px] max-md:h-[1024px] max-sm:h-[812px] w-full overflow-hidden flex flex-col items-start justify-center max-md:justify-end px-[40px] max-sm:px-[20px] max-md:pb-[60px]` (Height: 800px, Pos: relative)
+- `<div>` ID: `#archive` Class: `.` (Height: 3200px, Pos: static)
+- `<section>` ID: `#models` Class: `.bg-[#f2f2f2] relative z-[10] flex flex-col gap-[180px] max-md:gap-[60px] max-sm:gap-[140px] -mt-[800px] max-md:mt-0 pt-[120px] pb-[160px]` (Height: 1280.15625px, Pos: relative)
+- `<section>` ID: `#manifesto` Class: `.border-b border-white/[0.16] px-[40px] max-sm:px-[20px] py-[140px] max-md:py-[80px]` (Height: 521px, Pos: static)
+- `<footer>` ID: `#contact` Class: `.h-[660px] max-md:h-auto flex flex-col justify-between px-[40px] max-sm:px-[20px] pt-[80px] max-sm:pt-[60px] pb-[30px]` (Height: 660px, Pos: static)
+- `<script>` ID: `#_R_` Class: `.` (Height: 0px, Pos: static)

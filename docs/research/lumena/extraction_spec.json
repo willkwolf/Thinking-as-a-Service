@@ -1,0 +1,883 @@
+{
+  "title": "",
+  "metaDescription": "Leadership Advisory for Executives and Boards. Lumena Partners helps executives unlock sustainable performance through strategic clarity and intentional design.",
+  "colors": [
+    "rgb(0, 0, 0)",
+    "rgb(29, 29, 29)",
+    "rgb(255, 244, 176)",
+    "rgb(112, 98, 107)",
+    "rgb(255, 48, 60)"
+  ],
+  "backgrounds": [
+    "rgb(246, 244, 233)",
+    "rgba(0, 0, 0, 0.05)",
+    "rgb(255, 255, 255)"
+  ],
+  "fonts": [
+    "\"Times New Roman\"",
+    "base"
+  ],
+  "canvases": [
+    {
+      "id": "",
+      "className": "ASC_cv",
+      "width": 677,
+      "height": 381,
+      "isWebGL": false
+    },
+    {
+      "id": "",
+      "className": "ASC_cv",
+      "width": 1315,
+      "height": 740,
+      "isWebGL": false
+    },
+    {
+      "id": "whycv0",
+      "className": "ASC_cv",
+      "width": 720,
+      "height": 960,
+      "isWebGL": false
+    },
+    {
+      "id": "whycv1",
+      "className": "ASC_cv",
+      "width": 720,
+      "height": 960,
+      "isWebGL": false
+    },
+    {
+      "id": "whycv2",
+      "className": "ASC_cv",
+      "width": 720,
+      "height": 960,
+      "isWebGL": false
+    }
+  ],
+  "svgCount": 37,
+  "headings": [
+    {
+      "tag": "h2",
+      "text": "Humanizing \nPerformance. \nBacked by Insight.Humanizing \n\n   \nPerformance. \n   \n\nBacked by Insight.",
+      "fontSize": "72px",
+      "fontFamily": "base",
+      "fontWeight": "400",
+      "color": "rgb(29, 29, 29)"
+    },
+    {
+      "tag": "h3",
+      "text": "Global Organization and Leadership AdvisoryGlobal Organization and     Leadership Advisory",
+      "fontSize": "20px",
+      "fontFamily": "base",
+      "fontWeight": "400",
+      "color": "rgb(29, 29, 29)"
+    },
+    {
+      "tag": "h3",
+      "text": "“Exceptional performance and humanity are not opposing forces—they are the dual outcomes of strategic clarity, intentional design, and courageous leadership.”“Exceptional performance and                    humanity are not opposing                    forces—they are the dual outcomes                    of strategic clarity, intentional design,                    and courageous leadership.”",
+      "fontSize": "56px",
+      "fontFamily": "base",
+      "fontWeight": "400",
+      "color": "rgb(255, 244, 176)"
+    },
+    {
+      "tag": "h4",
+      "text": "Florian Pollner Founder & Principal, Lumena PartnersFlorian Pollner       Founder & Principal, Lumena Partners",
+      "fontSize": "20px",
+      "fontFamily": "base",
+      "fontWeight": "400",
+      "color": "rgb(255, 244, 176)"
+    },
+    {
+      "tag": "h3",
+      "text": "Fact Based Insights to Drive Positive ChangeFact Based Insights to Drive       Positive Change",
+      "fontSize": "48px",
+      "fontFamily": "base",
+      "fontWeight": "400",
+      "color": "rgb(29, 29, 29)"
+    },
+    {
+      "tag": "h4",
+      "text": "The \"Agile” Illusion",
+      "fontSize": "20px",
+      "fontFamily": "base",
+      "fontWeight": "400",
+      "color": "rgb(29, 29, 29)"
+    },
+    {
+      "tag": "h4",
+      "text": "The North Star Effect",
+      "fontSize": "20px",
+      "fontFamily": "base",
+      "fontWeight": "400",
+      "color": "rgb(29, 29, 29)"
+    },
+    {
+      "tag": "h4",
+      "text": "The Location Premium",
+      "fontSize": "20px",
+      "fontFamily": "base",
+      "fontWeight": "400",
+      "color": "rgb(29, 29, 29)"
+    },
+    {
+      "tag": "h4",
+      "text": "The Decision Cliff",
+      "fontSize": "20px",
+      "fontFamily": "base",
+      "fontWeight": "400",
+      "color": "rgb(29, 29, 29)"
+    },
+    {
+      "tag": "h3",
+      "text": "Resilient organizations combine strategic clarity, adaptive leadership, and human-centric cultures to learn, align, and act decisively under uncertainty.Resilient organizations combine strategic                  clarity, adaptive leadership, and                  human-centric cultures to learn, align, and                  act decisively under uncertainty.",
+      "fontSize": "32px",
+      "fontFamily": "base",
+      "fontWeight": "400",
+      "color": "rgb(29, 29, 29)"
+    },
+    {
+      "tag": "h3",
+      "text": "Advisory",
+      "fontSize": "112px",
+      "fontFamily": "base",
+      "fontWeight": "400",
+      "color": "rgb(29, 29, 29)"
+    },
+    {
+      "tag": "h4",
+      "text": "Architecting the Modern Organization",
+      "fontSize": "48px",
+      "fontFamily": "base",
+      "fontWeight": "400",
+      "color": "rgb(29, 29, 29)"
+    },
+    {
+      "tag": "h3",
+      "text": "Approach",
+      "fontSize": "20px",
+      "fontFamily": "base",
+      "fontWeight": "400",
+      "color": "rgb(112, 98, 107)"
+    },
+    {
+      "tag": "h3",
+      "text": "Outcome",
+      "fontSize": "20px",
+      "fontFamily": "base",
+      "fontWeight": "400",
+      "color": "rgb(112, 98, 107)"
+    },
+    {
+      "tag": "h4",
+      "text": "Team Effectiveness & Conviction",
+      "fontSize": "48px",
+      "fontFamily": "base",
+      "fontWeight": "400",
+      "color": "rgb(29, 29, 29)"
+    },
+    {
+      "tag": "h3",
+      "text": "Our Approach",
+      "fontSize": "20px",
+      "fontFamily": "base",
+      "fontWeight": "400",
+      "color": "rgb(112, 98, 107)"
+    },
+    {
+      "tag": "h3",
+      "text": "The Outcome",
+      "fontSize": "20px",
+      "fontFamily": "base",
+      "fontWeight": "400",
+      "color": "rgb(112, 98, 107)"
+    },
+    {
+      "tag": "h4",
+      "text": "Executive Transitions & Leadership Development",
+      "fontSize": "48px",
+      "fontFamily": "base",
+      "fontWeight": "400",
+      "color": "rgb(29, 29, 29)"
+    },
+    {
+      "tag": "h3",
+      "text": "Our Approach",
+      "fontSize": "20px",
+      "fontFamily": "base",
+      "fontWeight": "400",
+      "color": "rgb(112, 98, 107)"
+    },
+    {
+      "tag": "h3",
+      "text": "The Outcome",
+      "fontSize": "20px",
+      "fontFamily": "base",
+      "fontWeight": "400",
+      "color": "rgb(112, 98, 107)"
+    },
+    {
+      "tag": "h4",
+      "text": "The Next-Generation People Function",
+      "fontSize": "48px",
+      "fontFamily": "base",
+      "fontWeight": "400",
+      "color": "rgb(29, 29, 29)"
+    },
+    {
+      "tag": "h3",
+      "text": "Our Approach",
+      "fontSize": "20px",
+      "fontFamily": "base",
+      "fontWeight": "400",
+      "color": "rgb(112, 98, 107)"
+    },
+    {
+      "tag": "h3",
+      "text": "The Outcome",
+      "fontSize": "20px",
+      "fontFamily": "base",
+      "fontWeight": "400",
+      "color": "rgb(112, 98, 107)"
+    },
+    {
+      "tag": "h4",
+      "text": "Executive Counsel & Transformation Assurance",
+      "fontSize": "48px",
+      "fontFamily": "base",
+      "fontWeight": "400",
+      "color": "rgb(29, 29, 29)"
+    },
+    {
+      "tag": "h3",
+      "text": "Our Approach",
+      "fontSize": "20px",
+      "fontFamily": "base",
+      "fontWeight": "400",
+      "color": "rgb(112, 98, 107)"
+    },
+    {
+      "tag": "h3",
+      "text": "The Outcome",
+      "fontSize": "20px",
+      "fontFamily": "base",
+      "fontWeight": "400",
+      "color": "rgb(112, 98, 107)"
+    },
+    {
+      "tag": "h3",
+      "text": "Back to Human",
+      "fontSize": "112px",
+      "fontFamily": "base",
+      "fontWeight": "400",
+      "color": "rgb(29, 29, 29)"
+    },
+    {
+      "tag": "h3",
+      "text": "Keynotes",
+      "fontSize": "112px",
+      "fontFamily": "base",
+      "fontWeight": "400",
+      "color": "rgb(29, 29, 29)"
+    },
+    {
+      "tag": "h4",
+      "text": "Selected Themes",
+      "fontSize": "48px",
+      "fontFamily": "base",
+      "fontWeight": "400",
+      "color": "rgb(29, 29, 29)"
+    },
+    {
+      "tag": "h4",
+      "text": "Corporate Narratives",
+      "fontSize": "48px",
+      "fontFamily": "base",
+      "fontWeight": "400",
+      "color": "rgb(29, 29, 29)"
+    }
+  ],
+  "sections": [
+    {
+      "tag": "script",
+      "id": "Cookiebot",
+      "className": "",
+      "rect": {
+        "top": 0,
+        "height": 0,
+        "width": 0
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 0)",
+      "display": "none",
+      "position": "static"
+    },
+    {
+      "tag": "style",
+      "id": "CookieConsentStateDisplayStyles",
+      "className": "",
+      "rect": {
+        "top": 0,
+        "height": 0,
+        "width": 0
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(0, 0, 0)",
+      "display": "none",
+      "position": "static"
+    },
+    {
+      "tag": "div",
+      "id": "app",
+      "className": "",
+      "rect": {
+        "top": 0,
+        "height": 19966.40625,
+        "width": 1440
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(29, 29, 29)",
+      "display": "block",
+      "position": "static"
+    },
+    {
+      "tag": "nav",
+      "id": "",
+      "className": "nav",
+      "rect": {
+        "top": 0,
+        "height": 0,
+        "width": 1440
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(29, 29, 29)",
+      "display": "block",
+      "position": "fixed"
+    },
+    {
+      "tag": "input",
+      "id": "nav_ctc_radio-0",
+      "className": "rad_el_npt",
+      "rect": {
+        "top": 138,
+        "height": 1,
+        "width": 1
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(112, 98, 107)",
+      "display": "block",
+      "position": "absolute"
+    },
+    {
+      "tag": "input",
+      "id": "nav_ctc_radio-1",
+      "className": "rad_el_npt",
+      "rect": {
+        "top": 138,
+        "height": 1,
+        "width": 1
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(112, 98, 107)",
+      "display": "block",
+      "position": "absolute"
+    },
+    {
+      "tag": "input",
+      "id": "nav_ctc_radio-2",
+      "className": "rad_el_npt",
+      "rect": {
+        "top": 138,
+        "height": 1,
+        "width": 1
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(112, 98, 107)",
+      "display": "block",
+      "position": "absolute"
+    },
+    {
+      "tag": "input",
+      "id": "name",
+      "className": "fld_npt",
+      "rect": {
+        "top": 228.390625,
+        "height": 26.59375,
+        "width": 192
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(29, 29, 29)",
+      "display": "inline-block",
+      "position": "relative"
+    },
+    {
+      "tag": "input",
+      "id": "lastname",
+      "className": "fld_npt",
+      "rect": {
+        "top": 228.390625,
+        "height": 26.59375,
+        "width": 192
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(29, 29, 29)",
+      "display": "inline-block",
+      "position": "relative"
+    },
+    {
+      "tag": "input",
+      "id": "email",
+      "className": "fld_npt",
+      "rect": {
+        "top": 294.375,
+        "height": 26.59375,
+        "width": 400
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(29, 29, 29)",
+      "display": "inline-block",
+      "position": "relative"
+    },
+    {
+      "tag": "select",
+      "id": "location",
+      "className": "fld_npt",
+      "rect": {
+        "top": 368.359375,
+        "height": 26.59375,
+        "width": 400
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(29, 29, 29)",
+      "display": "inline-block",
+      "position": "relative"
+    },
+    {
+      "tag": "input",
+      "id": "phone",
+      "className": "fld_npt",
+      "rect": {
+        "top": 442.34375,
+        "height": 26.59375,
+        "width": 400
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(29, 29, 29)",
+      "display": "inline-block",
+      "position": "relative"
+    },
+    {
+      "tag": "input",
+      "id": "company",
+      "className": "fld_npt",
+      "rect": {
+        "top": 516.328125,
+        "height": 26.59375,
+        "width": 400
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(29, 29, 29)",
+      "display": "inline-block",
+      "position": "relative"
+    },
+    {
+      "tag": "input",
+      "id": "rol",
+      "className": "fld_npt",
+      "rect": {
+        "top": 590.3125,
+        "height": 26.59375,
+        "width": 400
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(29, 29, 29)",
+      "display": "inline-block",
+      "position": "relative"
+    },
+    {
+      "tag": "textarea",
+      "id": "msg",
+      "className": "fld_npt",
+      "rect": {
+        "top": 664.296875,
+        "height": 80,
+        "width": 400
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(29, 29, 29)",
+      "display": "inline-block",
+      "position": "relative"
+    },
+    {
+      "tag": "input",
+      "id": "contactlgl",
+      "className": "chk_npt",
+      "rect": {
+        "top": 795.6875,
+        "height": 18,
+        "width": 18
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(29, 29, 29)",
+      "display": "block",
+      "position": "relative"
+    },
+    {
+      "tag": "input",
+      "id": "contactsubs",
+      "className": "chk_npt",
+      "rect": {
+        "top": 823.6875,
+        "height": 18,
+        "width": 18
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(29, 29, 29)",
+      "display": "block",
+      "position": "relative"
+    },
+    {
+      "tag": "main",
+      "id": "",
+      "className": "",
+      "rect": {
+        "top": 0,
+        "height": 19230.0625,
+        "width": 1440
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(29, 29, 29)",
+      "display": "block",
+      "position": "static"
+    },
+    {
+      "tag": "section",
+      "id": "",
+      "className": "home_intro",
+      "rect": {
+        "top": 0,
+        "height": 900,
+        "width": 1440
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(29, 29, 29)",
+      "display": "flex",
+      "position": "static"
+    },
+    {
+      "tag": "section",
+      "id": "blockquote",
+      "className": "home_claim grid-vw",
+      "rect": {
+        "top": 990,
+        "height": 1080,
+        "width": 1440
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(29, 29, 29)",
+      "display": "flex",
+      "position": "relative"
+    },
+    {
+      "tag": "section",
+      "id": "insights",
+      "className": "home_ings",
+      "rect": {
+        "top": 2070,
+        "height": 983.390625,
+        "width": 1440
+      },
+      "bg": "rgb(255, 244, 176)",
+      "color": "rgb(29, 29, 29)",
+      "display": "flex",
+      "position": "relative"
+    },
+    {
+      "tag": "section",
+      "id": "advisory",
+      "className": "home_off grid",
+      "rect": {
+        "top": 3053.390625,
+        "height": 1035.65625,
+        "width": 1376
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(29, 29, 29)",
+      "display": "block",
+      "position": "static"
+    },
+    {
+      "tag": "section",
+      "id": "back-to-human",
+      "className": "home_hum",
+      "rect": {
+        "top": 4089.046875,
+        "height": 900,
+        "width": 1440
+      },
+      "bg": "rgb(255, 244, 176)",
+      "color": "rgb(29, 29, 29)",
+      "display": "block",
+      "position": "relative"
+    },
+    {
+      "tag": "section",
+      "id": "keynotes",
+      "className": "home_spk",
+      "rect": {
+        "top": 4989.046875,
+        "height": 6223.03125,
+        "width": 1440
+      },
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(29, 29, 29)",
+      "display": "block",
+      "position": "static"
+    },
+    {
+      "tag": "input",
+      "id": "speakclick0",
+      "className": "",
+      "rect": {
+        "top": 0,
+        "height": 0,
+        "width": 0
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(29, 29, 29)",
+      "display": "none",
+      "position": "static"
+    },
+    {
+      "tag": "div",
+      "id": "spk0",
+      "className": "home_spk_el el",
+      "rect": {
+        "top": 5529.296875,
+        "height": 1397.71875,
+        "width": 825
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(29, 29, 29)",
+      "display": "block",
+      "position": "static"
+    },
+    {
+      "tag": "div",
+      "id": "spkim0",
+      "className": "el_im",
+      "rect": {
+        "top": 5529.296875,
+        "height": 450,
+        "width": 825
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(29, 29, 29)",
+      "display": "block",
+      "position": "relative"
+    },
+    {
+      "tag": "input",
+      "id": "speakclick1",
+      "className": "",
+      "rect": {
+        "top": 0,
+        "height": 0,
+        "width": 0
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(29, 29, 29)",
+      "display": "none",
+      "position": "static"
+    },
+    {
+      "tag": "div",
+      "id": "spk1",
+      "className": "home_spk_el el",
+      "rect": {
+        "top": 6983.015625,
+        "height": 1409.96875,
+        "width": 825
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(29, 29, 29)",
+      "display": "block",
+      "position": "static"
+    },
+    {
+      "tag": "div",
+      "id": "spkim1",
+      "className": "el_im",
+      "rect": {
+        "top": 6983.015625,
+        "height": 450,
+        "width": 825
+      },
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(29, 29, 29)",
+      "display": "block",
+      "position": "relative"
+    }
+  ],
+  "images": [
+    {
+      "src": "",
+      "alt": "Lumena Partners helps CEOs and CHROs architect modern organizations where clarity, structure, and human dignity drive lasting performance.",
+      "width": 1920,
+      "height": 1080,
+      "className": "WT"
+    },
+    {
+      "src": "",
+      "alt": "Lumena Partners helps CEOs and CHROs architect modern organizations where clarity, structure, and human dignity drive lasting performance.",
+      "width": 660,
+      "height": 384,
+      "className": "LZ"
+    },
+    {
+      "src": "",
+      "alt": "Lumena Partners helps CEOs and CHROs architect modern organizations where clarity, structure, and human dignity drive lasting performance.",
+      "width": 660,
+      "height": 384,
+      "className": "LZ"
+    },
+    {
+      "src": "",
+      "alt": "Lumena Partners helps CEOs and CHROs architect modern organizations where clarity, structure, and human dignity drive lasting performance.",
+      "width": 440,
+      "height": 0,
+      "className": "LZ"
+    },
+    {
+      "src": "",
+      "alt": "Lumena Partners helps CEOs and CHROs architect modern organizations where clarity, structure, and human dignity drive lasting performance.",
+      "width": 440,
+      "height": 0,
+      "className": "LZ"
+    },
+    {
+      "src": "",
+      "alt": "Lumena Partners helps CEOs and CHROs architect modern organizations where clarity, structure, and human dignity drive lasting performance.",
+      "width": 440,
+      "height": 0,
+      "className": "LZ"
+    },
+    {
+      "src": "",
+      "alt": "Lumena Partners helps CEOs and CHROs architect modern organizations where clarity, structure, and human dignity drive lasting performance.",
+      "width": 1080,
+      "height": 1080,
+      "className": "WT"
+    },
+    {
+      "src": "",
+      "alt": "Lumena Partners helps CEOs and CHROs architect modern organizations where clarity, structure, and human dignity drive lasting performance.",
+      "width": 1080,
+      "height": 1080,
+      "className": "WT"
+    },
+    {
+      "src": "",
+      "alt": "Lumena Partners helps CEOs and CHROs architect modern organizations where clarity, structure, and human dignity drive lasting performance.",
+      "width": 1080,
+      "height": 1080,
+      "className": "WT"
+    },
+    {
+      "src": "",
+      "alt": "Lumena Partners helps CEOs and CHROs architect modern organizations where clarity, structure, and human dignity drive lasting performance.",
+      "width": 1080,
+      "height": 1080,
+      "className": "WT"
+    },
+    {
+      "src": "",
+      "alt": "Lumena Partners helps CEOs and CHROs architect modern organizations where clarity, structure, and human dignity drive lasting performance.",
+      "width": 1920,
+      "height": 1080,
+      "className": "WT"
+    },
+    {
+      "src": "",
+      "alt": "Lumena Partners helps CEOs and CHROs architect modern organizations where clarity, structure, and human dignity drive lasting performance.",
+      "width": 261,
+      "height": 56,
+      "className": "WT"
+    },
+    {
+      "src": "",
+      "alt": "Lumena Partners helps CEOs and CHROs architect modern organizations where clarity, structure, and human dignity drive lasting performance.",
+      "width": 261,
+      "height": 64,
+      "className": "WT"
+    },
+    {
+      "src": "",
+      "alt": "Florian Pollner - Leadership Advisory for Lumena Partners",
+      "width": 210,
+      "height": 0,
+      "className": "LZ"
+    },
+    {
+      "src": "",
+      "alt": "Lumena Partners helps CEOs and CHROs architect modern organizations where clarity, structure, and human dignity drive lasting performance.",
+      "width": 400,
+      "height": 400,
+      "className": "WT"
+    },
+    {
+      "src": "",
+      "alt": "Lumena Partners helps CEOs and CHROs architect modern organizations where clarity, structure, and human dignity drive lasting performance.",
+      "width": 400,
+      "height": 400,
+      "className": "WT"
+    },
+    {
+      "src": "",
+      "alt": "Lumena Partners helps CEOs and CHROs architect modern organizations where clarity, structure, and human dignity drive lasting performance.",
+      "width": 400,
+      "height": 400,
+      "className": "WT"
+    },
+    {
+      "src": "",
+      "alt": "Lumena Partners helps CEOs and CHROs architect modern organizations where clarity, structure, and human dignity drive lasting performance.",
+      "width": 1200,
+      "height": 448,
+      "className": "WT"
+    }
+  ],
+  "videos": [
+    {
+      "src": "https://lumena-partners.com/wp-content/uploads/2025/12/organization-hero-v2.mp4",
+      "autoplay": true,
+      "loop": true
+    },
+    {
+      "src": "https://lumena-partners.com/wp-content/uploads/2025/12/lumena-back-to-human.mp4",
+      "autoplay": true,
+      "loop": true
+    },
+    {
+      "src": "https://lumena-partners.com/wp-content/uploads/2026/02/Slider-web_1.mp4",
+      "autoplay": true,
+      "loop": true
+    },
+    {
+      "src": "https://lumena-partners.com/wp-content/uploads/2026/02/Slider-web_2.mp4",
+      "autoplay": true,
+      "loop": true
+    },
+    {
+      "src": "https://lumena-partners.com/wp-content/uploads/2026/02/Slider-web_3.mp4",
+      "autoplay": true,
+      "loop": true
+    }
+  ],
+  "behavior": {
+    "hasParallax": true,
+    "hasLenis": true,
+    "scrollHeight": 19966,
+    "innerHeight": 900
+  }
+}
