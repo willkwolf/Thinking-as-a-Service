@@ -5,6 +5,7 @@
 - **Meta Description:** Leadership Advisory for Executives and Boards. Lumena Partners helps executives unlock sustainable performance through strategic clarity and intentional design.
 - **Desktop Screenshot:** `..\..\design-references\lumena\lumena_desktop_full.png`
 - **Mobile Screenshot:** `..\..\design-references\lumena\lumena_mobile_full.png`
+- **Anima Playground Scraped Source:** `references/lumena_anima_structured/` (44 files React/TypeScript scraped from session `BSItAK4mlltyJrK4iO0lVA`)
 
 ## 1. Typography Hierarchy
 - `"Times New Roman"`

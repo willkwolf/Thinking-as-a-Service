@@ -72,3 +72,18 @@ in Decision Systems" (Font: `"Funnel Display", "Funnel Display Fallback"`, Size:
 - `<section>` ID: `#manifesto` Class: `.border-b border-white/[0.16] px-[40px] max-sm:px-[20px] py-[140px] max-md:py-[80px]` (Height: 521px, Pos: static)
 - `<footer>` ID: `#contact` Class: `.h-[660px] max-md:h-auto flex flex-col justify-between px-[40px] max-sm:px-[20px] pt-[80px] max-sm:pt-[60px] pb-[30px]` (Height: 660px, Pos: static)
 - `<script>` ID: `#_R_` Class: `.` (Height: 0px, Pos: static)
+
+
+## 5. Auditoría Tecnológica Wappalyzer (Verificada)
+
+Datos obtenidos a partir de la inspección tecnológica oficial (`wappalyzer_axiom-peppermint.id.csv`):
+
+| Capa Tecnológica | Tecnología Identificada | Rol en la Experiencia de Option Peppermint |
+|---|---|---|
+| **Framework Web / Full-Stack** | `Next.js` & `React` | Renderizado híbrido (SSR / SSG) y arquitectura basada en componentes reactivos de alta precisión. |
+| **Sistema de Compilación / Bundler** | `Turbopack` | Bundler en Rust integrado en Next.js para compilación ultra-rápida y HMR en tiempo real. |
+| **Estilos y UI Framework** | `Tailwind CSS` | Utility classes con variables CSS personalizadas para el modo oscuro obsidiana (`#0c0c0d`) y acentos ámbar. |
+| **Librería de Animación y Scroll** | `Lenis` (`@studio-freight/lenis`) | Motor de **Smooth Scroll cinemático inercial zero-friction**. Es la tecnología responsable de que el scroll del usuario desplace fluidamente las capas de archivo de 3,200px con desaceleración física natural. |
+| **Infraestructura y Alojamiento** | `Vercel` (PaaS / Edge Network) | Distribución de contenido en red perimetral global con soporte de compresión moderna y Edge caching. |
+| **Optimización de Rendimiento** | `Priority Hints` | Priorización selectiva de recursos críticos en el hilo principal del navegador (`importance="high"`). |
+| **Capacidades Web Modernas** | `PWA` & `Open Graph` | Aplicación web progresiva lista para caché offline y metadatos de enriquecimiento social y ontológico. |
