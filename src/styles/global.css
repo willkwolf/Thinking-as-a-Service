@@ -1,4 +1,5 @@
 @import './tokens.css';
+@import './atomic.css';
 
 /* Zero-CLS Fallback Metric Overrides (Recomendación TaaS #3 & Protocolo CLS=0.00) */
 @font-face {

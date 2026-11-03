@@ -18,6 +18,17 @@
   --good: #1a5634;
   --shadow: rgba(18, 22, 20, 0.05);
   --grid-line: rgba(22, 60, 38, 0.04);
+
+  /* Mutated C-Suite Architectural Tokens (Axiom + Lumena Hybrid) */
+  --bg-obsidian: #0c0c0d;
+  --bg-module-zinc: #f4f4f5;
+  --ink-obsidian: #0c0c0d;
+  --ink-light: #f7f6f2;
+  --accent-kinetic-amber: #da840a;
+  --border-obsidian: rgba(255, 255, 255, 0.12);
+  --border-zinc: rgba(12, 12, 13, 0.15);
+  --font-telemetry: 'Space Mono', 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+
   --font-body: 'Plus Jakarta Sans', 'Jakarta-Fallback', system-ui, -apple-system, sans-serif;
   --font-display: 'Fraunces', 'Fraunces-Fallback', Georgia, serif;
   --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
