@@ -9,55 +9,52 @@ export interface AdvisoryPracticesProps {
 const DEFAULT_PRACTICES: BipartitePracticeCardProps[] = [
   {
     index: '01',
-    title: 'Arquitectura de la Organización Adaptativa',
-    summary: 'Diagnóstico profundo de modelos operativos, dependencias cruzadas y fricción estructural antes de desplegar automatizaciones.',
-    approachTitle: 'Nuestro Enfoque',
-    approachIntroduction: 'Actuando como navegadores estratégicos junto al comité de dirección para:',
+    title: 'ANALOGÍA 01 · EL VIAJE DEL HÉROE: Acompañamiento en Maduración & Células Dedicadas',
+    summary: 'Estructura Financiera: Predominio CAPEX | Estándar: Staff Augmentation & Dedicated Squads. Acompañamos a tus líderes de ingeniería y producto desde la línea base operativa hasta la autonomía tecnológica.',
+    approachTitle: 'Dinámica Operativa & Gobernanza',
+    approachIntroduction: 'Integrando una célula técnica dedicada dentro de tus ceremonias ágiles para:',
     approachItems: [
-      'Mapear las interdependencias críticas entre unidades operativas y de datos',
-      'Desacoplar silos decisionales que frenan la velocidad de ejecución',
-      'Definir límites de gobernanza claros entre automatización y juicio humano',
-      'Asegurar la calidad estructural de los procesos previo a la adopción de IA',
+      'Alineación con el Telos Organizacional: Definición clara del estado deseado y diseño de trayectoria incremental',
+      'Inmersión Técnica sin Fricción: Desarrolladores y arquitectos trabajando directamente en tus repositorios con control de versiones soberano',
+      'Mitigación rigurosa de deuda técnica y avance hito a hito hacia la soberanía técnica',
     ],
-    outcomeTitle: 'Resultado para la Junta',
-    outcomeDescription: 'Un modelo operativo transparente donde las capacidades tecnológicas amplifican el margen operativo sin generar deuda ontológica.',
+    outcomeTitle: 'Retorno en Activos Propios (CAPEX)',
+    outcomeDescription: 'Cada línea de código, pipeline y documentación queda bajo tu propiedad absoluta, transformando la inversión en un activo patrimonial durable.',
   },
   {
     index: '02',
-    title: 'Ciencia de Redes e Inteligencia Estratégica CEMSTWO',
-    summary: 'Auditoría topológica de los flujos informales de comunicación, influencia y conocimiento tácito en 7 dimensiones.',
-    approachTitle: 'Nuestro Enfoque',
-    approachIntroduction: 'Implementando análisis formal de redes complejas (SNA) para:',
+    title: 'ANALOGÍA 02 · SONDAS DIGITALES: Exploración de Señales & Discovery de Frontera',
+    summary: 'Estructura Financiera: Predominio OPEX | Estándar: Fixed-Scope Discovery & Spike Sprints. Validamos hipótesis técnicas y comerciales antes de comprometer capital en infraestructura.',
+    approachTitle: 'Dinámica Operativa & Gobernanza',
+    approachIntroduction: 'Desplegando artefactos ligeros de software e IA de frontera en sprints de 1 a 2 semanas para:',
     approachItems: [
-      'Visualizar la estructura real de flujos informales vs el organigrama prescrito',
-      'Localizar cuellos de botella y personas nodo con sobrecarga de interdependencia',
-      'Calcular métricas de densidad, modularidad y centralidad crítica de red',
-      'Diseñar intervenciones quirúrgicas de simplificación con mínimo roce político',
+      'Detección Ágil de Señales: Exploración focalizada en responder preguntas de negocio de alto impacto sin desviar recursos principales',
+      'Prototipos con Modelos de Frontera: Implementación supervisada con arneses de IA y APIs de vanguardia bajo pruebas de estrés',
+      'Validación adversarial temprana para certificar viabilidad antes de comprometer infraestructura',
     ],
-    outcomeTitle: 'Resultado para la Junta',
-    outcomeDescription: 'Visibilidad matemática de la red humana de la organización, permitiendo eliminar fricciones invisibles que drenan el EBITDA.',
+    outcomeTitle: 'Riesgo Acotado y Eficiencia OPEX',
+    outcomeDescription: 'Sprints de alcance cerrado (1–2 semanas) con entregables tangibles; si la hipótesis no se sostiene, se descarta rápidamente sin pasivos financieros ni deuda técnica.',
   },
   {
     index: '03',
-    title: 'Aseguramiento y Gobernanza del Conocimiento ISO 30401',
-    summary: 'Estandarización de sistemas de gestión del conocimiento para habilitar automatizaciones seguras y reproducibles.',
-    approachTitle: 'Nuestro Enfoque',
-    approachIntroduction: 'Acompañando a los líderes de transformación en:',
+    title: 'ANALOGÍA 03 · INTEGRACIÓN HÍBRIDA: Evolución Central con Sondas & Retainer Kaizen',
+    summary: 'Estructura Financiera: Asignación Mixta | Estándar: Strategic Retainer & Alianza Kaizen. Sincronizamos la estabilidad de plataformas centrales con la exploración ágil de nuevas oportunidades.',
+    approachTitle: 'Dinámica Operativa & Gobernanza',
+    approachIntroduction: 'Combinando un roadmap troncal de ingeniería continua con sondas periféricas bajo compuertas estrictas:',
     approachItems: [
-      'Formalizar y estructurar el conocimiento tácito distribuido en la organización',
-      'Construir ontologías y vocabularios controlados auditables bajo ISO 30401',
-      'Establecer protocolos de validación antes de inyectar datos en agentes autónomos',
-      'Certificar la trazabilidad y reproducibilidad de los modelos de decisión',
+      'Entrega en Doble Carril: Una vía troncal que asegura el progreso predecible mientras carriles paralelos exploran frontera',
+      'Compuertas de Gobernanza (Human-in-the-Loop): Protocolos sistemáticos de revisión para graduar prototipos a código productivo',
+      'Ciclos Kaizen continuos de auditoría de seguridad, estabilidad operativa y mantenimiento proactivo',
     ],
-    outcomeTitle: 'Resultado para la Junta',
-    outcomeDescription: 'Gobernanza del conocimiento blindada y auditable que convierte la propiedad intelectual en un activo estratégico duradero.',
+    outcomeTitle: 'Previsibilidad Financiera Integral',
+    outcomeDescription: 'Concilia la capitalización patrimonial de software (CAPEX) con una suscripción mensual transparente (OPEX) para mantenimiento proactivo, auditoría y ciclos Kaizen.',
   },
 ];
 
 /**
  * AdvisoryPractices: Stacked advisory practices section.
  * Faithful architectural implementation of Lumena Partners' AdvisoryAccordion
- * with bipartite approach/outcome contract.
+ * with bipartite approach/outcome contract for the 3 Delivery Models and their Analogies.
  */
 export function AdvisoryPractices({
   practices = DEFAULT_PRACTICES,
@@ -71,21 +68,21 @@ export function AdvisoryPractices({
       style={{ padding: '6rem 2rem', maxWidth: '1360px', margin: '0 auto' }}
     >
       <div style={{ marginBottom: '3.5rem' }}>
-        <SectionIndicator label="Capítulo III · Prácticas de Asesoría C-Suite" />
+        <SectionIndicator label="Capítulo III · Modelos de Entrega & Colaboración" />
         <h2
           style={{
             fontFamily: 'var(--font-display)',
             fontSize: 'clamp(2rem, 4vw, 3.2rem)',
             fontWeight: 400,
-            color: 'var(--ink-light, #f7f6f2)',
+            color: 'var(--csuite-ink-primary, #121614)',
             margin: '0.5rem 0 1rem 0',
             letterSpacing: '-0.02em',
           }}
         >
-          Intervenciones de alcance cerrado y rigor doctoral.
+          Cómo Trabajamos: Tres Modelos de Entrega y sus Analogías
         </h2>
-        <p style={{ color: 'rgba(247, 246, 242, 0.7)', maxWidth: '680px', fontSize: '1.02rem', lineHeight: 1.6 }}>
-          Nuestra labor no es vender licencias de software, sino asesorar a directores generales y juntas en el diseño de sistemas de alto rendimiento y bajo caos.
+        <p style={{ color: 'var(--csuite-ink-secondary, #3c4640)', maxWidth: '820px', fontSize: '1.02rem', lineHeight: 1.6 }}>
+          Articulamos la colaboración técnica mediante tres analogías operativas con total transparencia financiera: desde el acompañamiento hacia la estrella objetivo de tu organización hasta sondas de frontera para capturar señales tempranas.
         </p>
       </div>
 

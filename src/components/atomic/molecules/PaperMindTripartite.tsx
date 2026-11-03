@@ -28,13 +28,14 @@ export function PaperMindTripartite({
       data-atomic="mol-papermind"
       className={`mol-papermind-card playbook-papermind ${className}`.trim()}
       style={{
-        background: 'rgba(255, 255, 255, 0.02)',
-        border: '1px solid rgba(255, 255, 255, 0.1)',
-        padding: '1.8rem',
+        backgroundColor: 'var(--csuite-bg-surface, #ffffff)',
+        border: '1px solid var(--csuite-border-subtle, rgba(18, 22, 20, 0.09))',
+        padding: '2.2rem',
         borderRadius: '2px',
         display: 'flex',
         flexDirection: 'column',
         gap: '1.4rem',
+        boxShadow: '0 4px 20px rgba(18, 22, 20, 0.03)',
       }}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -45,7 +46,8 @@ export function PaperMindTripartite({
             fontSize: '0.72rem',
             textTransform: 'uppercase',
             letterSpacing: '0.08em',
-            color: 'rgba(247, 246, 242, 0.5)',
+            color: 'var(--csuite-ink-muted, #616d66)',
+            fontWeight: 600,
           }}
         >
           {archetypeId}
@@ -56,23 +58,24 @@ export function PaperMindTripartite({
         style={{
           fontFamily: 'var(--font-display)',
           fontSize: '1.35rem',
-          fontWeight: 400,
-          color: 'var(--ink-light, #f7f6f2)',
+          fontWeight: 500,
+          color: 'var(--csuite-ink-primary, #121614)',
           margin: 0,
+          lineHeight: 1.3,
         }}
       >
         {title}
       </h4>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', borderTop: '1px solid rgba(255, 255, 255, 0.08)', paddingTop: '1rem' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem', borderTop: '1px solid var(--csuite-border-subtle, rgba(18, 22, 20, 0.09))', paddingTop: '1.2rem' }}>
         <div>
-          <span className="papermind-col__badge--action" style={{ fontFamily: 'var(--font-telemetry)', fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--accent-kinetic-amber, #da840a)', display: 'block', marginBottom: '0.4rem' }}>
-            Acciones Prioritarias
+          <span className="papermind-col__badge--action" style={{ fontFamily: 'var(--font-telemetry)', fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--csuite-accent-amber, #b86400)', display: 'block', marginBottom: '0.5rem', fontWeight: 600 }}>
+            Contenido Modular & Criterio Directivo
           </span>
-          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
             {actionSteps.map((step, idx) => (
-              <li key={idx} style={{ fontSize: '0.84rem', color: 'rgba(247, 246, 242, 0.85)', paddingLeft: '1rem', position: 'relative' }}>
-                <span style={{ position: 'absolute', left: 0, color: 'var(--accent-kinetic-amber, #da840a)' }}>›</span>
+              <li key={idx} style={{ fontSize: '0.88rem', color: 'var(--csuite-ink-secondary, #3c4640)', paddingLeft: '1.1rem', position: 'relative', lineHeight: 1.5 }}>
+                <span style={{ position: 'absolute', left: 0, color: 'var(--csuite-accent-amber, #b86400)', fontWeight: 'bold' }}>›</span>
                 {step}
               </li>
             ))}
@@ -80,12 +83,12 @@ export function PaperMindTripartite({
         </div>
 
         <div>
-          <span className="papermind-col__badge--ref" style={{ fontFamily: 'var(--font-telemetry)', fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'rgba(247, 246, 242, 0.5)', display: 'block', marginBottom: '0.3rem' }}>
-            Referencias Epistémicas
+          <span className="papermind-col__badge--ref" style={{ fontFamily: 'var(--font-telemetry)', fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--csuite-ink-muted, #616d66)', display: 'block', marginBottom: '0.4rem', fontWeight: 600 }}>
+            Entregables DoD (Definition of Done)
           </span>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
             {references.map((ref, idx) => (
-              <span key={idx} style={{ fontFamily: 'var(--font-telemetry)', fontSize: '0.7rem', padding: '0.15rem 0.5rem', background: 'rgba(255, 255, 255, 0.05)', color: 'rgba(247, 246, 242, 0.7)' }}>
+              <span key={idx} style={{ fontFamily: 'var(--font-telemetry)', fontSize: '0.72rem', padding: '0.2rem 0.6rem', background: 'var(--csuite-bg-subtle, #eeece4)', color: 'var(--csuite-ink-primary, #121614)', borderRadius: '2px', border: '1px solid var(--csuite-border-subtle, rgba(18, 22, 20, 0.08))' }}>
                 {ref}
               </span>
             ))}
@@ -93,10 +96,10 @@ export function PaperMindTripartite({
         </div>
 
         <div>
-          <span className="papermind-col__badge--backburner" style={{ fontFamily: 'var(--font-telemetry)', fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'rgba(247, 246, 242, 0.35)', display: 'block', marginBottom: '0.2rem' }}>
-            Iniciativas en Reserva
+          <span className="papermind-col__badge--backburner" style={{ fontFamily: 'var(--font-telemetry)', fontSize: '0.68rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--csuite-ink-muted, #616d66)', display: 'block', marginBottom: '0.3rem', fontWeight: 600 }}>
+            Límites de Alcance & Restricciones
           </span>
-          <div style={{ fontSize: '0.78rem', color: 'rgba(247, 246, 242, 0.45)', fontStyle: 'italic' }}>
+          <div style={{ fontSize: '0.82rem', color: 'var(--csuite-ink-muted, #616d66)', fontStyle: 'italic', lineHeight: 1.4 }}>
             {backburners.join(' • ')}
           </div>
         </div>

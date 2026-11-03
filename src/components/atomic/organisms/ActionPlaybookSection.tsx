@@ -11,45 +11,57 @@ export interface ActionPlaybookSectionProps {
 const DEFAULT_PLAYBOOKS: PaperMindTripartiteProps[] = [
   {
     index: '01',
-    archetypeId: 'Filtro Anti-Desperdicio',
-    title: 'Auditoría Previa a Inversiones en Inteligencia Artificial',
+    archetypeId: 'Fase 01 · Semanas 1–2',
+    title: 'Diagnóstico de Restricciones & Contratos',
     actionSteps: [
-      'Pausar adquisiciones de licencias masivas hasta auditar la red de decisiones',
-      'Identificar interfaces rotas y retrabajos crónicos entre áreas operativas',
-      'Establecer umbrales de valor mínimo requerido por flujo automatizado',
+      'Mapeo AS-IS de procesos operacionales críticos y dependencias entre equipos',
+      'Identificación matemática del cuello de botella operativo mediante Teoría de Restricciones (TOC)',
+      'Definición rigurosa de contratos de entrada/salida y criterios de aceptación Definition of Done',
     ],
-    references: ['ISO 30401:2018 §4.4', 'BCG/MIT AI Value Index', 'CEMSTWO Layer T-M'],
-    backburners: ['Implementación de copilotos departamentales sin caso de negocio validado'],
+    references: ['Entregable DoD: Mapeo AS-IS & Contratos E/S', 'Teoría de Restricciones (TOC)'],
+    backburners: ['Despliegue prematuro de asistentes sin validación previa de interfaces'],
   },
   {
     index: '02',
-    archetypeId: 'Radiografía Topológica',
-    title: 'Mapeo de la Estructura Real e Interdependencias Ocultas',
+    archetypeId: 'Fase 02 · Semanas 3–4',
+    title: 'Arquitectura Proporcional & ADRs',
     actionSteps: [
-      'Ejecutar análisis de redes organizacionales (ONA) en las 7 dimensiones CEMSTWO',
-      'Descubrir cuellos de botella de decisión y personas-nodo sobrecargadas',
-      'Contrastar el organigrama prescrito con los flujos reales de comunicación',
+      'Criterio directivo para seleccionar proporcionalmente entre reglas determinísticas, flujos o agentes LLM',
+      'Evaluación de retorno operativo vs costo y latencia computacional',
+      'Formalización de decisiones estructurales mediante Architectural Decision Records (ADRs)',
     ],
-    references: ['SNA Mathematical Graph Theory', 'Warwick Complexity Metric GSI', 'ISO 30401 §8.1'],
-    backburners: ['Reestructuraciones generales de personal sin mapa topológico'],
+    references: ['Entregable DoD: Registro ADR & Proporcionalidad', 'Arquitectura Proporcional'],
+    backburners: ['Implementación de agentes complejos donde basta una regla determinística'],
   },
   {
     index: '03',
-    archetypeId: 'Poda y Simplificación',
-    title: 'Eliminación Quirúrgica de Complejidad Mala y Procesos Zombi',
+    archetypeId: 'Fase 03 · Semanas 5–6',
+    title: 'Supervisión Agéntica en Sandbox',
     actionSteps: [
-      'Disolver comités y reuniones de coordinación redundantes con bajo impacto',
-      'Descongestionar rutas críticas de decisión delegando a los nodos periféricos',
-      'Formalizar conocimiento tácito crítico en ontologías estructuradas',
+      'Monitoreo sistemático de agentes en arnés controlado y aislado',
+      'Implementación del principio de mínimos privilegios y gobierno de permisos por rol',
+      'Tratamiento defensivo de datos confidenciales y activación de protocolos kill-switch de emergencia',
     ],
-    references: ['Simplicity Index Matrix', 'Enterprise Knowledge Architecture', 'ISO 30401 §7.2'],
-    backburners: ['Creación de nuevos comités para supervisar comités existentes'],
+    references: ['Entregable DoD: Sandbox, Permisos & Kill-Switch', 'Arnés Defensivo'],
+    backburners: ['Conexión de agentes con permisos de escritura directa en bases de datos productivas'],
+  },
+  {
+    index: '04',
+    archetypeId: 'Fase 04 · Semanas 7–8',
+    title: 'Auditoría Adversarial & Gobernanza',
+    actionSteps: [
+      'Certificación de robustez con el Test Ácido ante perturbaciones y casos borde',
+      'Construcción de matriz de modos de fallo, sesgos y alucinaciones críticas',
+      'Diseño de compuertas Human-in-the-Loop (HitL) y redacción de memos de adopción directiva',
+    ],
+    references: ['Entregable DoD: Certificación Test Ácido & Adoption Memo', 'Human-in-the-Loop (HitL)'],
+    backburners: ['Automatizaciones autónomas en decisiones críticas sin compuerta humana previa'],
   },
 ];
 
 /**
- * ActionPlaybookSection: Tripartite Action PaperMind deliverables section.
- * Renders bounded action steps, references and backburners under ISO 30401.
+ * ActionPlaybookSection: Corporate Training & Habilitation section.
+ * Renders the 4-phase In-Company Agentic Supervision Program under ISO 30401.
  */
 export function ActionPlaybookSection({
   playbooks = DEFAULT_PLAYBOOKS,
@@ -64,7 +76,7 @@ export function ActionPlaybookSection({
       style={{ padding: '6rem 2rem', maxWidth: '1360px', margin: '0 auto' }}
     >
       <div style={{ marginBottom: '3.5rem' }}>
-        <SectionIndicator label="Capítulo V · Entregables Action PaperMind" />
+        <SectionIndicator label="Capítulo V · Formación Corporativa & Habilitación In-Company" />
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '2rem' }}>
           <div>
             <h2
@@ -72,25 +84,25 @@ export function ActionPlaybookSection({
                 fontFamily: 'var(--font-display)',
                 fontSize: 'clamp(2rem, 4vw, 3.2rem)',
                 fontWeight: 400,
-                color: 'var(--ink-light, #f7f6f2)',
+                color: 'var(--csuite-ink-primary, #121614)',
                 margin: 0,
                 letterSpacing: '-0.02em',
               }}
             >
-              Playbooks de Poda y Gobierno Ontológico
+              Capacitación In-Company: Supervisión y Gobierno de Proyectos Agénticos
             </h2>
-            <p style={{ color: 'rgba(247, 246, 242, 0.7)', maxWidth: '680px', fontSize: '1rem', lineHeight: 1.6, marginTop: '0.8rem' }}>
-              Entregables accionables con límites explícitos: pasos de acción en verbos infinitivos, referencias epistemológicas auditables e iniciativas conscientemente puestas en reserva.
+            <p style={{ color: 'var(--csuite-ink-secondary, #3c4640)', maxWidth: '820px', fontSize: '1rem', lineHeight: 1.6, marginTop: '0.8rem' }}>
+              Programa intensivo de 8 semanas (24 horas en vivo) para gerentes de operaciones, product managers y líderes de ingeniería. Desarrollamos el criterio directivo y técnico necesario para auditar, dar seguimiento y gobernar asistentes y sistemas agénticos con compuertas Human-in-the-Loop (HitL).
             </p>
           </div>
 
-          <CSuiteButton variant="outline" onClick={onOpenIntake}>
-            Solicitar Muestra de Entregable
+          <CSuiteButton variant="primary" onClick={onOpenIntake}>
+            Cotizar Capacitación In-Company
           </CSuiteButton>
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '2rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem' }}>
         {playbooks.map((playbook, idx) => (
           <PaperMindTripartite key={idx} {...playbook} />
         ))}

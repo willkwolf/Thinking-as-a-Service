@@ -1,6 +1,6 @@
 .layer--proposal {
-  background: #080d18;
-  color: var(--ink);
+  background: var(--csuite-bg-canvas, #f7f6f2);
+  color: var(--csuite-ink-primary, #121614);
 }
 
 .region-selector-wrapper {
@@ -103,7 +103,7 @@
   font-family: var(--font-body);
   font-size: 1.1rem;
   font-weight: 700;
-  color: var(--ink);
+  color: var(--csuite-ink-primary, #121614);
   margin: 0;
 }
 
@@ -153,7 +153,7 @@
   align-items: flex-start;
   gap: 0.45rem;
   font-size: 0.8rem;
-  color: var(--ink);
+  color: var(--csuite-ink-primary, #121614);
   line-height: 1.35;
 }
 
@@ -282,7 +282,7 @@
 }
 
 .summary-row strong {
-  color: var(--ink);
+  color: var(--csuite-ink-primary, #121614);
 }
 
 .summary-row--procurement {

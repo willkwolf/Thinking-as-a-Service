@@ -174,7 +174,7 @@ export function AttractorCanvas({
     <canvas
       data-atomic="atom-canvas"
       ref={canvasRef}
-      className={`atom-attractor-canvas ${className}`.trim()}
+      className={`atom-attractor-canvas attractor-canvas ${className}`.trim()}
       style={{
         width: '100%',
         height: '100%',

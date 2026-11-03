@@ -10,7 +10,7 @@ export interface CemstwoAttractorLabProps {
 
 /**
  * CemstwoAttractorLab: Interactive 7-dimension network science laboratory.
- * Fuses D3 network graph with Axiom's attractor telemetry indicators and dynamic HUD controls.
+ * Fuses D3 network graph with analytical regime telemetry under Lumena C-Suite editorial styling.
  */
 export function CemstwoAttractorLab({ className = '' }: CemstwoAttractorLabProps) {
   const [activeMode, setActiveMode] = useState<'equilibrium' | 'drift' | 'bifurcation'>('drift');
@@ -25,15 +25,11 @@ export function CemstwoAttractorLab({ className = '' }: CemstwoAttractorLabProps
         padding: '6rem 2rem',
         maxWidth: '1360px',
         margin: '0 auto',
-        borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+        borderTop: '1px solid var(--csuite-border-subtle, rgba(18, 22, 20, 0.09))',
       }}
     >
-      <div style={{ position: 'absolute', top: 0, right: 0, width: '320px', height: '160px', opacity: 0.25, pointerEvents: 'none' }}>
-        <canvas className="attractor-canvas" style={{ width: '100%', height: '100%' }} />
-      </div>
-
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '3rem' }}>
-        <SectionIndicator label="Capítulo IV · Ciencia de Redes CEMSTWO" />
+        <SectionIndicator label="Capítulo IV · Ciencia de Redes CEMSTWO & Dinámica de Sistemas" />
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '2rem' }}>
           <div>
             <h2
@@ -41,26 +37,26 @@ export function CemstwoAttractorLab({ className = '' }: CemstwoAttractorLabProps
                 fontFamily: 'var(--font-display)',
                 fontSize: 'clamp(2rem, 4vw, 3.2rem)',
                 fontWeight: 400,
-                color: 'var(--ink-light, #f7f6f2)',
+                color: 'var(--csuite-ink-primary, #121614)',
                 margin: 0,
                 letterSpacing: '-0.02em',
               }}
             >
               Topología de Complejidad en 7 Dimensiones
             </h2>
-            <p style={{ color: 'rgba(247, 246, 242, 0.7)', maxWidth: '640px', fontSize: '1rem', lineHeight: 1.6, marginTop: '0.8rem' }}>
-              Mapeo de interdependencias organizacionales: Clientes (C), Entorno (E), Misión (M), Estructura (S), Tecnología (T), Trabajo (W) y Ontología (O).
+            <p style={{ color: 'var(--csuite-ink-secondary, #3c4640)', maxWidth: '720px', fontSize: '1rem', lineHeight: 1.6, marginTop: '0.8rem' }}>
+              Mapeo formal de interdependencias organizacionales y Teoría de Restricciones (TOC): Clientes (C), Entorno (E), Misión (M), Estructura (S), Tecnología (T), Trabajo (W) y Ontología (O).
             </p>
           </div>
 
-          <div className="attractor-hud" style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', background: 'rgba(255, 255, 255, 0.04)', padding: '0.4rem', borderRadius: '2px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
-            <span style={{ fontFamily: 'var(--font-telemetry)', fontSize: '0.68rem', textTransform: 'uppercase', color: 'rgba(247, 246, 242, 0.65)', padding: '0 0.4rem' }}>
-              ATTRACTOR FIELD:
+          <div className="network-regime-hud" style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', background: 'var(--csuite-bg-subtle, #eeece4)', padding: '0.5rem', borderRadius: '2px', border: '1px solid var(--csuite-border-subtle, rgba(18, 22, 20, 0.09))' }}>
+            <span style={{ fontFamily: 'var(--font-telemetry)', fontSize: '0.68rem', textTransform: 'uppercase', color: 'var(--csuite-ink-muted, #616d66)', padding: '0 0.4rem' }}>
+              RÉGIMEN SISTÉMICO:
             </span>
             <CSuiteButton
               variant={activeMode === 'equilibrium' ? 'primary' : 'outline'}
               onClick={() => setActiveMode('equilibrium')}
-              className="attractor-btn"
+              className="regime-btn"
               style={{ padding: '0.35rem 0.75rem', fontSize: '0.7rem' }}
             >
               Equilibrio
@@ -68,7 +64,7 @@ export function CemstwoAttractorLab({ className = '' }: CemstwoAttractorLabProps
             <CSuiteButton
               variant={activeMode === 'drift' ? 'primary' : 'outline'}
               onClick={() => setActiveMode('drift')}
-              className="attractor-btn"
+              className="regime-btn"
               style={{ padding: '0.35rem 0.75rem', fontSize: '0.7rem' }}
             >
               Deriva
@@ -76,7 +72,7 @@ export function CemstwoAttractorLab({ className = '' }: CemstwoAttractorLabProps
             <CSuiteButton
               variant={activeMode === 'bifurcation' ? 'primary' : 'outline'}
               onClick={() => setActiveMode('bifurcation')}
-              className="attractor-btn"
+              className="regime-btn"
               style={{ padding: '0.35rem 0.75rem', fontSize: '0.7rem' }}
             >
               Bifurcación
@@ -91,7 +87,7 @@ export function CemstwoAttractorLab({ className = '' }: CemstwoAttractorLabProps
         </div>
       </div>
 
-      <div style={{ background: 'rgba(12, 12, 13, 0.8)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '2px', padding: '1rem' }}>
+      <div style={{ background: 'var(--csuite-bg-surface, #ffffff)', border: '1px solid var(--csuite-border-subtle, rgba(18, 22, 20, 0.09))', borderRadius: '2px', padding: '1.5rem', boxShadow: '0 4px 20px rgba(18, 22, 20, 0.03)' }}>
         <CemstwoGraph />
       </div>
     </section>

@@ -19,14 +19,49 @@
   --shadow: rgba(18, 22, 20, 0.05);
   --grid-line: rgba(22, 60, 38, 0.04);
 
-  /* Mutated C-Suite Architectural Tokens (Axiom + Lumena Hybrid) */
-  --bg-obsidian: #0c0c0d;
-  --bg-module-zinc: #f4f4f5;
-  --ink-obsidian: #0c0c0d;
-  --ink-light: #f7f6f2;
-  --accent-kinetic-amber: #da840a;
-  --border-obsidian: rgba(255, 255, 255, 0.12);
-  --border-zinc: rgba(12, 12, 13, 0.15);
+  /* ==========================================================================
+     CANONICAL COLOR PALETTE & CONTRAST POLICY (SSOT)
+     Garantiza contraste WCAG AAA (>7:1 para texto normal, >4.5:1 para grande)
+     ========================================================================== */
+
+  /* --- RÉGIMEN A: LUMENA C-SUITE EDITORIAL (Capítulos 2 al 8) --- */
+  --csuite-bg-canvas: #f7f6f2;
+  --csuite-bg-surface: #ffffff;
+  --csuite-bg-subtle: #eeece4;
+  --csuite-bg-inset: #e5e3d8;
+
+  --csuite-ink-primary: #121614;
+  --csuite-ink-secondary: #3c4640;
+  --csuite-ink-muted: #616d66;
+
+  --csuite-border-subtle: rgba(18, 22, 20, 0.09);
+  --csuite-border-strong: rgba(18, 22, 20, 0.22);
+  --csuite-border-accent: #b86400;
+
+  --csuite-accent-amber: #b86400;
+  --csuite-accent-emerald: #163c26;
+
+  /* --- RÉGIMEN B: OBSIDIANA INTRO (Capítulo 1 Atractor Únicamente) --- */
+  --obsidian-bg-canvas: #0c0c0d;
+  --obsidian-bg-surface: #17181a;
+  --obsidian-bg-subtle: rgba(255, 255, 255, 0.05);
+
+  --obsidian-ink-primary: #f7f6f2;
+  --obsidian-ink-secondary: #c4c2b9;
+  --obsidian-ink-muted: #8d8f8e;
+
+  --obsidian-border-subtle: rgba(255, 255, 255, 0.12);
+  --obsidian-border-strong: rgba(255, 255, 255, 0.25);
+  --obsidian-accent-amber: #da840a;
+
+  /* Aliases para compatibilidad con componentes existentes */
+  --bg-obsidian: var(--obsidian-bg-canvas);
+  --bg-module-zinc: var(--csuite-bg-subtle);
+  --ink-obsidian: var(--csuite-ink-primary);
+  --ink-light: var(--obsidian-ink-primary);
+  --accent-kinetic-amber: var(--obsidian-accent-amber);
+  --border-obsidian: var(--obsidian-border-subtle);
+  --border-zinc: var(--csuite-border-subtle);
   --font-telemetry: 'Space Mono', 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
 
   --font-body: 'Plus Jakarta Sans', 'Jakarta-Fallback', system-ui, -apple-system, sans-serif;

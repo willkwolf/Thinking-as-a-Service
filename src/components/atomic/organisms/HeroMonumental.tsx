@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { AttractorCanvas } from '../atoms/AttractorCanvas';
 import { SectionIndicator } from '../atoms/SectionIndicator';
 import { CSuiteButton } from '../atoms/CSuiteButton';
@@ -11,7 +12,7 @@ export interface HeroMonumentalProps {
 
 /**
  * HeroMonumental: Monumental viewport section with full strange attractor background physics.
- * Synthesis of Axiom's 164px Funnel Display headline with Lumena's high-contrast editorial positioning.
+ * Exclusivity: Strange attractor particle physics and dynamic HUD are restricted to this Chapter 1 intro.
  */
 export function HeroMonumental({
   headline = 'Deje de automatizar el caos. Automatice el margen.',
@@ -19,14 +20,16 @@ export function HeroMonumental({
   onOpenIntake,
   className = '',
 }: HeroMonumentalProps) {
+  const [activeMode, setActiveMode] = useState<'equilibrium' | 'drift' | 'bifurcation'>('drift');
+
   return (
     <section
       id="iceberg-surface"
       data-atomic="org-hero"
       className={`org-hero-monumental ${className}`.trim()}
     >
-      <div className="org-hero-monumental__canvas-container" aria-hidden="true">
-        <AttractorCanvas particleCount={140} mode="drift" interactive={true} />
+      <div className="org-hero-monumental__canvas-container attractor-container" aria-hidden="true">
+        <AttractorCanvas particleCount={140} mode={activeMode} interactive={true} />
       </div>
 
       <div className="org-hero-monumental__content">
@@ -52,6 +55,38 @@ export function HeroMonumental({
             </CSuiteButton>
             <CSuiteButton variant="outline" href="#evidencia">
               Ver Evidencia Experimental
+            </CSuiteButton>
+          </div>
+        </div>
+
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1.5rem', marginTop: '1.5rem' }}>
+          <div className="attractor-hud" style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', background: 'rgba(255, 255, 255, 0.04)', padding: '0.35rem 0.75rem', borderRadius: '2px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+            <span style={{ fontFamily: 'var(--font-telemetry)', fontSize: '0.68rem', textTransform: 'uppercase', color: 'rgba(247, 246, 242, 0.65)', padding: '0 0.4rem' }}>
+              ATTRACTOR FIELD:
+            </span>
+            <CSuiteButton
+              variant={activeMode === 'equilibrium' ? 'primary' : 'outline'}
+              onClick={() => setActiveMode('equilibrium')}
+              className="attractor-btn"
+              style={{ padding: '0.25rem 0.65rem', fontSize: '0.7rem' }}
+            >
+              Equilibrio
+            </CSuiteButton>
+            <CSuiteButton
+              variant={activeMode === 'drift' ? 'primary' : 'outline'}
+              onClick={() => setActiveMode('drift')}
+              className="attractor-btn"
+              style={{ padding: '0.25rem 0.65rem', fontSize: '0.7rem' }}
+            >
+              Deriva
+            </CSuiteButton>
+            <CSuiteButton
+              variant={activeMode === 'bifurcation' ? 'primary' : 'outline'}
+              onClick={() => setActiveMode('bifurcation')}
+              className="attractor-btn"
+              style={{ padding: '0.25rem 0.65rem', fontSize: '0.7rem' }}
+            >
+              Bifurcación
             </CSuiteButton>
           </div>
         </div>

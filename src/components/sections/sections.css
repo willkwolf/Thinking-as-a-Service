@@ -1,62 +1,69 @@
-/* Architectural Iceberg Solid Tones */
+/* Architectural Lumena C-Suite Solid Tones (SSOT Consumed) */
 .layer--surface {
-  background: #f7f6f2;
+  background: var(--csuite-bg-canvas, #f7f6f2);
+  color: var(--csuite-ink-primary, #121614);
 }
 
 .layer--diagnosis {
-  background: #efece6;
+  background: var(--csuite-bg-subtle, #eeece4);
+  color: var(--csuite-ink-primary, #121614);
 }
 
 .layer--evidence {
-  background: #e2e6ed;
-  --ink: #0c142b;
-  --muted: #3a4b68;
+  background: var(--csuite-bg-canvas, #f7f6f2);
+  color: var(--csuite-ink-primary, #121614);
 }
 
 .layer--formula {
-  background: #1c2844;
+  background: var(--csuite-bg-subtle, #eeece4);
+  color: var(--csuite-ink-primary, #121614);
 }
 
 .layer--cemstwo {
-  background: #141e34;
+  background: var(--csuite-bg-canvas, #f7f6f2);
+  color: var(--csuite-ink-primary, #121614);
 }
 
 .layer--signal {
-  background: #0e1626;
+  background: var(--csuite-bg-subtle, #eeece4);
+  color: var(--csuite-ink-primary, #121614);
 }
 
 .layer--proposal {
-  background: #090e1a;
+  background: var(--csuite-bg-canvas, #f7f6f2);
+  color: var(--csuite-ink-primary, #121614);
 }
 
 .layer--depth {
-  background: #050810;
+  background: var(--csuite-bg-subtle, #eeece4);
+  color: var(--csuite-ink-primary, #121614);
 }
 
 .footer-layer {
-  background: #020408;
+  background: var(--csuite-bg-canvas, #f7f6f2);
+  color: var(--csuite-ink-primary, #121614);
 }
 
-/* Local CSS Scoping for Dark Background Layers & Footer (Light Mode) */
+/* Local CSS Scoping for Section Layers (Lumena C-Suite SSOT) */
 .layer--formula,
 .layer--cemstwo,
 .layer--signal,
 .layer--proposal,
 .layer--depth,
 .footer-layer {
-  --bg: #0c142b;
-  --bg-strong: #16223f;
-  --ink: #ffffff;
-  --muted: #d0def0;
-  --line: rgba(255, 255, 255, 0.18);
-  --line-strong: rgba(255, 255, 255, 0.35);
-  --panel: rgba(255, 255, 255, 0.05);
-  --panel-solid: rgba(16, 26, 44, 0.95);
-  --blueprint: #8bbce6;
-  --danger: #ff6b55;
-  --shadow: rgba(0, 0, 0, 0.35);
-  --amber: #f0b45f;
-  --circular: var(--blueprint);
+  --bg: var(--csuite-bg-canvas, #f7f6f2);
+  --bg-strong: var(--csuite-bg-subtle, #eeece4);
+  --ink: var(--csuite-ink-primary, #121614);
+  --muted: var(--csuite-ink-secondary, #3c4640);
+  --line: var(--csuite-border-subtle, rgba(18, 22, 20, 0.09));
+  --line-strong: var(--csuite-border-strong, rgba(18, 22, 20, 0.22));
+  --panel: var(--csuite-bg-surface, #ffffff);
+  --panel-solid: var(--csuite-bg-surface, #ffffff);
+  --blueprint: #b08d3e;
+  --danger: #9a2815;
+  --shadow: rgba(18, 22, 20, 0.05);
+  --amber: #da840a;
+  --circular: #163c26;
 }
 
 /* High-Contrast Button Styling inside Dark Layers & Dark Mode */

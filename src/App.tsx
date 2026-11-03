@@ -53,13 +53,13 @@ export default function App() {
       <main className="scroll-container" id="main-content">
         <HeroMonumental onOpenIntake={handleOpenIntake} />
         <DirectorManifesto />
-        <DiagnosisLayer onOpenIntake={handleOpenIntake} />
         <EmpiricalInsightsGrid />
+        <DiagnosisLayer onOpenIntake={handleOpenIntake} />
         <EvidenceLayer />
         <FormulaLayer />
         <CemstwoAttractorLab />
-        <SignalLayer />
         <AdvisoryPractices />
+        <SignalLayer />
         <ActionPlaybookSection onOpenIntake={handleOpenIntake} />
         <ProposalLayer />
         <DepthLayer />

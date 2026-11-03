@@ -10,36 +10,36 @@ const DEFAULT_INSIGHTS: FactInsightCardProps[] = [
   {
     metric: '67%',
     metricLabel: 'Iniciativas IA Sin Retorno',
-    title: 'La Ilusión de Automatizar sin Mapeo Ontológico',
-    description: 'Automatizar procesos rotos multiplica exponencialmente los costos de reconciliación interna y genera fricción sistémica.',
-    sourceCitation: 'MIT Sloan Management Review & BCG Global AI Survey',
+    title: 'Diagnóstico Formal y Mapeo de Restricciones (TOC)',
+    description: 'El 67% de iniciativas de automatización fracasan por falta de diagnóstico formal. Mapeamos dependencias organizacionales mediante marcos teóricos no lineales y Teoría de Restricciones para decisiones estructurales de alta certidumbre.',
+    sourceCitation: 'Casa Matriz Thinking-as-a-Service · Epistemología no lineal',
   },
   {
     metric: '10.2%',
-    metricLabel: 'Pérdida en Margen EBITDA',
-    title: 'El Drenaje Silencioso de la Complejidad No Diagnosticada',
-    description: 'Las dependencias no visibles entre capas operativas y de datos consumen hasta una décima parte del margen operativo neto.',
-    sourceCitation: 'Warwick Business School Complexity Index (GSI)',
+    metricLabel: 'EBITDA Drag Mitigado',
+    title: 'Auditoría Adversarial y Validación Rigurosa',
+    description: 'Marcos de auditoría adversarial y validación rigurosa de tecnologías emergentes antes de comprometer capital, infraestructura o reputación comercial.',
+    sourceCitation: 'Warwick Complexity Index & Protocolos Adversariales TaaS',
   },
   {
-    metric: '4.2x',
-    metricLabel: 'Flujos Informales vs Organigrama',
-    title: 'La Falacia Estructural de las Cajas y Líneas',
-    description: 'Las decisiones críticas fluyen por redes de influencia informal que ningún organigrama corporativo estándar es capaz de registrar.',
-    sourceCitation: 'Revista Latinoamericana de Psicología (CEMSTWO Network Study)',
+    metric: 'HitL',
+    metricLabel: 'Human-in-the-Loop',
+    title: 'Monitoreo Continuo y Gobernanza de Vanguardia',
+    description: 'Monitoreo continuo de modelos de vanguardia, taxonomías de riesgo operativo, soberanía de datos y directrices de cumplimiento estricto.',
+    sourceCitation: 'Taxonomía de Riesgo Agéntico & Soberanía de Datos',
   },
   {
     metric: 'ISO',
-    metricLabel: 'Estándar 30401 Internacional',
-    title: 'Gobernanza del Conocimiento y Aseguramiento Formal',
-    description: 'Sistemas de gestión auditables que aseguran que el conocimiento tácito se formaliza antes de alimentar modelos de lenguaje o agentes.',
+    metricLabel: 'Estándar 30401',
+    title: 'Formalización de Conocimiento Organizacional',
+    description: 'Sistemas de gestión que garantizan que el conocimiento tácito se formaliza en contratos rigurosos antes de comprometer infraestructura o modelos de lenguaje.',
     sourceCitation: 'International Organization for Standardization (ISO 30401)',
   },
 ];
 
 /**
- * EmpiricalInsightsGrid: Responsive grid of 4 inverted zinc insight modules.
- * Direct implementation of Axiom's inverted card contrast pattern (#f4f4f5).
+ * EmpiricalInsightsGrid: Responsive grid of 4 C-Suite Lumena insight modules.
+ * Articulates Pillar 03: Applied Research & Systems Thinking from Thinking-as-a-Service.
  */
 export function EmpiricalInsightsGrid({
   insights = DEFAULT_INSIGHTS,
@@ -53,21 +53,21 @@ export function EmpiricalInsightsGrid({
       style={{ padding: '6rem 2rem', maxWidth: '1360px', margin: '0 auto' }}
     >
       <div style={{ marginBottom: '3rem' }}>
-        <SectionIndicator label="Capítulo II · Evidencia y Auditoría Empírica" />
+        <SectionIndicator label="Capítulo II · Pilar 03 · Investigación Aplicada & Pensamiento Sistémico" />
         <h2
           style={{
             fontFamily: 'var(--font-display)',
             fontSize: 'clamp(2rem, 4vw, 3.2rem)',
             fontWeight: 400,
-            color: 'var(--ink-light, #f7f6f2)',
+            color: 'var(--csuite-ink-primary, #121614)',
             margin: '0.5rem 0 1rem 0',
             letterSpacing: '-0.02em',
           }}
         >
-          Datos contrastados frente a la narrativa de mercado.
+          Generación de Conocimiento (Knowledge / Research & Analytics)
         </h2>
-        <p style={{ color: 'rgba(247, 246, 242, 0.7)', maxWidth: '680px', fontSize: '1.02rem', lineHeight: 1.6 }}>
-          La complejidad organizacional no es un problema de software, sino una propiedad emergente de las redes humanas y tecnológicas.
+        <p style={{ color: 'var(--csuite-ink-secondary, #3c4640)', maxWidth: '820px', fontSize: '1.02rem', lineHeight: 1.6 }}>
+          Esta capacidad se articula formalmente desde nuestra Casa Matriz, <strong>Thinking-as-a-Service</strong>. Desde allí investigamos modelos de frontera, dinámica de sistemas complejos y protocolos de evaluación empírica para blindar las decisiones tecnológicas contra el hype comercial y la obsolescencia técnica.
         </p>
       </div>
 
