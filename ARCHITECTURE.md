@@ -10,12 +10,22 @@
 ## 1. EXECUTIVE OVERVIEW & ARCHITECTURAL MISSION
 
 ### 1.1 Core Business Mission & Value Proposition
-`Thinking-as-a-Service` is an executive-tier, high-ticket strategic consulting platform designed to convert enterprise C-Suite decision-makers (CEOs, COOs, VPs of Transformation) into advisory engagements ranging from strategic consulting packages (**$28,500 to $98,000 USD**) to entry diagnostic and playbook audits (**$7,500 to $37,000 USD**). 
+`Thinking-as-a-Service` is an executive-tier, high-ticket strategic consulting platform designed to convert enterprise C-Suite decision-makers (CEOs, COOs, CFOs, VPs of Operations/Transformation, Board Committees) into advisory engagements across **three fixed-scope, fixed-fee units**:
+
+| Unit | Public Name | Duration | Fixed Fee |
+|---|---|---|---|
+| **01** | Executive Complexity X-Ray | ~14 days | **USD 28,500** |
+| **02** | Forward Deployed Simplification | 8 weeks | **USD 79,000** |
+| **03** | Enterprise Systems Governance & Autonomy | 12 weeks | **USD 120,000** |
+
+**Full Sequence (independently contracted):** **USD 227,500**
 
 The fundamental business thesis of the firm is:
 > **"Deje de automatizar el caos. Automatice el margen."** (`src/content/site.ts:79`)
 
 Modern enterprises consistently make the multi-million-dollar mistake of deploying artificial intelligence, robotic process automation (RPA), and complex SaaS stacks directly on top of disordered, undocumented, and politically tangled organizational processes. `Thinking-as-a-Service` provides the antidote: rigorous, scientific systemic diagnosis based on Network Science, Organizational Cybernetics, and the proprietary **CEMSTWO** framework. We map the real network of organizational nodes, isolate systemic friction, and engineer operational simplicity *before* technology investment takes place.
+
+**Commercial Model:** Land & Expand — each unit independently contracted; preferred route sequential. 100% knowledge artifacts (ISO 30401), milestone-based payments, no hourly billing. Website pricing and copy sourced from `src/content/site.ts`; canonical internal specifications in OpenWiki (`business-model-and-offer.md`, `delivery-units.md`).
 
 ### 1.2 The 8-Layer Narrative "Iceberg" Architecture
 The landing page rejects the conventional SaaS marketing pattern (generic 3-column cards, purple blur gradients, floating emoji blobs). Instead, it guides the executive user through a vertical cognitive journey modeled as an **Iceberg** with 8 descending layers:
@@ -373,12 +383,13 @@ This section provides exhaustive, verified, and unambiguous answers to the 10 fu
 ---
 
 ### Q1: ¿Cuál es el propósito del repositorio y a qué usuario final sirve?
-- **Verified Answer**: `Thinking-as-a-Service` es una landing page y plataforma de conversión para consultoría estratégica C-Suite de alto valor. Abarca paquetes estratégicos integrales (**engagements de $28,500 a $98,000 USD**) así como diagnósticos y playbooks de entrada (**$7,500 a $37,000 USD**). Su propósito es convencer a líderes empresariales (CEOs, COOs, VPs de Transformación y Directores de Operaciones) de diagnosticar, auditar y reducir la complejidad sistémica y el desorden en sus procesos, personas y estructuras organizacionales **antes** de realizar inversiones costosas en automatización o inteligencia artificial ("Deje de automatizar el caos. Automatice el margen.").
+- **Verified Answer**: `Thinking-as-a-Service` es una landing page y plataforma de conversión para consultoría estratégica C-Suite de alto valor. Abarca **tres unidades de alcance cerrado y precio fijo**: Unidad 01 Executive Complexity X-Ray (~14 días, **USD 28,500**), Unidad 02 Forward Deployed Simplification (8 semanas, **USD 79,000**), Unidad 03 Enterprise Systems Governance & Autonomy (12 semanas, **USD 120,000**). Su propósito es convencer a líderes empresariales (CEOs, COOs, CFOs, VPs de Operaciones/Transformación, Comités de Junta) de diagnosticar, auditar y reducir la complejidad sistémica y el desorden en sus procesos, personas y estructuras organizacionales **antes** de realizar inversiones costosas en automatización o inteligencia artificial ("Deje de automatizar el caos. Automatice el margen.").
 - **Authoritative References**:
-  - `README.md:1-12`
+  - `README.md:1-20`
   - `src/content/site.ts:46-52` (Metadata: `"Consultoría ejecutiva de alto impacto: diagnostique la complejidad que destruye valor y active simplicidad operativa antes de automatizar con IA"`)
   - `src/content/site.ts:79-84` (Hero copy and value proposition)
-  - `src/content/site.ts:346-445` (ES) / `745-845` (EN) (Paquetes estratégicos: Exploración de Terreno $28,500 USD, Modelado y Sondas $68,000 USD, Estrategia Simplicity $98,000 USD) y capas de diagnóstico/auditoría ($7,500–$37,000 USD)
+  - `src/content/site.ts:440-560` (ES) / `970-1060` (EN) (Tres unidades: Unit 01 $28,500, Unit 02 $79,000, Unit 03 $120,000)
+  - OpenWiki: `business-model-and-offer.md`, `delivery-units.md`
 
 ---
 

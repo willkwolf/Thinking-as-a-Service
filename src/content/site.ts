@@ -406,17 +406,17 @@ export const siteContent = {
     pricing: {
       eyebrow: 'PROPUESTAS COMERCIALES',
       title: 'Propuestas Comerciales: Modelo Land & Expand',
-      lead: 'Estructura de consultoría técnica de alcance cerrado y entregables verificables bajo estándar ISO 30401. Implementamos un modelo Land & Expand: comience con un Executive Complexity X-Ray en 14 días a precio cerrado y escale a Retainer FDE continuo sobre los nodos críticos identificados.',
+      lead: 'Estructura de consultoría técnica de alcance cerrado y entregables verificables bajo estándar ISO 30401. Tres unidades contratables independientemente: comience con un Executive Complexity X-Ray en ~14 días a precio fijo y escale a Forward Deployed Simplification y Enterprise Systems Governance & Autonomy según resultados.',
       regionLabel: 'Seleccione su región:',
-      packageLabel: 'Seleccione un paquete de intervención:',
+      packageLabel: 'Seleccione una unidad de intervención:',
       deliverablesLabel: 'Entregables Clave Incluidos (ISO 30401):',
-      durationLabel: 'Duración Estimada del Ciclo:',
+      durationLabel: 'Duración Estimada:',
       summaryTitle: 'Resumen de la Propuesta Comercial',
       summaryTotal: 'Inversión Total Estimada:',
-      summaryNote: 'Tarifas de alcance cerrado con entregables ejecutivos garantizados.',
+      summaryNote: 'Tarifas de alcance cerrado con entregables ejecutivos garantizados. Cada unidad se contrata independientemente.',
       procurementBenchmarkLabel: 'Benchmark de Dedicación (*):',
       procurementAsteriskNote:
-        '* Nota para Comités de Compras y Procurement: La facturación se rige 100% sobre artefactos de conocimiento y entregables verificables bajo estándar ISO 30401, sin bolsas de horas abiertas ni facturación por tiempo consumido. La estimación técnica de dedicación (~115h / ~310h / ~470h de equipo multidisciplinario) se provee exclusivamente como referencia métrica para procesos de homologación de proveedores y auditoría interna de compras.',
+        '* Nota para Comités de Compras y Procurement: La facturación se rige 100% sobre artefactos de conocimiento y entregables verificables bajo estándar ISO 30401, sin bolsas de horas abiertas ni facturación por tiempo consumido. La estimación técnica de dedicación planificada (~126h / ~341h / ~517h de equipo multidisciplinario, incluye reserva de alineación y aseguramiento 12%) se provee exclusivamente como referencia métrica para procesos de homologación de proveedores y auditoría interna de compras.',
       ctaSend: 'Generar Propuesta y Enviar por WhatsApp',
       copySuccess: '¡Propuesta copiada al portapapeles!',
       copyButton: 'Copiar Propuesta al Portapapeles',
@@ -439,93 +439,98 @@ export const siteContent = {
       },
       packages: [
         {
-          id: 'exploration',
-          phase: 'Fase 1 · ~14 Días (Sprint de Entrada)',
+          id: 'unit01',
+          phase: 'Unidad 01 · ~14 Días',
           basePrice: 28500,
-          referenceHours: '~115 hrs',
-          procurementNote: '* Benchmark de homologación: ~115 hrs estimadas de equipo multidisciplinario.',
-          artifactsObjective: 'Identificar iniciativas zombis, silos operacionales y cuellos de botella que tensionan el EBITDA en un sprint estructurado de ~14 días.',
+          referenceHours: '~126 hrs planificadas',
+          procurementNote: '* Benchmark de homologación: ~126 hrs planificadas (incluye reserva 12% alineación/aseguramiento).',
+          artifactsObjective: 'Establecer visión basada en evidencia de cómo opera una parte prioritaria de la organización y dónde la complejidad destruye o constriñe valor.',
           deliverables: [
-            'Grafo Snapshot Interactivo Privado (Topología real de decisiones y silos)',
-            'Playbook de Poda y Simplificación Operativa (Ranking analítico de qué eliminar)',
-            'Scorecard de Exposición y Deuda Estructural (ISO 30401)',
-            'Matriz de Vulnerabilidad Pre-IA y Fugas de Margen',
-            'Sesión de Lectura Ejecutiva C-Suite (90 min con Sponsor Ejecutivo)',
+            'Mapa de Realidad Organizacional (Actores, trabajo, rutas de decisión, dependencias, interfaces)',
+            'Snapshot Estructural CEMSTWO (7 dimensiones, hallazgos clave, fuentes, limitaciones)',
+            'Registro de Evidencia y Fricción (Hallazgos con tipo de evidencia, fuente, período, confianza, contraevidencia)',
+            'Matriz de Decisión Pre-IA (Qué detener, preservar, simplificar, rediseñar, aumentar, automatizar, investigar)',
+            'Playbook de Simplificación Operativa (Intervenciones priorizadas, razones, dependencias, dueños, resultados esperados)',
+            'Briefing Ejecutivo de Decisión (Lectura de 90 min para Sponsor y liderazgo)',
+            'Esquema de Acciones 30–60–90 Días (Acciones iniciales, dueños a asignar, medidas, puntos de revisión)',
           ],
           usa: {
-            name: 'Fase 1: Executive Complexity X-Ray (~14 Días / Fixed Scope)',
-            desc: 'Sprint estructurado de ~14 días a alcance cerrado: radiografía analítica de la red real de decisiones para detectar cuellos de botella e interfaces críticas antes de autorizar inversión en software o IA.',
-            targetBuyer: 'Dirección de Operaciones (COO), Finanzas (CFO) y CEO buscando frenar la destrucción de EBITDA y acotar riesgos.'
+            name: 'Unit 01: Executive Complexity X-Ray (~14 Days / Fixed Scope)',
+            desc: 'Structured ~14-day sprint under fixed scope: analytical x-ray of real decision networks detecting bottlenecks and critical interfaces before committing software or AI capital.',
+            targetBuyer: 'Chief Operating Officers (COO), Chief Financial Officers (CFO), and CEOs seeking to halt EBITDA destruction and bound risks.'
           },
           canada: {
-            name: 'Phase 1: Executive Complexity X-Ray (~14-Day Reality Audit)',
-            desc: 'Sprint de ~14 días para mapear la red real de flujos de conocimiento, dependencias no documentadas y gobernanza pre-IA, sin requerir accesos profundos de TI.',
-            targetBuyer: 'Dirección de Operaciones (COO) y Comités de Transformación enfocados en eficiencia y compliance responsable.'
+            name: 'Unit 01: Executive Complexity X-Ray (~14-Day Reality Audit)',
+            desc: 'Structured ~14-day sprint mapping real knowledge flows, undocumented dependencies, and pre-AI governance, without demanding deep IT integrations.',
+            targetBuyer: 'Chief Operating Officers (COO) and Governance Committees focused on responsible efficiency.'
           },
           latam: {
-            name: 'Fase 1: Radiografía de Complejidad Organizacional (~14 Días)',
+            name: 'Unidad 01: Radiografía de Complejidad Ejecutiva (~14 Días)',
             desc: 'Diagnóstico ejecutivo en ~14 días para visibilizar cuellos de botella informales, desarticular silos y estabilizar el margen operativo antes de implementar tecnología.',
             targetBuyer: 'Dirección General (CEO) y Gerencia de Operaciones comprometidas con desburocratizar la ejecución.'
           }
         },
         {
-          id: 'modeling',
-          phase: 'Fase 2 · 8 Semanas (Retainer Mensual FDE)',
-          basePrice: 68000,
-          referenceHours: '~310 hrs',
-          procurementNote: '* Benchmark de homologación: ~310 hrs estimadas de equipo multidisciplinario.',
-          artifactsObjective: 'Ejecutar el Playbook de Poda y mantener la Ontología Viva sobre los nodos críticos identificados en Fase 1.',
+          id: 'unit02',
+          phase: 'Unidad 02 · 8 Semanas',
+          basePrice: 79000,
+          referenceHours: '~341 hrs planificadas',
+          procurementNote: '* Benchmark de homologación: ~341 hrs planificadas (incluye reserva 12% alineación/aseguramiento).',
+          artifactsObjective: 'Rediseñar un flujo de trabajo diagnosticado y configurar/validar una solución piloto acotada con el equipo operativo del cliente.',
           deliverables: [
-            'Asignación Técnica de Forward Deployed Engineer (FDE) en Nodos Críticos',
-            'Ontología Viva y Mantenimiento Continuo del Grafo de Decisiones',
-            'Protocolos de Poda Operativa y Desacoplamiento de Interfaces',
-            'Vetting Técnico y Auditoría Pre-IA de Nuevas Herramientas / Agentes',
-            'Monitoreo Continuo de Latencia Decisional y Blindaje de Margen (ISO 30401)',
+            'Arquitectura de Flujo de Trabajo Estado Futuro (Flujo, traspasos, roles, derechos de decisión, excepciones, dependencias, puntos de control)',
+            'Modelo de Responsabilidad Humano–IA (Decisiones humanas, apoyo IA, acciones autorizadas, puertas de aprobación, escalamiento, rendición de cuentas)',
+            'Piloto de Trabajo Configurado (Piloto acotado y demostrable en entorno de prueba/piloto acordado)',
+            'Informe de Evaluación y Calidad (Escenarios de prueba, resultados esperados, resultados reales, modos de fallo, excepciones, limitaciones)',
+            'Comparación de Rendimiento Operacional (Medidas baseline y piloto, ventana de medición, cambio observado, advertencias de atribución)',
+            'Hoja de Ruta de Implementación y Escalado (Decisiones requeridas, dependencias, prerrequisitos de producción, dueños, criterios escalar/detener)',
           ],
           usa: {
-            name: 'Fase 2: Forward Deployed Simplification & Live Ontology (Retainer FDE)',
-            desc: 'Suscripción mensual de ingeniería desplegada (FDE) para ejecutar el Playbook de Poda, mantener la ontología viva del negocio y blindar el margen en los nodos críticos diagnosticados.',
-            targetBuyer: 'Sponsor ejecutivo (COO / CTO) que requiere ejecución técnica continua sin contratar burocracia externa.'
+            name: 'Unit 02: Forward Deployed Simplification (8 Weeks / Fixed Scope)',
+            desc: 'Redesign a diagnosed workflow and configure/validate a bounded working pilot with the client\'s operational team. Hybrid execution model.',
+            targetBuyer: 'Executive Sponsors (COO / CTO) requiring technical execution without hiring external bureaucracy.'
           },
           canada: {
-            name: 'Phase 2: Forward Deployed Simplification & Live Ontology',
-            desc: 'Suscripción FDE enfocada en la gobernanza viva de interfaces, verificación de flujos de decisión y aseguramiento de adopción responsable sobre la arquitectura simplificada.',
-            targetBuyer: 'Dirección de Transformación Digital y Operaciones liderando la gobernanza de sistemas vivos.'
+            name: 'Unit 02: Forward Deployed Simplification (8 Weeks)',
+            desc: 'Workflow redesign and pilot validation focused on live interface governance, decision flow verification, and responsible adoption.',
+            targetBuyer: 'Transformation and Operations Directors leading live systems governance.'
           },
           latam: {
-            name: 'Fase 2: Simplificación Desplegada y Ontología Viva (Retainer FDE)',
-            desc: 'Capacidad técnica asignada para erradicar silos, disolver comités redundantes y mantener actualizado el mapa de red operativo sin dilatar la ejecución.',
-            targetBuyer: 'Gerencias de Operaciones y Transformación que necesitan acompañamiento directo en la poda operativa.'
+            name: 'Unidad 02: Simplificación Desplegada (8 Semanas)',
+            desc: 'Rediseño de flujo de trabajo y validación de piloto acotado para erradicar silos, disolver comités redundantes y mantener el mapa de red operativo calibrado.',
+            targetBuyer: 'Gerencias de Operaciones y Transformación que necesitan ejecución directa en la simplificación operativa.'
           }
         },
         {
-          id: 'gestation',
-          phase: 'Fase 2 · 12 Semanas (Retainer Trimestral Enterprise)',
-          basePrice: 98000,
-          referenceHours: '~470 hrs',
-          procurementNote: '* Benchmark de homologación: ~470 hrs estimadas de equipo multidisciplinario.',
-          artifactsObjective: 'Gobernanza ontológica integral de escala, comité de decisiones críticas y blindaje pre-IA multi-dominio.',
+          id: 'unit03',
+          phase: 'Unidad 03 · 12 Semanas',
+          basePrice: 120000,
+          referenceHours: '~517 hrs planificadas',
+          procurementNote: '* Benchmark de homologación: ~517 hrs planificadas (incluye reserva 12% alineación/aseguramiento).',
+          artifactsObjective: 'Institucionalizar gobernanza, propiedad del conocimiento, monitoreo de desempeño y capacidad interna para el modelo operativo rediseñado.',
           deliverables: [
-            'Célula FDE Dedicada para Rediseño Sistémico Continuo',
-            'Gobernanza y Sincronización Multi-Grafo de la Red Organizacional',
-            'Auditoría Pre-Adquisición de Software, Copilotos y Agentes de IA',
-            'Comité Quincenal de Inteligencia Decisional con la Junta Directiva',
-            'Protección Continua del EBITDA Operativo frente a la Re-acumulación de Complejidad',
+            'Mapa Operativo/Conocimiento Vivo (Actores acotados, propiedad de procesos, rutas de decisión, dependencias de conocimiento, reglas de actualización)',
+            'Marco de Gobernanza de IA y Automatización (Admisión, evaluación, aprobación, aceptación de riesgo, monitoreo, cambio, retiro)',
+            'Scorecard de Salud Operacional (Medidas acordadas, baseline, dueño, frecuencia, umbrales, interpretación)',
+            'Registro de Deriva de Complejidad (Nueva/recurrente fricción, interfaces añadidas, dependencias no gestionadas, decisiones correctivas)',
+            'Matriz de Propiedad de Conocimiento y Decisiones (Roles responsables nombrados y rutas de escalamiento)',
+            'Paquete de Transferencia de Capacidad (Playbooks, rutinas operativas, materiales de entrenamiento, registros de traspaso)',
+            'Evaluación de Autonomía y Gobernanza (Evidencia de capacidad del cliente para mantener el modelo operativo y dependencias no resueltas)',
           ],
           usa: {
-            name: 'Fase 2: Forward Deployed Enterprise Shield (Quarterly FDE Retainer)',
-            desc: 'Acompañamiento directivo y capacidad técnica FDE de escala trimestral para blindar decisiones de capital, tecnología y expansión contra la re-introducción de complejidad destructiva.',
-            targetBuyer: 'CEO y Junta Directiva liderando la protección global del margen EBITDA y la disciplina pre-IA.'
+            name: 'Unit 03: Enterprise Systems Governance & Autonomy (12 Weeks / Fixed Scope)',
+            desc: 'Institutionalize governance, knowledge ownership, performance monitoring, and internal capability for the redesigned operating model.',
+            targetBuyer: 'CEOs and Board Members safeguarding total operating EBITDA and enforcing pre-AI discipline.'
           },
           canada: {
-            name: 'Phase 2: Enterprise Systems Governance & Live Ontology (Quarterly Retainer)',
-            desc: 'Gobernanza integral de ontologías vivas y arquitectura de decisiones a nivel corporativo, asegurando transparencia, cumplimiento normativo y preservación de valor.',
-            targetBuyer: 'Dirección General (CEO) y Comités Ejecutivos optimizando el valor corporativo a largo plazo.'
+            name: 'Unit 03: Enterprise Systems Governance & Autonomy (12 Weeks)',
+            desc: 'End-to-end governance framework for AI/automation, operational health monitoring, and capability transfer for sustained autonomy.',
+            targetBuyer: 'Managing Directors (CEO) and Executive Committees optimizing enterprise resilience.'
           },
           latam: {
-            name: 'Fase 2: Blindaje Sistémico Enterprise (Retainer Trimestral FDE)',
-            desc: 'Retainer estratégico y operativo continuo para mantener la red organizacional ágil, prevenir la proliferación de feudos y garantizar retornos reales de automatización.',
-            targetBuyer: 'Dirección General (CEO) y VP de Operaciones comprometidos con la resiliencia estructural.'
+            name: 'Unidad 03: Gobernanza de Sistemas Empresariales y Autonomía (12 Semanas)',
+            desc: 'Institucionalizar gobernanza, propiedad del conocimiento, monitoreo y capacidad interna para mantener flujos rediseñados sin dependencia externa.',
+            targetBuyer: 'Dirección General (CEO) y VP de Operaciones comprometidos con la salud estructural empresarial.'
           }
         }
       ]
@@ -933,17 +938,17 @@ export const siteContent = {
     pricing: {
       eyebrow: 'COMMERCIAL PROPOSALS',
       title: 'Commercial Proposals: Land & Expand Model',
-      lead: 'Fixed-scope technical consulting structure with verifiable deliverables under ISO 30401 standards. We operate a Land & Expand model: start with a 14-day fixed-price Executive Complexity X-Ray and expand strictly into an ongoing FDE Retainer on diagnosed critical nodes.',
+      lead: 'Fixed-scope technical consulting structure with verifiable deliverables under ISO 30401 standards. Three independently contracted units: start with a ~14-day fixed-price Executive Complexity X-Ray and scale to Forward Deployed Simplification and Enterprise Systems Governance & Autonomy based on results.',
       regionLabel: 'Select your region:',
-      packageLabel: 'Select an intervention package:',
+      packageLabel: 'Select an intervention unit:',
       deliverablesLabel: 'Key Verifiable Deliverables (ISO 30401):',
-      durationLabel: 'Estimated Cycle Duration:',
+      durationLabel: 'Estimated Duration:',
       summaryTitle: 'Commercial Proposal Summary',
       summaryTotal: 'Estimated Total Investment:',
-      summaryNote: 'Fixed-scope rates backed by guaranteed executive deliverables.',
+      summaryNote: 'Fixed-scope rates backed by guaranteed executive deliverables. Each unit is contracted independently.',
       procurementBenchmarkLabel: 'Technical Dedication Benchmark (*):',
       procurementAsteriskNote:
-        '* Note for Purchasing & Procurement Committees: Invoicing is 100% fixed-scope based on knowledge artifacts and verifiable deliverables under ISO 30401, with zero open-ended hourly billing or time-and-materials consumption. Multidisciplinary effort estimates (~115h / ~310h / ~470h) are provided solely as an internal benchmark for enterprise procurement homologation checklists.',
+        '* Note for Purchasing & Procurement Committees: Invoicing is 100% fixed-scope based on knowledge artifacts and verifiable deliverables under ISO 30401, with zero open-ended hourly billing or time-and-materials consumption. Multidisciplinary planned effort estimates (~126h / ~341h / ~517h, includes 12% alignment/assurance reserve) are provided solely as an internal benchmark for enterprise procurement homologation checklists.',
       ctaSend: 'Generate & Send Proposal via WhatsApp',
       copySuccess: 'Proposal copied to clipboard!',
       copyButton: 'Copy Proposal to Clipboard',
@@ -966,93 +971,98 @@ export const siteContent = {
       },
       packages: [
         {
-          id: 'exploration',
-          phase: 'Phase 1 · ~14 Days (Entry Sprint)',
+          id: 'unit01',
+          phase: 'Unit 01 · ~14 Days',
           basePrice: 28500,
-          referenceHours: '~115 hrs',
-          procurementNote: '* Homologation benchmark: ~115 hrs estimated multidisciplinary team dedication.',
-          artifactsObjective: 'Identify zombie initiatives, operational silos, and bottlenecks impacting EBITDA in a structured ~14-day sprint.',
+          referenceHours: '~126 hrs planned',
+          procurementNote: '* Homologation benchmark: ~126 hrs planned (includes 12% alignment/assurance reserve).',
+          artifactsObjective: 'Establish an evidence-led view of how a priority part of the organization operates and where complexity destroys or constrains value.',
           deliverables: [
-            'Private Interactive Snapshot Graph (Real decision topology & silo mapping)',
-            'Pruning & Operational Simplification Playbook (Analytical ranking of what to eliminate)',
-            'Structural Exposure & Knowledge Debt Scorecard (ISO 30401)',
-            'Pre-AI Vulnerability & Margin Drain Matrix',
-            'C-Suite Executive Readout Session (90-min briefing with Executive Sponsor)',
+            'Organizational Reality Map (Actors, work, decision routes, dependencies, interfaces)',
+            'CEMSTWO Structural Snapshot (7 dimensions, key findings, sources, limitations)',
+            'Evidence & Friction Register (Findings with evidence type, source, period, confidence, counterevidence)',
+            'Pre-AI Investment Decision Matrix (Stop, preserve, simplify, redesign, augment, automate, investigate)',
+            'Operational Simplification Playbook (Prioritized interventions, reasons, dependencies, owners, expected outcomes)',
+            'Executive Decision Briefing (90-min readout for sponsor and leadership)',
+            '30–60–90-Day Action Outline (Initial actions, owners to assign, measures, review points)',
           ],
           usa: {
-            name: 'Phase 1: Executive Complexity X-Ray (~14 Days / Fixed Scope)',
+            name: 'Unit 01: Executive Complexity X-Ray (~14 Days / Fixed Scope)',
             desc: 'Structured ~14-day sprint under fixed scope: analytical x-ray of real decision networks detecting bottlenecks and critical interfaces before committing software or AI capital.',
-            targetBuyer: 'Chief Operating Officers (COO), Chief Financial Officers (CFO), and CEOs seeking to halt EBITDA destruction.'
+            targetBuyer: 'Chief Operating Officers (COO), Chief Financial Officers (CFO), and CEOs seeking to halt EBITDA destruction and bound risks.'
           },
           canada: {
-            name: 'Phase 1: Executive Complexity X-Ray (~14-Day Reality Audit)',
+            name: 'Unit 01: Executive Complexity X-Ray (~14-Day Reality Audit)',
             desc: 'Structured ~14-day sprint mapping real knowledge flows, undocumented dependencies, and pre-AI governance, without demanding deep IT integrations.',
             targetBuyer: 'Chief Operating Officers (COO) and Governance Committees focused on responsible efficiency.'
           },
           latam: {
-            name: 'Phase 1: Organizational Complexity X-Ray (~14 Days)',
+            name: 'Unit 01: Executive Complexity X-Ray (~14 Days)',
             desc: 'Structured ~14-day executive diagnostic mapping informal bottlenecks, breaking down silos, and stabilizing operating margins before deploying technology.',
             targetBuyer: 'Managing Directors (CEO) and Operations Heads committed to cutting bureaucratic friction.'
           }
         },
         {
-          id: 'modeling',
-          phase: 'Phase 2 · 8 Weeks (Monthly FDE Retainer)',
-          basePrice: 68000,
-          referenceHours: '~310 hrs',
-          procurementNote: '* Homologation benchmark: ~310 hrs estimated multidisciplinary team dedication.',
-          artifactsObjective: 'Execute the Pruning Playbook and maintain the Live Ontology across critical nodes identified in Phase 1.',
+          id: 'unit02',
+          phase: 'Unit 02 · 8 Weeks',
+          basePrice: 79000,
+          referenceHours: '~341 hrs planned',
+          procurementNote: '* Homologation benchmark: ~341 hrs planned (includes 12% alignment/assurance reserve).',
+          artifactsObjective: 'Redesign a diagnosed workflow and configure/validate a bounded working pilot with the client\'s operational team.',
           deliverables: [
-            'Forward Deployed Engineer (FDE) Capacity Assigned to Critical Nodes',
-            'Live Ontology & Continuous Decision Graph Maintenance',
-            'Operational Pruning Protocols & Interface Decoupling',
-            'Technical Vetting & Pre-AI Audit of New Software / Agents',
-            'Continuous Decision Latency Monitoring & Margin Safeguarding (ISO 30401)',
+            'Future-State Workflow Architecture (Workflow, handoffs, roles, decision rights, exceptions, dependencies, control points)',
+            'Human–AI Responsibility Model (Human decisions, AI support, authorized actions, approval gates, escalation, accountability)',
+            'Configured Working Pilot (Bounded, demonstrable pilot in agreed test/pilot environment)',
+            'Evaluation & Quality Report (Test scenarios, expected outcomes, actual results, failure modes, exceptions, limitations)',
+            'Operational Performance Comparison (Baseline and pilot measures, measurement window, observed change, attribution caveats)',
+            'Implementation & Scaling Roadmap (Required decisions, dependencies, production prerequisites, ownership, scale/stop criteria)',
           ],
           usa: {
-            name: 'Phase 2: Forward Deployed Simplification & Live Ontology (FDE Retainer)',
-            desc: 'Monthly Forward Deployed Engineering subscription to execute the Pruning Playbook, maintain the live ontology, and safeguard margins across diagnosed critical nodes.',
+            name: 'Unit 02: Forward Deployed Simplification (8 Weeks / Fixed Scope)',
+            desc: 'Redesign a diagnosed workflow and configure/validate a bounded working pilot with the client\'s operational team. Hybrid execution model.',
             targetBuyer: 'Executive Sponsors (COO / CTO) requiring technical execution without hiring external bureaucracy.'
           },
           canada: {
-            name: 'Phase 2: Forward Deployed Simplification & Live Ontology',
-            desc: 'Monthly FDE subscription focused on live interface governance, decision flow verification, and responsible adoption over the simplified architecture.',
+            name: 'Unit 02: Forward Deployed Simplification (8 Weeks)',
+            desc: 'Workflow redesign and pilot validation focused on live interface governance, decision flow verification, and responsible adoption.',
             targetBuyer: 'Transformation and Operations Directors leading live systems governance.'
           },
           latam: {
-            name: 'Phase 2: Forward Deployed Simplification & Live Ontology (FDE Retainer)',
-            desc: 'Assigned engineering capacity to eradicate silos, dissolve redundant committees, and keep operational network maps continuously calibrated.',
-            targetBuyer: 'Operations and Transformation Heads requiring hands-on operational pruning execution.'
+            name: 'Unit 02: Forward Deployed Simplification (8 Weeks)',
+            desc: 'Workflow redesign and bounded pilot validation to eradicate silos, dissolve redundant committees, and keep operational network maps calibrated.',
+            targetBuyer: 'Operations and Transformation Heads requiring hands-on operational simplification execution.'
           }
         },
         {
-          id: 'gestation',
-          phase: 'Phase 2 · 12 Weeks (Enterprise Quarterly Retainer)',
-          basePrice: 98000,
-          referenceHours: '~470 hrs',
-          procurementNote: '* Homologation benchmark: ~470 hrs estimated multidisciplinary team dedication.',
-          artifactsObjective: 'Comprehensive enterprise ontological governance, critical decision council, and multi-domain pre-AI shielding.',
+          id: 'unit03',
+          phase: 'Unit 03 · 12 Weeks',
+          basePrice: 120000,
+          referenceHours: '~517 hrs planned',
+          procurementNote: '* Homologation benchmark: ~517 hrs planned (includes 12% alignment/assurance reserve).',
+          artifactsObjective: 'Institutionalize governance, knowledge ownership, performance monitoring, and internal capability for the redesigned operating model.',
           deliverables: [
-            'Dedicated FDE Pod for Continuous Systems Redesign',
-            'Multi-Graph Synchronization & Enterprise Organizational Mapping',
-            'Pre-Acquisition Audit of Software, Copilots, and AI Agents',
-            'Bi-Weekly Decision Intelligence Briefings with C-Suite & Board',
-            'Continuous Operating EBITDA Protection Against Complexity Re-Accumulation',
+            'Living Operating / Knowledge Map (Scoped actors, process ownership, decision routes, knowledge dependencies, update rules)',
+            'AI & Automation Governance Framework (Intake, assessment, approval, risk acceptance, monitoring, change, retirement)',
+            'Operational Health Scorecard (Agreed measures, baseline, owner, frequency, thresholds, interpretation)',
+            'Complexity Drift Register (New/recurring friction, added interfaces, unmanaged dependencies, corrective decisions)',
+            'Knowledge & Decision Ownership Matrix (Named accountable roles and escalation routes)',
+            'Capability Transfer Pack (Playbooks, operating routines, training materials, handover records)',
+            'Autonomy & Governance Assessment (Evidence of client ability to maintain operating model and unresolved dependencies)',
           ],
           usa: {
-            name: 'Phase 2: Forward Deployed Enterprise Shield (Quarterly FDE Retainer)',
-            desc: 'Executive advisory and dedicated FDE capacity over a quarterly horizon to shield capital, technology, and expansion decisions against the re-accumulation of destructive complexity.',
+            name: 'Unit 03: Enterprise Systems Governance & Autonomy (12 Weeks / Fixed Scope)',
+            desc: 'Institutionalize governance, knowledge ownership, performance monitoring, and internal capability for the redesigned operating model.',
             targetBuyer: 'CEOs and Board Members safeguarding total operating EBITDA and enforcing pre-AI discipline.'
           },
           canada: {
-            name: 'Phase 2: Enterprise Systems Governance & Live Ontology (Quarterly Retainer)',
-            desc: 'End-to-end live ontology governance and decision architecture across enterprise operations, ensuring transparency, compliance, and long-term value preservation.',
+            name: 'Unit 03: Enterprise Systems Governance & Autonomy (12 Weeks)',
+            desc: 'End-to-end governance framework for AI/automation, operational health monitoring, and capability transfer for sustained autonomy.',
             targetBuyer: 'Managing Directors (CEO) and Executive Committees optimizing enterprise resilience.'
           },
           latam: {
-            name: 'Phase 2: Enterprise Systems Shield (Quarterly FDE Retainer)',
-            desc: 'Continuous strategic and operational retainer to maintain network agility, prevent silo proliferation, and guarantee measurable automation returns.',
-            targetBuyer: 'Managing Directors (CEO) and Operations VPs committed to enterprise operational health.'
+            name: 'Unit 03: Enterprise Systems Governance & Autonomy (12 Weeks)',
+            desc: 'Institutionalize governance, knowledge ownership, monitoring, and internal capability to sustain redesigned workflows without external dependency.',
+            targetBuyer: 'Managing Directors (CEO) and VPs of Operations committed to enterprise structural health.'
           }
         }
       ]

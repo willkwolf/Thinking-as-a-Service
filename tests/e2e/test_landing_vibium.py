@@ -374,8 +374,8 @@ def test_pricing_and_methodology_copy_integrity(vibe, base_url):
     assert "procurement" in proposal_text.lower() or "compras" in proposal_text.lower(), (
         "Proposal section missing procurement benchmark asterisk note"
     )
-    assert "~115 hrs" in proposal_text or "~115h" in proposal_text, (
-        "Proposal section missing reference hours benchmark for procurement"
+    assert "~126" in proposal_text or "~341" in proposal_text or "~517" in proposal_text, (
+        "Proposal section missing reference hours benchmark for procurement (~126/~341/~517 hrs)"
     )
     assert (
         "artefactos de conocimiento" in proposal_text.lower()
@@ -476,40 +476,40 @@ def test_regional_currency_pricing_toggle(vibe, base_url):
     total_amount_elem = vibe.find(".total-amount")
     assert total_amount_elem is not None, "Could not find .total-amount element"
 
-    # Initial package is exploration ($28,500)
+    # Initial package is unit01 ($28,500)
     assert "$28,500" in total_amount_elem.text(), f"Expected $28,500 USD, got: '{total_amount_elem.text()}'"
 
-    # Click second package (modeling -> $68,000)
+    # Click second package (unit02 -> $79,000)
     packages[1].click()
 
-    def is_modeling_price():
+    def is_unit02_price():
         elem = vibe.find(".total-amount")
-        return elem is not None and "$68,000" in elem.text()
+        return elem is not None and "$79,000" in elem.text()
 
     wait_for_condition(
-        is_modeling_price,
+        is_unit02_price,
         timeout=3.5,
-        failure_message=f"Selecting second package failed to update price to $68,000: '{total_amount_elem.text()}'",
+        failure_message=f"Selecting second package failed to update price to $79,000: '{total_amount_elem.text()}'",
     )
 
-    # Click third package (gestation -> $98,000)
+    # Click third package (unit03 -> $120,000)
     packages[2].click()
 
-    def is_gestation_price():
+    def is_unit03_price():
         elem = vibe.find(".total-amount")
-        return elem is not None and "$98,000" in elem.text()
+        return elem is not None and "$120,000" in elem.text()
 
     wait_for_condition(
-        is_gestation_price,
+        is_unit03_price,
         timeout=3.5,
-        failure_message=f"Selecting third package failed to update price to $98,000: '{total_amount_elem.text()}'",
+        failure_message=f"Selecting third package failed to update price to $120,000: '{total_amount_elem.text()}'",
     )
 
     # 6. Verify WhatsApp proposal CTA contains dynamic parameters
     whatsapp_cta = vibe.find(".summary-actions a[href*='wa.me']")
     assert whatsapp_cta is not None, "Could not find WhatsApp proposal CTA link"
     cta_href = whatsapp_cta.getAttribute("href") or ""
-    assert "98%2C000" in cta_href or "98,000" in cta_href or "LATAM" in cta_href, (
+    assert "120%2C000" in cta_href or "120,000" in cta_href or "LATAM" in cta_href, (
         f"WhatsApp link did not dynamically capture selected package/region payload: '{cta_href}'"
     )
 

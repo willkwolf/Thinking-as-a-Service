@@ -18,14 +18,32 @@ Every agent operating within this repository must adhere to the rules, boundarie
 
 This workspace contains an internal `openwiki/` evidence index for local agents and contributors (untracked in public git). It provides just-in-time context for domain methodology, architectural decisions, and product execution horizons:
 
+### Business Logic & Delivery Governance (Canonical — TAS-BIZ-DELIVERY-001)
+- Documentation Register: `openwiki/documentation-register.md`
+- Business Model & Offer: `openwiki/business-model-and-offer.md`
+- Delivery Governance: `openwiki/delivery-governance.md`
+- Delivery Units Specification: `openwiki/delivery-units.md`
+- Delivery Cost Model: `openwiki/delivery-cost-model.md` (RESTRICTED)
+- Capacity Allocation: `openwiki/capacity-allocation.md` (RESTRICTED)
+- Fieldwork & Evidence Protocol: `openwiki/fieldwork-and-evidence-protocol.md`
+- Commercial Contracting: `openwiki/commercial-contracting.md`
+- ISQDM Diagnostic Module: `openwiki/isqdm-diagnostic-module.md`
+
+### Methodology & Architecture
 - Architecture & Lifecycles: `openwiki/architecture.md`
-- Design Tokens & Anti-Slop: `openwiki/frontend-design-system.md`
-- Content SSOT & i18n: `openwiki/content-and-i18n.md`
 - Systems Methodology & CEMSTWO: `openwiki/methodology-cemstwo.md`
+- Content SSOT & i18n: `openwiki/content-and-i18n.md`
+
+### Strategy & Market
 - Strategic Audit & Defensibility: `openwiki/strategic-audit.md`
 - 2026 Market Benchmarks: `openwiki/market-evidence-2026.md`
 - Execution Horizon & Productization: `openwiki/execution-horizon-aligned.md`
+
+### Quality & Testing
 - Deterministic Testing & Quality Gate: `openwiki/testing-and-qa.md`
+
+### Design & Frontend
+- Design Tokens & Anti-Slop: `openwiki/frontend-design-system.md`
 
 Treat source code and tests as authoritative. The `openwiki/` directory is maintained locally for internal consultation.
 
