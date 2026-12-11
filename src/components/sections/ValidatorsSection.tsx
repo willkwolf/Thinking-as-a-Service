@@ -38,12 +38,14 @@ export function ValidatorsSection({ defaultExpanded = false }: ValidatorsSection
           <div className="validators-grid" role="list" aria-label={locale === 'es' ? 'Validadores disponibles' : 'Available validators'}>
             {farming?.validators?.map((validator: any, index: number) => (
               <Reveal key={validator.id} delay={index * 0.06}>
-                <div className="validator-item" role="listitem">
-                  <ValidatorComponents 
-                    validator={validator} 
-                    locale={locale}
-                    defaultExpanded={defaultExpanded}
-                  />
+                <div className="validator-item validator-group" role="listitem">
+                  <div className="validator-group__wrapper">
+                    <ValidatorComponents 
+                      validator={validator} 
+                      locale={locale}
+                      defaultExpanded={defaultExpanded}
+                    />
+                  </div>
                 </div>
               </Reveal>
             ))}

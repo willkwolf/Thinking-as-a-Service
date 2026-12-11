@@ -991,6 +991,20 @@
 .validator-item {
   display: block;
   margin-bottom: 0;
+  min-width: 0;
+}
+
+.validator-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+.validator-group__wrapper {
+  min-width: 0;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .validator-card {
@@ -1094,6 +1108,8 @@
   max-height: 0;
   opacity: 0;
   transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, padding 0.3s ease;
+  box-sizing: border-box;
+  min-width: 0;
 }
 
 .validator-card-body.expanded {
@@ -1126,6 +1142,25 @@
   .kumu-embeds-wrapper {
     grid-template-columns: repeat(2, 1fr);
   }
+}
+
+/* Contain child components inside validator cards to prevent spilling */
+.validator-card-body .simplicity-matrix-container,
+.validator-card-body .kumu-embed,
+.validator-card-body .complexity-explorer,
+.validator-card-body .video-module,
+.validator-card-body .signal-lead {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Kumu embed direct iframe on desktop - loads directly on site, no external link needed */
+.kumu-embed__frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 /* ==========================================================================
