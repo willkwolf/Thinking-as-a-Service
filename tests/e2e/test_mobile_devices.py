@@ -83,7 +83,9 @@ def test_zero_horizontal_overflow(page: Page, base_url: str, device_spec):
         const scrollLeft = window.scrollX || document.documentElement.scrollLeft;
 
         // Check each section bounding rect
-        const sections = Array.from(document.querySelectorAll('.layer'));
+        const sections = Array.from(
+          document.querySelectorAll('.layer, .hero-act')
+        );
         const sectionOverflows = sections.map(s => ({
             id: s.id,
             width: s.getBoundingClientRect().width,
@@ -254,6 +256,15 @@ def test_hero_section_mobile_rendering(page: Page, base_url: str, device_spec):
     # Primary CTA
     primary_cta = page.locator(".btn-hero-main")
     expect(primary_cta).to_be_visible()
+
+    # Cartography must stay static on mobile (no force simulation)
+    topology_stage = page.locator(".value-topology__stage")
+    expect(topology_stage).to_have_attribute("data-motion", "static")
+
+    # Acts must remain separated and encapsulated, not nested in the copy block
+    assert page.locator(".hero-copy #differentiation").count() == 0
+    assert page.locator("#problem > #differentiation").count() == 1
+    assert page.locator("#problem > #approach").count() == 1
 
 
 @pytest.mark.parametrize("device_spec", MOBILE_DEVICES, ids=[d["id"] for d in MOBILE_DEVICES])

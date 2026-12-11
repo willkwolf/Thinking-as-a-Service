@@ -361,3 +361,47 @@ def test_fallback_media_assets_http_200(page: Page, base_url: str):
         assert natural_w > 0 and natural_h > 0, f"Image #{i} ({src}) failed to render dimensions"
 
 
+
+# -----------------------------------------------------------------------------
+# Value topology motion governance
+# -----------------------------------------------------------------------------
+def test_value_topology_is_static_with_reduced_motion(page: Page, base_url: str):
+    """
+    Accessibility contract: prefers-reduced-motion must disable the D3 force
+    simulation and render the deterministic static cartography.
+    """
+    target_url = base_url or DEFAULT_BASE_URL
+    page.emulate_media(reduced_motion="reduce")
+    page.set_viewport_size({"width": 1440, "height": 900})
+    page.goto(target_url, wait_until="networkidle")
+
+    stage = page.locator(".value-topology__stage")
+    expect(stage).to_have_attribute("data-motion", "static")
+    expect(stage).to_have_attribute("data-running", "false")
+
+
+def test_value_topology_animates_and_pauses_offscreen(page: Page, base_url: str):
+    """
+    Desktop contract: noise nodes must breathe and the force simulation must
+    stop when the cartography leaves the viewport.
+    """
+    target_url = base_url or DEFAULT_BASE_URL
+    page.emulate_media(reduced_motion="no-preference")
+    page.set_viewport_size({"width": 1440, "height": 900})
+    page.goto(target_url, wait_until="networkidle")
+
+    stage = page.locator(".value-topology__stage")
+    expect(stage).to_have_attribute("data-motion", "animated")
+    expect(stage).to_have_attribute("data-running", "true")
+
+    noise_node = page.locator(".value-topology__noise-node").first
+    expect(noise_node).to_be_visible()
+    radius_before = float(noise_node.get_attribute("r"))
+    page.wait_for_timeout(500)
+    radius_after = float(noise_node.get_attribute("r"))
+    assert radius_before != radius_after, (
+        "Noise node radius did not change while the simulation was running"
+    )
+
+    page.locator("#offer").scroll_into_view_if_needed()
+    expect(stage).to_have_attribute("data-running", "false")

@@ -1,0 +1,479 @@
+/* ==========================================================================
+   HERO SURFACE — Three-act editorial layout
+   Act I: Thesis + evidence | Act II: Differentiation | Act III: Approach + CTA
+   ========================================================================== */
+
+.hero-surface {
+  --hero-shell: 92rem;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  background: var(--csuite-bg-canvas, #f7f6f2);
+  color: var(--csuite-ink-primary, #121614);
+}
+
+#problem,
+#differentiation,
+#approach {
+  scroll-margin-top: 4.5rem;
+}
+
+.hero-act {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+}
+
+.hero-shell {
+  width: min(100%, var(--hero-shell));
+  margin-inline: auto;
+  padding-inline: clamp(1.15rem, 3.5vw, 3.5rem);
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   Act I — Thesis
+   -------------------------------------------------------------------------- */
+
+.hero-act--intro {
+  display: flex;
+  min-height: 100svh;
+  align-items: center;
+  padding-block: clamp(5.75rem, 10vh, 8rem) clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.hero-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(20rem, 0.85fr);
+  column-gap: clamp(2rem, 5vw, 5rem);
+  row-gap: clamp(2.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.hero-copy {
+  max-width: 46rem;
+  min-width: 0;
+}
+
+.hero-header-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.1rem;
+}
+
+.eyebrow--hero {
+  color: var(--blueprint-text, #705315);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  margin: 0;
+}
+
+.hero-headline {
+  max-width: 17ch;
+  margin: 0 0 1.35rem;
+  font-size: clamp(2.15rem, 5.6vw, 5.35rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.032em;
+  color: var(--ink);
+}
+
+.hero-subheadline {
+  max-width: 38rem;
+  margin: 0;
+  font-size: clamp(1.1rem, 1.5vw, 1.32rem);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.hero-visual-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+/* Evidence row */
+
+.hero-proof-reveal {
+  grid-column: 1 / -1;
+}
+
+.hero-proof {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+  padding-top: clamp(1.75rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--line-strong);
+}
+
+.hero-case-study {
+  max-width: 64ch;
+  padding-left: clamp(1rem, 1.8vw, 1.4rem);
+  border-left: 2px solid var(--sand);
+}
+
+.hero-case-text {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.72;
+  color: var(--muted);
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.hero-stat-metric {
+  font-family: var(--font-mono);
+  font-size: clamp(1.65rem, 2.2vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--amber);
+}
+
+.hero-stat-label {
+  max-width: 22ch;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   Shared act headers
+   -------------------------------------------------------------------------- */
+
+.hero-act__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: end;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.hero-act__title {
+  max-width: 22ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.2vw, 3.1rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.hero-act__rule {
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin-bottom: 0.7rem;
+  background: var(--line-strong);
+  opacity: 0.3;
+}
+
+/* --------------------------------------------------------------------------
+   Act II — Differentiation
+   -------------------------------------------------------------------------- */
+
+.hero-act--differentiation {
+  padding-block: clamp(4rem, 7vw, 6.5rem);
+  background: var(--csuite-bg-subtle, #eeece4);
+  border-block: 1px solid var(--csuite-border-subtle);
+}
+
+.differentiation-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.diff-card-wrap {
+  display: flex;
+  min-width: 0;
+}
+
+.diff-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: clamp(1.35rem, 2vw, 1.75rem);
+  background: var(--csuite-bg-canvas, #f7f6f2);
+  border: 1px solid var(--csuite-border-subtle);
+  border-top: 2px solid var(--blueprint);
+  border-radius: var(--radius);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .diff-card:hover {
+    border-top-color: var(--amber);
+    transform: translateY(-2px);
+  }
+}
+
+.diff-card-index {
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--blueprint-text, var(--blueprint));
+}
+
+.diff-card-label {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.diff-card-claim {
+  margin: 0 0 0.9rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.diff-card-evidence {
+  margin: auto 0 0;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--line);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   Act III — Approach + decision bar
+   -------------------------------------------------------------------------- */
+
+.hero-act--approach {
+  padding-block: clamp(4rem, 7vw, 6.5rem);
+  background: var(--csuite-bg-canvas, #f7f6f2);
+}
+
+.approach-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0 0 clamp(2rem, 3vw, 2.75rem);
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line-strong);
+}
+
+.approach-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+  padding: clamp(1.5rem, 2.5vw, 2.25rem) clamp(1.25rem, 2.5vw, 2.25rem) 0 0;
+  border-right: 1px solid var(--line);
+}
+
+.approach-step:not(:first-child) {
+  padding-left: clamp(1.25rem, 2.5vw, 2.25rem);
+}
+
+.approach-step:last-child {
+  padding-right: 0;
+  border-right: 0;
+}
+
+.approach-step-number {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--amber);
+}
+
+.approach-step-text {
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.12rem, 1.65vw, 1.42rem);
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.approach-principles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.approach-principle {
+  padding: 0.45rem 0.8rem;
+  background: var(--panel-solid);
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.hero-decision {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: clamp(1.5rem, 2.5vw, 2rem);
+  border-top: 1px solid var(--line-strong);
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.btn-hero-main,
+.btn-hero-intake {
+  min-height: 48px;
+  padding: 1rem 2.25rem;
+  font-size: 0.95rem;
+}
+
+.btn-hero-main {
+  font-weight: 700;
+}
+
+.btn-hero-intake {
+  background: var(--ink) !important;
+  color: var(--bg) !important;
+  border-color: var(--ink) !important;
+}
+
+.btn-hero-intake:hover {
+  background: var(--bg-strong) !important;
+  color: var(--ink) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive — tablet & mobile encapsulation
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .hero-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-copy {
+    max-width: 40rem;
+  }
+
+  .hero-headline {
+    max-width: 16ch;
+  }
+
+  .hero-visual-column {
+    max-width: 40rem;
+  }
+
+  .hero-proof {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .hero-case-study {
+    max-width: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .hero-act__head {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .hero-act__rule {
+    margin-bottom: 0;
+  }
+
+  .differentiation-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .diff-card-index {
+    margin-bottom: 1rem;
+  }
+
+  .approach-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .approach-step {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1.15rem 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .approach-step:not(:first-child) {
+    padding-left: 0;
+  }
+
+  .approach-step:last-child {
+    padding-right: 0;
+    border-bottom: 0;
+  }
+
+  .approach-step-number {
+    flex: 0 0 1.75rem;
+  }
+
+  .approach-step-text {
+    max-width: none;
+  }
+}
+
+@media (max-width: 599px) {
+  .hero-act--intro {
+    min-height: auto;
+    padding-block: 5.75rem 3.25rem;
+  }
+
+  .hero-headline {
+    max-width: none;
+  }
+
+  .hero-stats {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+
+  .hero-stat-label {
+    max-width: 30ch;
+  }
+
+  .hero-decision {
+    justify-content: stretch;
+  }
+
+  .hero-cta-row {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-cta-row > * {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

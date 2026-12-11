@@ -130,6 +130,7 @@ export const siteContent = {
           { metric: '10.2%', label: 'EBITDA drenado por complejidad no resuelta (Warwick/GSI)' },
         ],
       },
+      differentiationTitle: 'Por qué los enfoques tradicionales fallan',
       approach: {
         headline: 'Nuestro enfoque: validar antes de automatizar',
         steps: [
@@ -289,6 +290,17 @@ export const siteContent = {
       ctaPrimary: { label: 'Ver Propuesta y Pricing', href: '#iceberg-proposal' },
       ctaSecondary: { label: 'Bajar a la complejidad', href: '#iceberg-diagnosis' },
       ctaIntake: { label: 'Solicitar Reality Audit' },
+      topology: {
+        badge: 'Cartografía de valor',
+        telemetry: 'Flujo orquestado',
+        ariaLabel:
+          'Cartografía de valor: del ruido y la complejidad sin mapa, a través del umbral CEMSTWO, hacia la simplicidad operativa.',
+        stages: [
+          { id: 'noise', overline: '01 / El ruido', label: 'Complejidad sin mapa' },
+          { id: 'threshold', overline: 'Umbral (CEMSTWO)', label: 'Descripción del sistema' },
+          { id: 'signal', overline: '02 / Simplicidad', label: 'Simplicidad operativa' },
+        ],
+      },
     },
     complexity: {
       macroNarrative: 'Diseño Organizacional',
@@ -842,6 +854,7 @@ export const siteContent = {
           { metric: '10.2%', label: 'EBITDA drained by unresolved complexity (Warwick/GSI)' },
         ],
       },
+      differentiationTitle: 'Why traditional approaches fail',
       approach: {
         headline: 'Our approach: validate before automating',
         steps: [
@@ -1000,6 +1013,17 @@ export const siteContent = {
       ctaPrimary: { label: 'View Proposal & Pricing', href: '#iceberg-proposal' },
       ctaSecondary: { label: 'Dive into Complexity', href: '#iceberg-diagnosis' },
       ctaIntake: { label: 'Request Reality Audit' },
+      topology: {
+        badge: 'Value topology',
+        telemetry: 'Orchestrated flow',
+        ariaLabel:
+          'Value topology: from noise and unmapped complexity, through the CEMSTWO threshold, toward operational simplicity.',
+        stages: [
+          { id: 'noise', overline: '01 / The noise', label: 'Unmapped complexity' },
+          { id: 'threshold', overline: 'Threshold (CEMSTWO)', label: 'System description' },
+          { id: 'signal', overline: '02 / Simplicity', label: 'Operational simplicity' },
+        ],
+      },
     },
     complexity: {
       macroNarrative: 'Organizational Design',

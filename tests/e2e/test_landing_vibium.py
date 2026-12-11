@@ -121,6 +121,81 @@ def test_landing_hero(vibe, base_url):
     assert proof_strip is None, "Legacy hero-proof-strip should be removed"
 
 
+def test_hero_acts_are_encapsulated(vibe, base_url):
+    """
+    Structural regression: the hero must read as three separate acts.
+
+    Act I (thesis + evidence) must not contain the differentiation block;
+    #differentiation and #approach must be direct children of #problem with
+    their own background bands so the transition is visually explicit.
+    """
+    url = base_url or DEFAULT_BASE_URL
+    vibe.go(url)
+
+    wait_for_condition(
+        lambda: vibe.find(".hero-act--intro"),
+        timeout=10.0,
+        failure_message="Hero Act I (.hero-act--intro) was not found",
+    )
+
+    structure = vibe.evaluate(
+        """
+        () => {
+          const problem = document.querySelector('#problem');
+          const intro = document.querySelector('.hero-act--intro');
+          const diff = document.querySelector('#differentiation');
+          const approach = document.querySelector('#approach');
+          if (!problem || !intro || !diff || !approach) {
+            return { ok: false };
+          }
+          const introStyle = window.getComputedStyle(intro);
+          const diffStyle = window.getComputedStyle(diff);
+          return {
+            ok: true,
+            diffInsideCopy: Boolean(document.querySelector('.hero-copy #differentiation')),
+            diffDirectChild: diff.parentElement === problem,
+            approachDirectChild: approach.parentElement === problem,
+            backgroundDiffers:
+              introStyle.backgroundColor !== diffStyle.backgroundColor,
+            diffStartsAfterIntro:
+              diff.getBoundingClientRect().top >=
+              intro.getBoundingClientRect().bottom - 1,
+          };
+        }
+        """
+    )
+
+    assert structure.get("ok"), f"Hero structure elements missing: {structure}"
+    assert not structure["diffInsideCopy"], (
+        "Differentiation must not live inside .hero-copy"
+    )
+    assert structure["diffDirectChild"], (
+        "#differentiation must be a direct child of #problem"
+    )
+    assert structure["approachDirectChild"], (
+        "#approach must be a direct child of #problem"
+    )
+    assert structure["backgroundDiffers"], (
+        "Act I and Act II must use different background bands"
+    )
+    assert structure["diffStartsAfterIntro"], (
+        "Differentiation band must start after the intro block ends"
+    )
+
+    topology = vibe.find(".value-topology")
+    assert topology is not None, "Value topology panel was not found"
+    legend_items = vibe.findAll(".value-topology__legend-item")
+    assert len(legend_items) == 3, (
+        f"Expected 3 topology legend stages, found {len(legend_items)}"
+    )
+
+    stage = vibe.find(".value-topology__stage")
+    assert stage is not None, "Value topology stage was not found"
+    assert stage.getAttribute("data-motion") in ("animated", "static"), (
+        "Value topology stage must declare its motion mode"
+    )
+
+
 def test_whatsapp_floating_cta(vibe, base_url):
     """
     Scenario 2: WhatsApp Floating CTA
