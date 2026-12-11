@@ -1,6 +1,5 @@
 import { useI18n } from '../../hooks/useI18n';
 import { Reveal } from '../ui/Reveal';
-import { trackSectionView } from '../../lib/analytics';
 import { ValidatorComponents } from '../validators/ValidatorComponents';
 
 interface ValidatorsSectionProps {
@@ -10,10 +9,6 @@ interface ValidatorsSectionProps {
 export function ValidatorsSection({ defaultExpanded = false }: ValidatorsSectionProps) {
   const { content, locale } = useI18n();
   const { farming } = content as any;
-  
-  if (typeof window !== 'undefined') {
-    trackSectionView('validators', Date.now());
-  }
 
   return (
     <section id="validators" className="layer layer--validators" aria-labelledby="validators-title">
@@ -24,8 +19,8 @@ export function ValidatorsSection({ defaultExpanded = false }: ValidatorsSection
               {locale === 'es' ? 'Validadores y Evidencia' : 'Validators & Evidence'}
             </span>
             <h2 id="validators-title" className="validators-title">
-              {locale === 'es' 
-                ? 'Profundice: la evidencia detrás del enfoque' 
+              {locale === 'es'
+                ? 'Profundice: la evidencia detrás del enfoque'
                 : 'Go deeper: the evidence behind the approach'}
             </h2>
             <p className="validators-lead">
@@ -37,11 +32,11 @@ export function ValidatorsSection({ defaultExpanded = false }: ValidatorsSection
 
           <div className="validators-grid" role="list" aria-label={locale === 'es' ? 'Validadores disponibles' : 'Available validators'}>
             {farming?.validators?.map((validator: any, index: number) => (
-              <Reveal key={validator.id} delay={index * 0.06}>
-                <div className="validator-item validator-group" role="listitem">
+              <Reveal key={validator.id} delay={index * 0.06} role="listitem">
+                <div className="validator-item validator-group">
                   <div className="validator-group__wrapper">
-                    <ValidatorComponents 
-                      validator={validator} 
+                    <ValidatorComponents
+                      validator={validator}
                       locale={locale}
                       defaultExpanded={defaultExpanded}
                     />

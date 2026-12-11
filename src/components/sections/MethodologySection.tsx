@@ -1,13 +1,8 @@
 import { useI18n } from '../../hooks/useI18n';
 import { Reveal } from '../ui/Reveal';
-import { trackSectionView } from '../../lib/analytics';
 
 export function MethodologySection() {
   const { locale } = useI18n();
-  
-  if (typeof window !== 'undefined') {
-    trackSectionView('methodology', Date.now());
-  }
 
   return (
     <section id="methodology" className="layer layer--methodology" aria-labelledby="methodology-title">

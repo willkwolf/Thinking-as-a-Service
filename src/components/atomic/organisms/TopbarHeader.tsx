@@ -41,7 +41,7 @@ export function TopbarHeader({ onOpenIntake, className = '' }: TopbarHeaderProps
 
   return (
     <header data-atomic="org-topbar" className={headerClass}>
-      <a href="#hero" className="org-topbar__brand" aria-label="Thinking as a Service - Inicio">
+      <a href="#problem" className="org-topbar__brand" aria-label="Thinking as a Service - Inicio">
         <span className="org-topbar__logo">Thinking as a Service</span>
       </a>
 

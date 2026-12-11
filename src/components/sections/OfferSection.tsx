@@ -1,18 +1,19 @@
 import { useI18n } from '../../hooks/useI18n';
 import { Reveal } from '../ui/Reveal';
-import { trackCTAClick, trackSectionView, trackOfferInterest } from '../../lib/analytics';
+import { trackCTAClick, trackOfferInterest } from '../../lib/analytics';
 
-export function OfferSection() {
+interface OfferSectionProps {
+  onOpenIntake?: () => void;
+}
+
+export function OfferSection({ onOpenIntake }: OfferSectionProps) {
   const { content, locale } = useI18n();
   const { farming } = content as any;
-  
-  if (typeof window !== 'undefined') {
-    trackSectionView('offer', Date.now());
-  }
 
   const handleUnitCTA = (unitId: string) => {
     trackCTAClick(`unit_${unitId}_cta`, 'offer', '#intake');
     trackOfferInterest(unitId as 'unit01' | 'unit02' | 'unit03', 'cta_click');
+    onOpenIntake?.();
   };
 
   const handleUnitView = (unitId: string) => {
@@ -78,22 +79,20 @@ export function OfferSection() {
                 </Reveal>
               </article>
             ))}
-
-            {/* Summary / Total row for full sequence */}
-            <Reveal delay={0.24}>
-              <div className="offer-summary" role="contentinfo">
-                <h3>{content.pricing.summaryTitle}</h3>
-                <div className="offer-summary-row">
-                  <span className="offer-summary-label">{content.pricing.summaryTotal}</span>
-                  <span className="offer-summary-value">
-                    {locale === 'es' ? 'USD 227,500' : 'USD 227,500'}
-                  </span>
-                </div>
-                <p className="offer-summary-note">{content.pricing.summaryNote}</p>
-                <p className="offer-procurement-note">{content.pricing.procurementAsteriskNote}</p>
-              </div>
-            </Reveal>
           </div>
+
+          {/* Summary / Total row for full sequence */}
+          <Reveal delay={0.24}>
+            <div className="offer-summary">
+              <h3>{content.pricing.summaryTitle}</h3>
+              <div className="offer-summary-row">
+                <span className="offer-summary-label">{content.pricing.summaryTotal}</span>
+                <span className="offer-summary-value">USD 227,500</span>
+              </div>
+              <p className="offer-summary-note">{content.pricing.summaryNote}</p>
+              <p className="offer-procurement-note">{content.pricing.procurementAsteriskNote}</p>
+            </div>
+          </Reveal>
         </Reveal>
       </div>
     </section>

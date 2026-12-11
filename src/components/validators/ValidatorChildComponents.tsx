@@ -1,8 +1,12 @@
 import { useState, useEffect } from 'react';
 import { useI18n } from '../../hooks/useI18n';
+import { scrollToSection } from '../../lib/scrollToSection';
 import { CemstwoGraph } from '../ui/CemstwoGraph';
 import { SimplicityMatrix } from '../ui/SimplicityMatrix';
 import { KumuEmbed } from '../ui/KumuEmbed';
+import '../ui/ComplexityExposureExplorer.css';
+import '../sections/EvidenceLayer.css';
+import '../sections/SignalLayer.css';
 
 interface ValidatorChildProps {
   locale: 'es' | 'en';
@@ -51,12 +55,8 @@ export function ExplorerValidatorChild({ locale }: ValidatorChildProps) {
       : (locale === 'es' ? 'Crítico · Amplificación Masiva de Caos' : 'Critical · Massive Chaos Amplification');
 
   const handleAction = () => {
-    const proposalEl = document.getElementById('offer');
-    if (proposalEl) {
-      proposalEl.scrollIntoView({ behavior: 'smooth' });
-    }
+    scrollToSection('offer');
   };
-  void handleAction;
 
   return (
     <div className="complexity-explorer panel" aria-label={explorer.title}>
@@ -69,12 +69,13 @@ export function ExplorerValidatorChild({ locale }: ValidatorChildProps) {
       <div className="complexity-explorer__grid">
         <div className="complexity-explorer__controls">
           <div className="explorer-control-group">
-            <label className="explorer-control-group__label">{explorer.scaleLabel}</label>
-            <div className="explorer-chip-group">
+            <span className="explorer-control-group__label">{explorer.scaleLabel}</span>
+            <div className="explorer-chip-group" role="group" aria-label={explorer.scaleLabel}>
               {explorer.scaleOptions.map((opt) => (
                 <button
                   key={opt.value}
                   type="button"
+                  aria-pressed={scale === opt.value}
                   className={`explorer-chip ${scale === opt.value ? 'explorer-chip--active' : ''}`}
                   onClick={() => setScale(opt.value as typeof scale)}
                 >
@@ -85,12 +86,13 @@ export function ExplorerValidatorChild({ locale }: ValidatorChildProps) {
           </div>
 
           <div className="explorer-control-group">
-            <label className="explorer-control-group__label">{explorer.latencyLabel}</label>
-            <div className="explorer-chip-group">
+            <span className="explorer-control-group__label">{explorer.latencyLabel}</span>
+            <div className="explorer-chip-group" role="group" aria-label={explorer.latencyLabel}>
               {explorer.latencyOptions.map((opt) => (
                 <button
                   key={opt.value}
                   type="button"
+                  aria-pressed={latency === opt.value}
                   className={`explorer-chip ${latency === opt.value ? 'explorer-chip--active' : ''}`}
                   onClick={() => setLatency(opt.value as typeof latency)}
                 >
@@ -101,12 +103,13 @@ export function ExplorerValidatorChild({ locale }: ValidatorChildProps) {
           </div>
 
           <div className="explorer-control-group">
-            <label className="explorer-control-group__label">{explorer.silosLabel}</label>
-            <div className="explorer-chip-group">
+            <span className="explorer-control-group__label">{explorer.silosLabel}</span>
+            <div className="explorer-chip-group" role="group" aria-label={explorer.silosLabel}>
               {explorer.silosOptions.map((opt) => (
                 <button
                   key={opt.value}
                   type="button"
+                  aria-pressed={silos === opt.value}
                   className={`explorer-chip ${silos === opt.value ? 'explorer-chip--active' : ''}`}
                   onClick={() => setSilos(opt.value as typeof silos)}
                 >
@@ -117,12 +120,13 @@ export function ExplorerValidatorChild({ locale }: ValidatorChildProps) {
           </div>
 
           <div className="explorer-control-group">
-            <label className="explorer-control-group__label">{explorer.aiLabel}</label>
-            <div className="explorer-chip-group">
+            <span className="explorer-control-group__label">{explorer.aiLabel}</span>
+            <div className="explorer-chip-group" role="group" aria-label={explorer.aiLabel}>
               {explorer.aiOptions.map((opt) => (
                 <button
                   key={opt.value}
                   type="button"
+                  aria-pressed={aiActivity === opt.value}
                   className={`explorer-chip ${aiActivity === opt.value ? 'explorer-chip--active' : ''}`}
                   onClick={() => setAiActivity(opt.value as typeof aiActivity)}
                 >
@@ -134,7 +138,7 @@ export function ExplorerValidatorChild({ locale }: ValidatorChildProps) {
         </div>
 
         <div className="complexity-explorer__results">
-          <div className={`explorer-results-card explorer-results-card--${exposureTier}`}>
+          <div className={`explorer-results-card explorer-results-card--${exposureTier}`} aria-live="polite">
             <div className="explorer-results-card__header">
               <span className="explorer-badge">{explorer.exposureLevelLabel}</span>
               <h4 className="explorer-tier-title">{tierData.title}</h4>
@@ -171,12 +175,7 @@ export function ExplorerValidatorChild({ locale }: ValidatorChildProps) {
             <button
               type="button"
               className="btn-primary explorer-cta-btn"
-              onClick={() => {
-                const proposalEl = document.getElementById('offer');
-                if (proposalEl) {
-                  proposalEl.scrollIntoView({ behavior: 'smooth' });
-                }
-              }}
+              onClick={handleAction}
             >
               {explorer.ctaButton}
             </button>
@@ -265,13 +264,17 @@ export function SignalLeadValidatorChild({ locale: _locale }: ValidatorChildProp
 
 export function KumuEmbedsValidatorChild({ locale: _locale }: ValidatorChildProps) {
   const { content: siteContent } = useI18n();
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches,
+  );
 
   useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth <= 768);
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
+    const mediaQuery = window.matchMedia('(max-width: 768px)');
+    const handleChange = (event: MediaQueryListEvent) => setIsMobile(event.matches);
+
+    setIsMobile(mediaQuery.matches);
+    mediaQuery.addEventListener('change', handleChange);
+    return () => mediaQuery.removeEventListener('change', handleChange);
   }, []);
 
   if (isMobile) {
@@ -292,10 +295,18 @@ export function KumuEmbedsValidatorChild({ locale: _locale }: ValidatorChildProp
             <span className="kumu-fallback-title">{siteContent.caseStudy.embedTitle}</span>
           </div>
           <p className="kumu-fallback-desc">
-            {_locale === 'es' 
-              ? 'Mapa organizacional interactivo disponible en vista de escritorio. En móvil, consulte la versión completa para explorar la topología de 1.866 nodos.'
-              : 'Interactive organizational map available on desktop view. On mobile, please view the full version to explore the 1,866-node topology.'}
+            {_locale === 'es'
+              ? 'El mapa organizacional interactivo se muestra incrustado en vista de escritorio para cuidar la memoria del dispositivo. Puede abrir la versión completa en una pestaña nueva.'
+              : 'The interactive organizational map is embedded on desktop to protect device memory. You can open the full version in a new tab.'}
           </p>
+          <a
+            className="kumu-fallback-link"
+            href={siteContent.caseStudy.embedUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {_locale === 'es' ? 'Abrir mapa completo ↗' : 'Open full map ↗'}
+          </a>
         </div>
         <div className="kumu-fallback-card panel">
           <div className="kumu-fallback-header">
@@ -313,9 +324,17 @@ export function KumuEmbedsValidatorChild({ locale: _locale }: ValidatorChildProp
           </div>
           <p className="kumu-fallback-desc">
             {_locale === 'es'
-              ? 'Mapa de megatendencias y tecnologías disponible en vista de escritorio.'
-              : 'Megatrends and technologies map available on desktop view.'}
+              ? 'El mapa de megatendencias se muestra incrustado en vista de escritorio. Puede abrir la versión completa en una pestaña nueva.'
+              : 'The megatrends map is embedded on desktop. You can open the full version in a new tab.'}
           </p>
+          <a
+            className="kumu-fallback-link"
+            href={siteContent.megatrends.embedUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {_locale === 'es' ? 'Abrir mapa completo ↗' : 'Open full map ↗'}
+          </a>
         </div>
       </div>
     );

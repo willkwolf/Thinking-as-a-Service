@@ -1,5 +1,7 @@
+import { useEffect, useRef, useState } from 'react';
 import type { IcebergLayerId } from '../../content/site';
 import { useI18n } from '../../hooks/useI18n';
+import { scrollToSection } from '../../lib/scrollToSection';
 import './DesktopNavbar.css';
 
 interface DesktopNavbarProps {
@@ -10,32 +12,61 @@ interface DesktopNavbarProps {
 export function DesktopNavbar({ activeLayer, onOpenIntake }: DesktopNavbarProps) {
   const { content, locale } = useI18n();
   const { icebergLayers } = content;
+  const [hidden, setHidden] = useState(false);
+  const lastScrollY = useRef(0);
 
-  const isDarkLayer = ['formula', 'cemstwo', 'signal', 'proposal', 'depth'].includes(activeLayer);
+  useEffect(() => {
+    let ticking = false;
+
+    const updateVisibility = () => {
+      const currentScrollY = window.scrollY;
+      const delta = currentScrollY - lastScrollY.current;
+
+      if (currentScrollY <= 50) {
+        setHidden(false);
+      } else if (delta > 4) {
+        setHidden(true);
+      } else if (delta < -4) {
+        setHidden(false);
+      }
+
+      lastScrollY.current = currentScrollY;
+      ticking = false;
+    };
+
+    const handleScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(updateVisibility);
+    };
+
+    updateVisibility();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
-    const element = document.getElementById(`iceberg-${id}`);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    scrollToSection(id);
   };
 
   const activeIndex = icebergLayers.findIndex((l) => l.id === activeLayer);
   const displayIndex = activeIndex >= 0 ? activeIndex + 1 : 1;
+  const totalLayers = String(icebergLayers.length).padStart(2, '0');
 
   return (
     <header
-      className={`desktop-navbar ${isDarkLayer ? 'desktop-navbar--dark' : ''}`}
+      className={`desktop-navbar${hidden ? ' desktop-navbar--hidden' : ''}`}
       aria-label="Navegación principal de escritorio"
     >
       <div className="desktop-navbar__inner">
         {/* Brand identity */}
         <div className="desktop-navbar__brand">
           <a
-            href="#iceberg-surface"
-            onClick={(e) => handleScrollTo(e, 'surface')}
+            href="#problem"
+            onClick={(e) => handleScrollTo(e, 'problem')}
             className="desktop-navbar__brand-link"
+            aria-label={locale === 'es' ? 'Thinking as a Service - Inicio' : 'Thinking as a Service - Home'}
           >
             <span className="desktop-navbar__logo-text">Thinking as a Service</span>
             <span className="desktop-navbar__badge">
@@ -53,7 +84,7 @@ export function DesktopNavbar({ activeLayer, onOpenIntake }: DesktopNavbarProps)
               return (
                 <li key={layer.id} className="desktop-navbar__item">
                   <a
-                    href={`#iceberg-${layer.id}`}
+                    href={`#${layer.id}`}
                     onClick={(e) => handleScrollTo(e, layer.id)}
                     className={`desktop-navbar__link ${isActive ? 'desktop-navbar__link--active' : ''}`}
                     aria-current={isActive ? 'step' : undefined}
@@ -70,8 +101,8 @@ export function DesktopNavbar({ activeLayer, onOpenIntake }: DesktopNavbarProps)
 
         {/* Actions */}
         <div className="desktop-navbar__actions">
-          <span className="desktop-navbar__depth-telemetry">
-            DEP_0{displayIndex}/08
+          <span className="desktop-navbar__depth-telemetry" aria-hidden="true">
+            DEP_0{displayIndex}/{totalLayers}
           </span>
           {onOpenIntake && (
             <button
@@ -79,7 +110,7 @@ export function DesktopNavbar({ activeLayer, onOpenIntake }: DesktopNavbarProps)
               className="desktop-navbar__intake-btn"
               onClick={onOpenIntake}
             >
-              {locale === 'es' ? 'Reality Audit' : 'Reality Audit'}
+              Reality Audit
             </button>
           )}
         </div>

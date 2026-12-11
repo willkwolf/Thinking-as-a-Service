@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { IcebergLayerId } from '../../content/site';
 import { useI18n } from '../../hooks/useI18n';
+import { scrollToSection } from '../../lib/scrollToSection';
 import './IcebergProgress.css';
 
 interface IcebergProgressMobileProps {
@@ -22,10 +23,7 @@ export function IcebergProgressMobile({ activeLayer }: IcebergProgressMobileProp
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
     setIsOpen(false);
-    const element = document.getElementById(`iceberg-${id}`);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    scrollToSection(id);
   };
 
   const isDarkLayer = ['formula', 'cemstwo', 'signal', 'proposal', 'depth'].includes(activeLayer);
@@ -45,10 +43,12 @@ export function IcebergProgressMobile({ activeLayer }: IcebergProgressMobileProp
           </div>
 
           <button
+            type="button"
             className={`iceberg-progress-mobile-header__toggle ${isOpen ? 'is-open' : ''}`}
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={isOpen}
+            aria-controls="mobile-layer-drawer"
           >
             <span className="burger-line line-1" />
             <span className="burger-line line-2" />
@@ -57,14 +57,19 @@ export function IcebergProgressMobile({ activeLayer }: IcebergProgressMobileProp
         </div>
 
         {/* Vertical Dropdown Drawer */}
-        <div className={`iceberg-progress-mobile-drawer ${isOpen ? 'is-open' : ''}`}>
+        <div
+          id="mobile-layer-drawer"
+          className={`iceberg-progress-mobile-drawer ${isOpen ? 'is-open' : ''}`}
+          aria-hidden={!isOpen}
+          inert={!isOpen}
+        >
           <ul className="iceberg-progress-mobile-drawer__list">
             {icebergLayers.map((layer, index) => {
               const isActive = layer.id === activeLayer;
               return (
                 <li key={layer.id} className="iceberg-progress-mobile-drawer__item">
                   <a
-                    href={`#iceberg-${layer.id}`}
+                    href={`#${layer.id}`}
                     onClick={(e) => handleLinkClick(e, layer.id)}
                     className={`iceberg-progress-mobile-drawer__link ${isActive ? 'is-active' : ''}`}
                   >
@@ -83,10 +88,10 @@ export function IcebergProgressMobile({ activeLayer }: IcebergProgressMobileProp
         </div>
 
         {/* Dynamic glowing progress line */}
-        <div className="iceberg-progress-mobile-progress-bar">
-          <div 
-            className="iceberg-progress-mobile-progress-bar__fill" 
-            style={{ width: `${progressPercent}%` }} 
+        <div className="iceberg-progress-mobile-progress-bar" aria-hidden="true">
+          <div
+            className="iceberg-progress-mobile-progress-bar__fill"
+            style={{ width: `${progressPercent}%` }}
           />
         </div>
       </nav>

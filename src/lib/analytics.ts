@@ -1,78 +1,68 @@
-import posthog from 'posthog-js';
+/**
+ * Privacy-preserving telemetry boundary.
+ *
+ * The published privacy policy (legal/privacidad.md) guarantees that this site
+ * does not use analytics trackers, cookies, or third-party profiling. These
+ * helpers are intentionally no-ops so existing instrumentation call sites stay
+ * explicit without collecting any data.
+ *
+ * Do not reintroduce a third-party tracker here without updating the privacy
+ * policy and implementing prior, informed consent.
+ */
 
-const POSTHOG_KEY = import.meta.env.VITE_POSTHOG_KEY || 'phc_test_key';
-const POSTHOG_HOST = import.meta.env.VITE_POSTHOG_HOST || 'https://app.posthog.com';
+type EventProperties = Record<string, unknown>;
 
-let initialized = false;
-
-export function initAnalytics() {
-  if (initialized || typeof window === 'undefined') return;
-  
-  posthog.init(POSTHOG_KEY, {
-    api_host: POSTHOG_HOST,
-    autocapture: true,
-    capture_pageview: true,
-    capture_pageleave: true,
-    persistence: 'localStorage',
-    loaded: (posthog) => {
-      if (import.meta.env.DEV) {
-        posthog.debug();
-      }
-    },
-  });
-  
-  initialized = true;
+export function initAnalytics(): void {
+  // Intentionally no-op. See legal/privacidad.md.
 }
 
-export function trackEvent(event: string, properties?: Record<string, unknown>) {
-  if (!initialized) initAnalytics();
-  posthog.capture(event, properties);
+export function trackEvent(_event: string, _properties?: EventProperties): void {
+  // Intentionally no-op. See legal/privacidad.md.
 }
 
-export function identifyUser(userId: string, traits?: Record<string, unknown>) {
-  if (!initialized) initAnalytics();
-  posthog.identify(userId, traits);
+export function identifyUser(_userId: string, _traits?: EventProperties): void {
+  // Intentionally no-op. See legal/privacidad.md.
 }
 
-export function resetUser() {
-  if (!initialized) initAnalytics();
-  posthog.reset();
+export function resetUser(): void {
+  // Intentionally no-op. See legal/privacidad.md.
 }
 
-export function trackScrollDepth(depth: number, section: string) {
-  trackEvent('scroll_depth', { depth, section });
+export function trackScrollDepth(_depth: number, _section: string): void {
+  // Intentionally no-op. See legal/privacidad.md.
 }
 
-export function trackCTAClick(ctaName: string, location: string, destination?: string) {
-  trackEvent('cta_click', { cta_name: ctaName, location, destination });
+export function trackCTAClick(_ctaName: string, _location: string, _destination?: string): void {
+  // Intentionally no-op. See legal/privacidad.md.
 }
 
-export function trackSectionView(section: string, timeToView?: number) {
-  trackEvent('section_view', { section, time_to_view: timeToView });
+export function trackSectionView(_section: string, _timeToView?: number): void {
+  // Intentionally no-op. See legal/privacidad.md.
 }
 
-export function trackValidatorExpand(validator: string, expanded: boolean) {
-  trackEvent('validator_expand', { validator, expanded });
+export function trackValidatorExpand(_validator: string, _expanded: boolean): void {
+  // Intentionally no-op. See legal/privacidad.md.
 }
 
-export function trackOfferInterest(unit: 'unit01' | 'unit02' | 'unit03', action: 'view' | 'cta_click' | 'expand') {
-  trackEvent('offer_interest', { unit, action });
+export function trackOfferInterest(
+  _unit: 'unit01' | 'unit02' | 'unit03',
+  _action: 'view' | 'cta_click' | 'expand',
+): void {
+  // Intentionally no-op. See legal/privacidad.md.
 }
 
-export function trackDifferentiationClick(competitor: string) {
-  trackEvent('differentiation_click', { competitor });
+export function trackDifferentiationClick(_competitor: string): void {
+  // Intentionally no-op. See legal/privacidad.md.
 }
 
-export function trackVideoPlay(videoId: string, position?: number) {
-  trackEvent('video_play', { video_id: videoId, position });
+export function trackVideoPlay(_videoId: string, _position?: number): void {
+  // Intentionally no-op. See legal/privacidad.md.
 }
 
-export function trackFormStart(formName: string) {
-  trackEvent('form_start', { form_name: formName });
+export function trackFormStart(_formName: string): void {
+  // Intentionally no-op. See legal/privacidad.md.
 }
 
-export function trackFormSubmit(formName: string, success: boolean) {
-  trackEvent('form_submit', { form_name: formName, success });
+export function trackFormSubmit(_formName: string, _success: boolean): void {
+  // Intentionally no-op. See legal/privacidad.md.
 }
-
-export { posthog };

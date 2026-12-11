@@ -583,6 +583,181 @@
   background-color: var(--csuite-bg-canvas, #f7f6f2);
   color: var(--csuite-ink-primary, #121614);
   border-top: 1px solid var(--csuite-border-subtle, rgba(18, 22, 20, 0.09));
+  padding: clamp(2.75rem, 6vw, 5rem) clamp(1rem, 4vw, 2rem) clamp(1.75rem, 4vw, 3rem);
+}
+
+.org-footer__grid {
+  display: grid;
+  gap: clamp(2rem, 4vw, 4rem);
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 1280px;
+  margin: 0 auto clamp(2rem, 4vw, 3.5rem);
+}
+
+@media (min-width: 900px) {
+  .org-footer__grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr) minmax(0, 1.2fr);
+  }
+}
+
+.org-footer__brand,
+.org-footer__column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  min-width: 0;
+}
+
+.org-footer__brand-line {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.org-footer__brand-mark {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  background-color: var(--csuite-accent-amber, #b86400);
+  border-radius: 50%;
+}
+
+.org-footer__brand-name {
+  font-family: var(--font-telemetry);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--csuite-ink-primary, #121614);
+}
+
+.org-footer__about,
+.org-footer__contact {
+  color: var(--csuite-ink-secondary, #3c4640);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 42ch;
+}
+
+.org-footer__column-title {
+  font-family: var(--font-telemetry);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--csuite-accent-amber, #b86400);
+  font-weight: 600;
+  margin: 0;
+}
+
+.org-footer__list,
+.org-footer__standards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.org-footer__list-item {
+  color: var(--csuite-ink-secondary, #3c4640);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.org-footer__list-item::before {
+  content: '';
+  display: inline-block;
+  width: 0.35rem;
+  height: 0.35rem;
+  margin-right: 0.55rem;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.4;
+  vertical-align: 0.15em;
+}
+
+.org-footer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.org-footer__actions .atom-csuite-btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.35;
+}
+
+/* The footer sits on the cream canvas, so the dark-section button defaults
+   need an explicit light-surface treatment. */
+.org-board-footer .atom-csuite-btn {
+  color: var(--csuite-ink-primary, #121614);
+  border-color: rgba(18, 22, 20, 0.28);
+  background-color: transparent;
+}
+
+.org-board-footer .atom-csuite-btn--primary {
+  color: #ffffff;
+  background-color: var(--signal, #163c26);
+  border-color: var(--signal, #163c26);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .org-board-footer .atom-csuite-btn:hover,
+  .org-board-footer .atom-csuite-btn:focus-visible {
+    color: var(--csuite-ink-primary, #121614);
+    background-color: rgba(22, 60, 38, 0.07);
+    border-color: var(--signal, #163c26);
+  }
+
+  .org-board-footer .atom-csuite-btn--primary:hover,
+  .org-board-footer .atom-csuite-btn--primary:focus-visible {
+    color: #ffffff;
+    background-color: #0d2517;
+    border-color: #0d2517;
+  }
+}
+
+@media (max-width: 600px) {
+  .org-footer__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .org-footer__actions .atom-csuite-btn {
+    width: 100%;
+  }
+}
+
+.org-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem 1.5rem;
+  max-width: 1280px;
+  margin: 0 auto;
+  border-top: 1px solid var(--csuite-border-subtle, rgba(18, 22, 20, 0.09));
+  padding-top: 1.75rem;
+  font-family: var(--font-telemetry);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: var(--csuite-ink-muted, #616d66);
+}
+
+.org-footer__legal {
+  margin: 0;
+  max-width: 62ch;
+}
+
+.org-footer__standards {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
 }
 
 .org-hero-monumental__canvas-container {

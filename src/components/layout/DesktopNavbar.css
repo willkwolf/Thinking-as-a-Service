@@ -11,13 +11,39 @@
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border-bottom: 1px solid rgba(22, 60, 38, 0.1);
-  transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    color 0.4s ease;
   box-shadow: 0 4px 20px rgba(18, 22, 20, 0.03);
+}
+
+.desktop-navbar--hidden {
+  transform: translateY(-100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktop-navbar {
+    transition: none;
+  }
+
+  .desktop-navbar--hidden {
+    transform: none;
+    opacity: 0;
+    pointer-events: none;
+  }
 }
 
 @media (max-width: 899px) {
   .desktop-navbar {
     display: none !important;
+  }
+}
+
+@media (max-width: 1100px) {
+  .desktop-navbar__badge {
+    display: none;
   }
 }
 
@@ -167,7 +193,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 2.2rem;
+  height: 2.75rem;
+  min-height: 44px;
   padding: 0 1.1rem;
   font-family: var(--font-body);
   font-size: 0.72rem;

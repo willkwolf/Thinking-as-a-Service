@@ -1,6 +1,7 @@
 import { useI18n } from '../../hooks/useI18n';
 import { Reveal } from '../ui/Reveal';
-import { trackEvent, trackCTAClick, trackSectionView } from '../../lib/analytics';
+import { trackCTAClick } from '../../lib/analytics';
+import { scrollToSection } from '../../lib/scrollToSection';
 
 interface HeroSurfaceProps {
   onOpenIntake?: () => void;
@@ -15,18 +16,9 @@ export function HeroSurface({ onOpenIntake }: HeroSurfaceProps) {
   const headline = hunting?.hero?.variants?.headline?.[activeVariant] || hero.title;
   const subheadline = hunting?.hero?.variants?.subheadline?.[activeVariant] || farming?.problem?.statement;
   
-  // Track section view on mount
-  if (typeof window !== 'undefined') {
-    trackSectionView('problem', Date.now());
-  }
-
   const handleCTAClick = () => {
     trackCTAClick('primary_hero', 'hero', '#offer');
-    if (onOpenIntake) onOpenIntake();
-  };
-
-  const handleDiffClick = (competitor: string) => {
-    trackEvent('differentiation_click', { competitor });
+    scrollToSection('offer');
   };
 
   return (
@@ -63,7 +55,7 @@ export function HeroSurface({ onOpenIntake }: HeroSurfaceProps) {
               </h2>
               <div className="differentiation-cards">
                 {farming?.differentiation?.map((item: any) => (
-                  <article key={item.id} className="diff-card" onClick={() => handleDiffClick(item.id)}>
+                  <article key={item.id} className="diff-card">
                     <div className="diff-card-icon" aria-hidden="true">
                       {renderIcon(item.icon)}
                     </div>

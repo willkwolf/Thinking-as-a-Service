@@ -5,9 +5,10 @@ interface RevealProps {
   children: ReactNode;
   className?: string;
   delay?: number;
+  role?: string;
 }
 
-export function Reveal({ children, className = '', delay = 0 }: RevealProps) {
+export function Reveal({ children, className = '', delay = 0, role }: RevealProps) {
   const { ref, visible } = useReveal<HTMLDivElement>();
 
   const style: CSSProperties = {
@@ -18,7 +19,7 @@ export function Reveal({ children, className = '', delay = 0 }: RevealProps) {
   };
 
   return (
-    <div ref={ref} className={className} style={style}>
+    <div ref={ref} className={className} style={style} role={role}>
       {children}
     </div>
   );

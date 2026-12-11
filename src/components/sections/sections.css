@@ -527,9 +527,9 @@
   grid-template-columns: 1fr;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .differentiation-cards {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -538,24 +538,16 @@
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  cursor: pointer;
-  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-  min-width: 44px;
-  min-height: 44px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  min-width: 0;
   display: flex;
   flex-direction: column;
 }
 
-.diff-card:hover {
-  border-color: var(--blueprint);
-  box-shadow: 0 0.75rem 1.5rem var(--shadow);
-  transform: translateY(-2px);
-}
-
-@media (max-width: 819px) {
-  .diff-card {
-    min-width: 100%;
-    min-height: 44px;
+@media (hover: hover) and (pointer: fine) {
+  .diff-card:hover {
+    border-color: var(--blueprint);
+    box-shadow: 0 0.75rem 1.5rem var(--shadow);
   }
 }
 
@@ -739,9 +731,9 @@
   max-width: 100%;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .offer-units {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -752,19 +744,20 @@
   border-radius: var(--radius);
   display: flex;
   flex-direction: column;
-  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-  min-height: 44px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  min-width: 0;
 }
 
-.unit-card:hover {
-  border-color: var(--blueprint);
-  box-shadow: 0 1rem 2.5rem var(--shadow);
-  transform: translateY(-4px);
+@media (hover: hover) and (pointer: fine) {
+  .unit-card:hover {
+    border-color: var(--blueprint);
+    box-shadow: 0 1rem 2.5rem var(--shadow);
+  }
 }
 
-@media (max-width: 819px) {
+@media (max-width: 480px) {
   .unit-card {
-    min-height: 44px;
+    padding: 1.35rem;
   }
 }
 
@@ -973,18 +966,16 @@
 .validators-grid {
   display: grid;
   gap: 1.5rem;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-@media (min-width: 768px) {
-  .validators-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.validators-grid > * {
+  min-width: 0;
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 900px) {
   .validators-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1015,9 +1006,11 @@
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.validator-card:hover {
-  border-color: var(--blueprint);
-  box-shadow: 0 0.75rem 1.5rem var(--shadow);
+@media (hover: hover) and (pointer: fine) {
+  .validator-card:hover {
+    border-color: var(--blueprint);
+    box-shadow: 0 0.75rem 1.5rem var(--shadow);
+  }
 }
 
 .validator-card.expanded {
@@ -1029,8 +1022,27 @@
   align-items: flex-start;
   gap: 1rem;
   padding: 1.5rem;
-  cursor: pointer;
   border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 600px) {
+  .validator-card-header {
+    flex-wrap: wrap;
+    padding: 1.15rem;
+  }
+
+  .validator-content {
+    flex: 1 1 calc(100% - 4rem);
+  }
+
+  .validator-expand-btn {
+    width: 100%;
+    margin-top: 0.25rem;
+  }
+
+  .validator-card-body.expanded {
+    padding: 1rem;
+  }
 }
 
 .validator-card.expanded .validator-card-header {
@@ -1090,70 +1102,93 @@
 }
 
 .validator-card-body {
-  padding: 1.5rem;
-  border-top: 1px solid var(--line);
-  animation: validator-expand 0.3s ease;
-}
-
-@keyframes validator-expand {
-  from { opacity: 0; transform: translateY(-0.5rem); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.validator-card-body {
-  padding: 1.5rem;
-  border-top: 1px solid var(--line);
-  animation: validator-expand 0.3s ease;
+  padding: 0;
+  border-top: 0 solid transparent;
   overflow: hidden;
   max-height: 0;
   opacity: 0;
-  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, padding 0.3s ease;
+  transition:
+    max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.25s ease,
+    padding 0.3s ease,
+    border-color 0.3s ease;
   box-sizing: border-box;
   min-width: 0;
 }
 
 .validator-card-body.expanded {
-  max-height: 2000px;
+  max-height: 5000px;
   opacity: 1;
-  padding-top: 1.5rem;
-  padding-bottom: 1.5rem;
-}
-
-@keyframes validator-expand {
-  from { opacity: 0; max-height: 0; }
-  to { opacity: 1; max-height: 2000px; }
-}
-
-@media (max-width: 819px) {
-  .validator-card-body.expanded {
-    overflow-x: hidden;
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-}
-
-/* Kumu embeds in validator */
-.kumu-embeds-wrapper {
-  display: grid;
-  gap: 1rem;
-}
-
-@media (min-width: 768px) {
-  .kumu-embeds-wrapper {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  padding: 1.5rem;
+  border-top: 1px solid var(--line);
 }
 
 /* Contain child components inside validator cards to prevent spilling */
 .validator-card-body .simplicity-matrix-container,
 .validator-card-body .kumu-embed,
 .validator-card-body .complexity-explorer,
+.validator-card-body .cemstwo-section,
 .validator-card-body .video-module,
 .validator-card-body .signal-lead {
   min-width: 0;
   max-width: 100%;
+  margin-top: 0;
   box-sizing: border-box;
   overflow: hidden;
+}
+
+/* Child widgets keep their stacked composition inside a narrow card column */
+.validator-card-body .cemstwo-grid,
+.validator-card-body .complexity-explorer__grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.validator-card-body .simplicity-matrix {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.validator-card-body .simplicity-matrix-axis {
+  display: none;
+}
+
+.validator-card-body .simplicity-matrix-container {
+  padding: 1rem;
+}
+
+.validator-card-body .kumu-embeds-wrapper {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.validator-card-body .complexity-explorer,
+.validator-card-body .cemstwo-section {
+  padding: 1.25rem;
+}
+
+.validator-card-body .signal-lead {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.validator-card-body .signal-lead__metrics {
+  border-right: 0;
+}
+
+.validator-card-body .signal-lead__body-wrapper {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.validator-card-body .signal-lead__tarot-sword {
+  display: none;
+}
+
+/* Kumu embeds in validator */
+.kumu-embeds-wrapper {
+  display: grid;
+  gap: 1rem;
 }
 
 /* Kumu embed direct iframe on desktop - loads directly on site, no external link needed */
@@ -1207,15 +1242,15 @@
   max-width: 100%;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 900px) {
   .methodology-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1200px) {
   .methodology-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -1224,13 +1259,14 @@
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.methodology-card:hover {
-  border-color: var(--blueprint);
-  box-shadow: 0 1rem 2.5rem var(--shadow);
-  transform: translateY(-4px);
+@media (hover: hover) and (pointer: fine) {
+  .methodology-card:hover {
+    border-color: var(--blueprint);
+    box-shadow: 0 1rem 2.5rem var(--shadow);
+  }
 }
 
 .methodology-card-icon {

@@ -49,15 +49,20 @@
 
 .intake-modal-close {
   position: absolute;
-  top: 1.25rem;
-  right: 1.25rem;
+  top: 1rem;
+  right: 1rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: transparent;
   border: none;
-  font-size: 1.75rem;
+  font-size: 1.6rem;
   line-height: 1;
   color: var(--muted);
   cursor: pointer;
-  padding: 0.25rem 0.5rem;
+  padding: 0;
   border-radius: var(--radius);
   transition: color 0.15s ease;
 }
@@ -298,4 +303,58 @@
   max-width: 28rem;
   line-height: 1.6;
   font-size: 0.95rem;
+}
+
+@media (max-width: 600px) {
+  .intake-modal-backdrop {
+    padding: 0;
+    align-items: flex-start;
+    overscroll-behavior: contain;
+  }
+
+  .intake-modal-dialog {
+    max-width: none;
+    min-height: 100dvh;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+    padding: 4.25rem 1.1rem 2rem;
+  }
+
+  .intake-step-bar {
+    gap: 0.4rem 0.75rem;
+  }
+
+  .intake-actions,
+  .intake-actions-between,
+  .intake-submit-group,
+  .chip-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .intake-actions .btn-primary,
+  .intake-actions-between .btn-primary,
+  .intake-actions-between .btn-secondary,
+  .intake-submit-group .btn-primary,
+  .chip {
+    width: 100%;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 1rem;
+  }
+
+  .intake-confirmation {
+    padding: 1.5rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intake-modal-backdrop,
+  .intake-modal-dialog {
+    animation: none;
+  }
 }

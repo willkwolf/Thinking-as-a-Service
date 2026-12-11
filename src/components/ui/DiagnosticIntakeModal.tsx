@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useI18n } from '../../hooks/useI18n';
 import './DiagnosticIntakeModal.css';
 
@@ -25,6 +25,46 @@ export function DiagnosticIntakeModal({ isOpen, onClose }: DiagnosticIntakeModal
   const [executiveRole, setExecutiveRole] = useState('');
   const [executiveEmail, setExecutiveEmail] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
+
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  // Keep keyboard focus inside the dialog while it is open and restore it on close.
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    closeButtonRef.current?.focus();
+
+    const handleTabKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab' || !dialogRef.current) return;
+
+      const focusable = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((el) => el.offsetParent !== null);
+
+      if (!focusable.length) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleTabKey);
+    return () => {
+      document.removeEventListener('keydown', handleTabKey);
+      previouslyFocused?.focus?.();
+    };
+  }, [isOpen]);
 
   // Close on Escape key
   useEffect(() => {
@@ -99,6 +139,7 @@ We request scheduling the initial reality audit and interface decoupling briefin
   return (
     <div className="intake-modal-backdrop" onClick={onClose}>
       <div
+        ref={dialogRef}
         className="intake-modal-dialog"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
@@ -106,6 +147,7 @@ We request scheduling the initial reality audit and interface decoupling briefin
         aria-labelledby="intake-modal-title"
       >
         <button
+          ref={closeButtonRef}
           type="button"
           className="intake-modal-close"
           onClick={onClose}
@@ -199,6 +241,7 @@ We request scheduling the initial reality audit and interface decoupling briefin
                       <button
                         key={r}
                         type="button"
+                        aria-pressed={region === r}
                         className={`chip ${region === r ? 'chip--active' : ''}`}
                         onClick={() => setRegion(r)}
                       >

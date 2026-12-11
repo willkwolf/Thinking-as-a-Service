@@ -91,32 +91,37 @@ export function ValidatorComponents({ validator, locale, defaultExpanded = false
   const RenderedComponent = ComponentMap[validator.component];
 
   return (
-    <article className={`validator-card ${expanded ? 'expanded' : ''}`}>
-      <header className="validator-card-header" onClick={toggleExpand}>
+    <article
+      className={`validator-card ${expanded ? 'expanded' : ''}`}
+      aria-labelledby={`validator-${validator.id}-title`}
+    >
+      <header className="validator-card-header">
         <div className="validator-icon" aria-hidden="true">
           {renderIcon(validator.icon)}
         </div>
         <div className="validator-content">
-          <h3 className="validator-title">{validator.title}</h3>
+          <h3 id={`validator-${validator.id}-title`} className="validator-title">{validator.title}</h3>
           <p className="validator-description">{validator.description}</p>
         </div>
         <button
+          type="button"
           className="validator-expand-btn"
           aria-expanded={expanded}
           aria-controls={`validator-${validator.id}-content`}
-          onClick={(e) => { e.stopPropagation(); toggleExpand(); }}
+          onClick={toggleExpand}
         >
-          {expanded 
+          {expanded
             ? (locale === 'es' ? 'Ocultar' : 'Hide')
             : (locale === 'es' ? 'Explorar' : 'Explore')}
         </button>
       </header>
-      <div 
+      <div
         id={`validator-${validator.id}-content`}
         className={`validator-card-body ${expanded ? 'expanded' : ''}`}
         role="region"
         aria-labelledby={`validator-${validator.id}-title`}
         aria-hidden={!expanded}
+        inert={!expanded}
       >
         {RenderedComponent && <RenderedComponent />}
       </div>

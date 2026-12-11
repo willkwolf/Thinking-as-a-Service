@@ -1,14 +1,22 @@
 import { useI18n } from '../../hooks/useI18n';
 import { Reveal } from '../ui/Reveal';
-import { trackSectionView } from '../../lib/analytics';
+import { scrollToSection } from '../../lib/scrollToSection';
 
-export function CaseStudiesSection() {
+interface CaseStudiesSectionProps {
+  onOpenIntake?: () => void;
+}
+
+export function CaseStudiesSection({ onOpenIntake }: CaseStudiesSectionProps) {
   const { content, locale } = useI18n();
   const { caseStudy, megatrends } = content;
-  
-  if (typeof window !== 'undefined') {
-    trackSectionView('casestudies', Date.now());
-  }
+
+  const handleRequestCase = () => {
+    if (onOpenIntake) {
+      onOpenIntake();
+      return;
+    }
+    scrollToSection('offer');
+  };
 
   return (
     <section id="casestudies" className="layer layer--casestudies" aria-labelledby="casestudies-title">
@@ -94,15 +102,7 @@ export function CaseStudiesSection() {
               <button
                 type="button"
                 className="btn-secondary"
-                onClick={() => {
-                  const intakeBtn = document.querySelector('.btn-hero-intake, .btn-unit-cta, .btn-hero-intake');
-                  if (intakeBtn) {
-                    (intakeBtn as HTMLElement).click();
-                  } else {
-                    const proposalEl = document.getElementById('offer');
-                    if (proposalEl) proposalEl.scrollIntoView({ behavior: 'smooth' });
-                  }
-                }}
+                onClick={handleRequestCase}
               >
                 {locale === 'es' ? 'Solicitar caso de su sector' : 'Request sector case study'}
               </button>

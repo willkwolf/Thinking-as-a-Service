@@ -10,7 +10,7 @@ export function useIcebergDepth() {
     const sections = layers
       .map((layer) => ({
         id: layer.id,
-        el: document.getElementById(`iceberg-${layer.id}`),
+        el: document.getElementById(layer.id),
       }))
       .filter((s): s is { id: IcebergLayerId; el: HTMLElement } => Boolean(s.el));
 
