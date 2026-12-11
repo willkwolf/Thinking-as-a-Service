@@ -19,11 +19,12 @@ interface ValidatorComponentsProps {
     component: string;
   };
   locale: 'es' | 'en';
+  defaultExpanded?: boolean;
 }
 
-export function ValidatorComponents({ validator, locale }: ValidatorComponentsProps) {
+export function ValidatorComponents({ validator, locale, defaultExpanded = false }: ValidatorComponentsProps) {
   const { content } = useI18n();
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(defaultExpanded);
 
   const toggleExpand = () => {
     const newExpanded = !expanded;

@@ -3,7 +3,11 @@ import { Reveal } from '../ui/Reveal';
 import { trackSectionView } from '../../lib/analytics';
 import { ValidatorComponents } from '../validators/ValidatorComponents';
 
-export function ValidatorsSection() {
+interface ValidatorsSectionProps {
+  defaultExpanded?: boolean;
+}
+
+export function ValidatorsSection({ defaultExpanded = false }: ValidatorsSectionProps) {
   const { content, locale } = useI18n();
   const { farming } = content as any;
   
@@ -38,6 +42,7 @@ export function ValidatorsSection() {
                   <ValidatorComponents 
                     validator={validator} 
                     locale={locale}
+                    defaultExpanded={defaultExpanded}
                   />
                 </Reveal>
               </div>

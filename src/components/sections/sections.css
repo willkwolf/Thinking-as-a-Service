@@ -1126,3 +1126,373 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* ==========================================================================
+   METHODOLOGY SECTION
+   ========================================================================== */
+
+.layer--methodology {
+  background: var(--csuite-bg-subtle, #eeece4);
+  color: var(--csuite-ink-primary, #121614);
+}
+
+.methodology-header {
+  text-align: center;
+  max-width: 48rem;
+  margin: 0 auto 3rem;
+}
+
+.eyebrow--methodology {
+  color: var(--blueprint-text, #705315);
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.methodology-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  margin: 0 0 1rem;
+  color: var(--ink);
+}
+
+.methodology-lead {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 0;
+}
+
+.methodology-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+  max-width: 100%;
+}
+
+@media (min-width: 768px) {
+  .methodology-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .methodology-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.methodology-card {
+  padding: 2rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.methodology-card:hover {
+  border-color: var(--blueprint);
+  box-shadow: 0 1rem 2.5rem var(--shadow);
+  transform: translateY(-4px);
+}
+
+.methodology-card-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(176, 141, 62, 0.1);
+  border-radius: 50%;
+  color: var(--blueprint);
+  margin: 0 auto 1rem;
+}
+
+.methodology-card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 0.5rem;
+  text-align: center;
+}
+
+.methodology-card-desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0;
+  text-align: center;
+}
+
+/* CEMSTWO Dimensions Reference */
+.methodology-cemstwo-ref {
+  margin-top: 3rem;
+  padding: 2rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.methodology-cemstwo-ref h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 1.5rem;
+  color: var(--ink);
+}
+
+.cemstwo-dimensions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.cemstwo-dim {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1rem 1.5rem;
+  background: rgba(176, 141, 62, 0.05);
+  border: 1px solid rgba(176, 141, 62, 0.2);
+  border-radius: var(--radius);
+  min-width: 100px;
+}
+
+.cemstwo-dim-id {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--blueprint);
+  line-height: 1;
+}
+
+.cemstwo-dim-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cemstwo-dim-short {
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ==========================================================================
+   CASE STUDIES SECTION
+   ========================================================================== */
+
+.layer--casestudies {
+  background: var(--csuite-bg-canvas, #f7f6f2);
+  color: var(--csuite-ink-primary, #121614);
+}
+
+.casestudies-header {
+  text-align: center;
+  max-width: 48rem;
+  margin: 0 auto 3rem;
+}
+
+.eyebrow--casestudies {
+  color: var(--blueprint-text, #705315);
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.casestudies-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  margin: 0 0 1rem;
+  color: var(--ink);
+}
+
+.casestudies-lead {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 0;
+}
+
+.casestudies-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+  max-width: 100%;
+}
+
+@media (min-width: 980px) {
+  .casestudies-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.casestudy-card {
+  padding: 2rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.casestudy-card:hover {
+  border-color: var(--blueprint);
+  box-shadow: 0 1rem 2.5rem var(--shadow);
+  transform: translateY(-4px);
+}
+
+.casestudy-card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.casestudy-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--blueprint);
+  letter-spacing: 0.1em;
+}
+
+.casestudy-card h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.casestudy-desc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0 0 1.5rem;
+}
+
+.casestudy-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.casestudy-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1rem;
+  background: rgba(176, 141, 62, 0.05);
+  border: 1px solid rgba(176, 141, 62, 0.2);
+  border-radius: var(--radius);
+  flex: 1;
+  min-width: 100px;
+}
+
+.casestudy-metric-value {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.casestudy-metric-label {
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+
+.casestudy-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: var(--blueprint);
+  text-decoration: none;
+  transition: color 0.2s, gap 0.2s;
+}
+
+.casestudy-link:hover {
+  color: var(--signal);
+  gap: 0.75rem;
+}
+
+.casestudies-cta {
+  text-align: center;
+  padding: 2rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin-top: 2rem;
+}
+
+.casestudies-cta p {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   RESPONSIVE FIXES - Ensure content-wrapper max-width is respected
+   ========================================================================== */
+
+@media (min-width: 980px) {
+  .hero-grid,
+  .evidence-grid,
+  .offer-units,
+  .methodology-grid,
+  .validators-grid,
+  .casestudies-grid {
+    max-width: 68rem;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 819px) {
+  .validator-card-body.expanded {
+    overflow-x: hidden;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .methodology-grid,
+  .validators-grid,
+  .casestudies-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .methodology-card,
+  .validator-card,
+  .casestudy-card {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* Ensure content-wrapper max-width is always respected */
+.content-wrapper {
+  width: min(100%, 68rem);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+/* Fix for grids that might exceed content-wrapper */
+.hero-grid,
+.offer-units,
+.methodology-grid,
+.validators-grid,
+.casestudies-grid,
+.methodology-grid {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
