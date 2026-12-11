@@ -52,6 +52,25 @@ from playwright.sync_api import Page, expect
 DEFAULT_BASE_URL = os.environ.get("BASE_URL", "http://localhost:4173/Thinking-as-a-Service/")
 
 
+def _expand_cemstwo_validator(page: Page):
+    """Helper: scroll to validators and expand the CEMSTWO card (first card)."""
+    validators_section = page.locator("#validators")
+    expect(validators_section).to_be_visible()
+    validators_section.scroll_into_view_if_needed()
+    page.wait_for_timeout(500)
+
+    expand_buttons = page.locator("#validators .validator-expand-btn")
+    expect(expand_buttons).to_have_count(5)
+
+    # CEMSTWO is the first validator (index 0)
+    expand_buttons.first.click()
+    page.wait_for_timeout(500)
+
+    # Verify expansion
+    cards = page.locator(".validator-card")
+    expect(cards.first).to_have_class(re.compile(r"\bexpanded\b"))
+
+
 # -----------------------------------------------------------------------------
 # Justification 1: Cross-Origin Iframe Inspection
 # -----------------------------------------------------------------------------
@@ -63,9 +82,11 @@ def test_fallback_kumu_cross_origin_frame_inspection(page: Page, base_url: str):
     target_url = base_url or DEFAULT_BASE_URL
     page.goto(target_url)
 
-    depth_section = page.locator("#iceberg-depth")
-    expect(depth_section).to_be_visible()
-    depth_section.scroll_into_view_if_needed()
+    # Kumu maps now live in Case Studies section
+    case_studies_section = page.locator("#casestudies")
+    expect(case_studies_section).to_be_visible()
+    case_studies_section.scroll_into_view_if_needed()
+    page.wait_for_timeout(500)
 
     iframes = page.locator(".kumu-embed iframe")
     expect(iframes).to_have_count(2)
@@ -92,9 +113,13 @@ def test_fallback_cemstwo_svg_exact_bounding_box_hover(page: Page, base_url: str
     target_url = base_url or DEFAULT_BASE_URL
     page.goto(target_url)
 
+    # Expand CEMSTWO validator first (it is collapsed by default)
+    _expand_cemstwo_validator(page)
+
     svg = page.locator(".cemstwo-graph__svg")
     expect(svg).to_be_visible()
     svg.scroll_into_view_if_needed()
+    page.wait_for_timeout(500)
 
     # Query nodes via semantic aria-label
     node_t = page.locator(".cemstwo-graph__node-group[aria-label^='T:']")
@@ -151,7 +176,8 @@ def test_fallback_network_route_mocking_and_offline_resilience(page: Page, base_
     # Verify primary hero content renders despite external network interceptions
     h1 = page.locator("h1")
     expect(h1).to_be_visible()
-    expect(h1).to_contain_text("Deje de automatizar el caos")
+    # Hunting variant A headline (canonical)
+    expect(h1).to_contain_text("Automatizar lo ineficiente solo escala el caos")
 
 
 # -----------------------------------------------------------------------------
@@ -192,15 +218,20 @@ def test_fallback_visual_viewport_and_screenshot_capture(page: Page, base_url: s
     target_url = base_url or DEFAULT_BASE_URL
     page.goto(target_url)
 
+    # Expand CEMSTWO validator to access SVG
+    _expand_cemstwo_validator(page)
+
     # 1. Capture CEMSTWO SVG graph buffer
     svg = page.locator(".cemstwo-graph__svg")
     svg.scroll_into_view_if_needed()
+    page.wait_for_timeout(500)
     svg_png = svg.screenshot()
     assert len(svg_png) > 1000, "SVG screenshot buffer is suspiciously small or empty"
 
-    # 2. Capture Video Module buffer
+    # 2. Capture Video Module buffer (in Evidence section)
     video_module = page.locator(".video-module")
     video_module.scroll_into_view_if_needed()
+    page.wait_for_timeout(500)
     video_png = video_module.screenshot()
     assert len(video_png) > 1000, "Video module screenshot buffer is empty"
 
@@ -213,7 +244,7 @@ def test_fallback_mobile_responsive_kumu_unmount(page: Page, base_url: str):
     Validates responsive mobile adaptation on viewport <= 768px:
     1. Sets viewport to standard mobile dimension (375x812).
     2. Verifies mobile navigation (.iceberg-progress-mobile-header) renders.
-    3. Scrolls to depth layer and verifies heavy cross-origin Kumu iframes are
+    3. Scrolls to case studies layer and verifies heavy cross-origin Kumu iframes are
        completely unmounted (iframe count == 0) to avoid mobile memory crashes.
     4. Asserts MobileKumuFallback cards (.kumu-mobile-fallback) render with telemetry
        badge, warning copy, and structural evidence summary.
@@ -228,72 +259,68 @@ def test_fallback_mobile_responsive_kumu_unmount(page: Page, base_url: str):
         expect(mobile_nav).to_be_visible()
         expect(page.locator(".iceberg-progress-mobile-header")).to_be_visible()
 
-        # 2. Scroll to depth layer
-        depth_section = page.locator("#iceberg-depth")
-        expect(depth_section).to_be_visible()
-        depth_section.scroll_into_view_if_needed()
+        # 2. Scroll to case studies section
+        case_studies_section = page.locator("#casestudies")
+        expect(case_studies_section).to_be_visible()
+        case_studies_section.scroll_into_view_if_needed()
 
         # 3. Assert heavy iframes are completely unmounted on mobile
-        iframes = depth_section.locator("iframe")
+        # On mobile, KumuEmbedsValidatorChild renders fallback cards, not iframes
+        iframes = page.locator(".kumu-embed iframe")
         expect(iframes).to_have_count(0)
 
-        # 4. Assert MobileKumuFallback cards are rendered (2 instances)
-        fallback_cards = depth_section.locator(".kumu-mobile-fallback")
+        # 4. Assert MobileKumuFallback cards are rendered (2 instances - one per map)
+        fallback_cards = page.locator(".kumu-fallback-card")
         expect(fallback_cards).to_have_count(2)
 
         # 5. Check first fallback card contents
         card_1 = fallback_cards.first
         expect(card_1).to_be_visible()
-        expect(card_1.locator(".kumu-embed__telemetry")).to_contain_text("MOBILE_CONSOLE")
-        expect(card_1.locator(".fallback-warning")).to_be_visible()
-        expect(card_1.locator(".fallback-badge")).to_be_visible()
+        expect(card_1.locator(".kumu-fallback-title")).to_be_visible()
     finally:
         # Reset viewport back to desktop default
         page.set_viewport_size({"width": 1280, "height": 800})
 
 
-def test_fallback_regional_pricing_selector(page: Page, base_url: str):
+def test_fallback_offer_pricing_units(page: Page, base_url: str):
     """
-    Validates dynamic regional pricing selector chips ('usa', 'canada', 'latam')
-    and package cards using Playwright locators:
-    1. Clicks Canada chip, verifies focus panel and summary update.
-    2. Clicks LATAM chip, verifies focus panel and summary update.
-    3. Selects package tiers ($28,500, $68,000, $98,000) and asserts dynamic price computation.
-    4. Validates WhatsApp dynamic link payload.
+    Validates offer pricing units structure using Playwright locators:
+    1. 3 unit cards render with prices (USD 28,500 / USD 68,000 / USD 120,000).
+    2. Each unit has duration, outcome, deliverables, and CTA button.
+    3. Summary total renders (USD 227,500).
+    4. Procurement note mentions ISO 30401.
     """
     target_url = base_url or DEFAULT_BASE_URL
     page.goto(target_url)
 
-    proposal_section = page.locator("#iceberg-proposal")
-    expect(proposal_section).to_be_visible()
-    proposal_section.scroll_into_view_if_needed()
+    # Offer section (was #iceberg-proposal in legacy architecture)
+    offer_section = page.locator("#offer")
+    expect(offer_section).to_be_visible()
+    offer_section.scroll_into_view_if_needed()
 
-    # 1. Default state: USA active, $28,500 USD
-    expect(page.locator(".total-amount")).to_contain_text("$28,500")
+    # 1. Three unit cards render
+    unit_cards = page.locator(".unit-card")
+    expect(unit_cards).to_have_count(3)
 
-    # 2. Click Canada chip
-    chip_canada = proposal_section.locator(".chip", has_text=re.compile(r"Canad[aá]", re.IGNORECASE))
-    chip_canada.click()
-    expect(chip_canada).to_have_class(re.compile(r"chip--active"))
-    expect(proposal_section.locator(".region-focus-panel")).to_contain_text("Gobernanza de IA")
+    # 2. Prices visible on each unit
+    offer_text = offer_section.text_content()
+    assert "28,500" in offer_text or "28500" in offer_text, "Missing USD 28,500 unit price"
+    assert "79,000" in offer_text or "79000" in offer_text, "Missing USD 79,000 unit price"
+    assert "120,000" in offer_text or "120000" in offer_text, "Missing USD 120,000 unit price"
 
-    # 3. Click LATAM chip
-    chip_latam = proposal_section.locator(".chip", has_text=re.compile(r"LATAM", re.IGNORECASE))
-    chip_latam.click()
-    expect(chip_latam).to_have_class(re.compile(r"chip--active"))
-    expect(proposal_section.locator(".region-focus-panel")).to_contain_text("Eficiencia Estructural")
+    # 3. Each unit has CTA button
+    unit_ctas = page.locator(".btn-unit-cta")
+    expect(unit_ctas).to_have_count(3)
 
-    # 4. Switch to gestation package tier ($98,000)
-    package_cards = proposal_section.locator(".package-option-card")
-    expect(package_cards).to_have_count(3)
-    package_cards.nth(2).click()
-    expect(page.locator(".total-amount")).to_contain_text("$98,000")
+    # 4. Summary total renders
+    summary_value = page.locator(".offer-summary-value")
+    expect(summary_value).to_be_visible()
+    assert "227,500" in summary_value.text_content(), f"Missing summary total: {summary_value.text_content()}"
 
-    # 5. Verify WhatsApp link payload reflects LATAM & $98,000
-    whatsapp_link = proposal_section.locator(".summary-actions a[href*='wa.me']")
-    expect(whatsapp_link).to_be_visible()
-    href = whatsapp_link.get_attribute("href") or ""
-    assert "LATAM" in href or "98" in href, f"WhatsApp link missing dynamic payload: {href}"
+    # 5. Procurement note mentions ISO 30401
+    procurement_note = page.locator(".offer-procurement-note")
+    expect(procurement_note).to_be_visible()
+    assert "ISO 30401" in procurement_note.text_content(), "Missing ISO 30401 in procurement note"
 
 
 def test_fallback_media_assets_http_200(page: Page, base_url: str):
@@ -303,12 +330,12 @@ def test_fallback_media_assets_http_200(page: Page, base_url: str):
     2. Executes HTTP GET requests for video poster and video source, verifying HTTP 200 / 206.
     3. Validates preload link in <head> for poster image returns HTTP 200.
     4. Validates key static media assets under /Thinking-as-a-Service/Assets/ return HTTP 200.
-    5. Validates any <img> elements present on the page render without broken dimensions.
+    5. Validates any  elements present on the page render without broken dimensions.
     """
     target_url = base_url or DEFAULT_BASE_URL
     page.goto(target_url)
 
-    # 1. Video element poster and source
+    # 1. Video element poster and source (in Evidence section)
     video = page.locator(".video-module video")
     expect(video).to_be_visible()
     poster = video.get_attribute("poster")
@@ -347,7 +374,7 @@ def test_fallback_media_assets_http_200(page: Page, base_url: str):
         asset_resp = page.request.get(full_asset_url)
         assert asset_resp.status == 200, f"Static asset '{rel_asset}' returned HTTP {asset_resp.status}: {full_asset_url}"
 
-    # 4. If any <img> elements exist in DOM, audit them
+    # 4. If any  elements exist in DOM, audit them
     images = page.locator("img")
     for i in range(images.count()):
         img = images.nth(i)
@@ -359,7 +386,6 @@ def test_fallback_media_assets_http_200(page: Page, base_url: str):
         natural_w = img.evaluate("el => el.naturalWidth")
         natural_h = img.evaluate("el => el.naturalHeight")
         assert natural_w > 0 and natural_h > 0, f"Image #{i} ({src}) failed to render dimensions"
-
 
 
 # -----------------------------------------------------------------------------
