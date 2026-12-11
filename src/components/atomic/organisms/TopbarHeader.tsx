@@ -1,65 +1,52 @@
-import { SystemStatusHud } from '../molecules/SystemStatusHud';
-import { CSuiteButton } from '../atoms/CSuiteButton';
+import { useState, useEffect } from 'react'
+import { CSuiteButton } from '../atoms/CSuiteButton'
 
 export interface TopbarHeaderProps {
-  brandTitle?: string;
-  onOpenIntake?: () => void;
-  className?: string;
+  onOpenIntake?: () => void
+  className?: string
 }
 
-/**
- * TopbarHeader: Minimalist executive header.
- * Combines firm identity with Axiom's real-time telemetry HUD and Lumena's discrete intake CTA.
- */
-export function TopbarHeader({
-  brandTitle = 'Thinking as a Service',
-  onOpenIntake,
-  className = '',
-}: TopbarHeaderProps) {
+export function TopbarHeader({ onOpenIntake, className = '' }: TopbarHeaderProps) {
+  const [isVisible, setIsVisible] = useState(true)
+  const [lastScrollY, setLastScrollY] = useState(0)
+
+  useEffect(() => {
+    let ticking = false
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const currentScrollY = window.scrollY
+          const direction = currentScrollY > lastScrollY ? 'down' : 'up'
+          if (currentScrollY > 50) {
+            setIsVisible(direction === 'up')
+          } else {
+            setIsVisible(true)
+          }
+          setLastScrollY(currentScrollY)
+          ticking = false
+        })
+        ticking = true
+      }
+      window.addEventListener('scroll', handleScroll, { passive: true })
+      return () => window.removeEventListener('scroll', handleScroll)
+    }, [lastScrollY])
+
+  const visibleClass = isVisible ? 'org-topbar--visible' : 'org-topbar--hidden'
+  const headerClass = ['org-topbar', visibleClass, className].filter(Boolean).join(' ')
+
   return (
-    <header
-      data-atomic="org-topbar"
-      className={`org-topbar ${className}`.trim()}
-    >
-      <a href="#hero" className="org-topbar__brand">
-        <span
-          style={{
-            width: '8px',
-            height: '8px',
-            backgroundColor: 'var(--accent-kinetic-amber, #da840a)',
-            display: 'inline-block',
-            borderRadius: '50%',
-          }}
-          aria-hidden="true"
-        />
-        <span className="org-topbar__logo">{brandTitle}</span>
+    <header data-atomic="org-topbar" className={headerClass}>
+      <a href="#hero" className="org-topbar__brand" aria-label="Thinking as a Service - Inicio">
+        <span className="org-topbar__logo">Thinking as a Service</span>
       </a>
-
-      <nav className="org-topbar__nav" aria-label="Navegación C-Suite">
-        <a href="#evidencia" className="org-topbar__link">
-          ( 01 ) Evidencia
-        </a>
-        <a href="#cemstwo" className="org-topbar__link">
-          ( 02 ) Redes CEMSTWO
-        </a>
-        <a href="#practicas" className="org-topbar__link">
-          ( 03 ) Asesoría
-        </a>
-        <a href="#playbooks" className="org-topbar__link">
-          ( 04 ) Entregables
-        </a>
+      <nav className="org-topbar__nav" aria-label="Navegacion principal">
+        <a href="#methodology" className="org-topbar__link">Metodologia</a>
+        <a href="#offer" className="org-topbar__link">Oferta</a>
+        <a href="#validators" className="org-topbar__link">Validadores</a>
       </nav>
-
-      <div style={{ display: 'flex', alignItems: 'center', gap: '1.2rem' }}>
-        <SystemStatusHud />
-        <CSuiteButton
-          variant="outline"
-          onClick={onOpenIntake}
-          style={{ padding: '0.5rem 1rem', fontSize: '0.72rem' }}
-        >
-          Iniciar Radiografía
-        </CSuiteButton>
-      </div>
+      <CSuiteButton variant="outline" onClick={onOpenIntake} className="org-topbar__cta" aria-label="Solicitar radiografia de complejidad">
+        Radiografia
+      </CSuiteButton>
     </header>
-  );
+  )
 }
