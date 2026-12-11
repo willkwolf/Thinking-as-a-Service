@@ -58,6 +58,48 @@ export function ExplorerValidatorChild({ locale }: ValidatorChildProps) {
     scrollToSection('offer');
   };
 
+  // Helper to render both chips (desktop) and select (mobile)
+  const renderControlGroup = (
+    label: string,
+    options: readonly { label: string; value: string }[],
+    value: string,
+    onChange: (v: string) => void,
+    ariaLabel: string,
+    name: string
+  ) => (
+    <div className="explorer-control-group">
+      <span className="explorer-control-group__label">{label}</span>
+      {/* Desktop: chips */}
+      <div className="explorer-chip-group" role="group" aria-label={ariaLabel}>
+        {options.map((opt) => (
+          <button
+            key={opt.value}
+            type="button"
+            aria-pressed={value === opt.value}
+            className={`explorer-chip ${value === opt.value ? 'explorer-chip--active' : ''}`}
+            onClick={() => onChange(opt.value)}
+          >
+            {opt.label}
+          </button>
+        ))}
+      </div>
+      {/* Mobile: native select */}
+      <select
+        className="explorer-select"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        aria-label={ariaLabel}
+        name={name}
+      >
+        {options.map((opt) => (
+          <option key={opt.value} value={opt.value}>
+            {opt.label}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+
   return (
     <div className="complexity-explorer panel" aria-label={explorer.title}>
       <div className="complexity-explorer__header">
@@ -68,73 +110,38 @@ export function ExplorerValidatorChild({ locale }: ValidatorChildProps) {
 
       <div className="complexity-explorer__grid">
         <div className="complexity-explorer__controls">
-          <div className="explorer-control-group">
-            <span className="explorer-control-group__label">{explorer.scaleLabel}</span>
-            <div className="explorer-chip-group" role="group" aria-label={explorer.scaleLabel}>
-              {explorer.scaleOptions.map((opt) => (
-                <button
-                  key={opt.value}
-                  type="button"
-                  aria-pressed={scale === opt.value}
-                  className={`explorer-chip ${scale === opt.value ? 'explorer-chip--active' : ''}`}
-                  onClick={() => setScale(opt.value as typeof scale)}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="explorer-control-group">
-            <span className="explorer-control-group__label">{explorer.latencyLabel}</span>
-            <div className="explorer-chip-group" role="group" aria-label={explorer.latencyLabel}>
-              {explorer.latencyOptions.map((opt) => (
-                <button
-                  key={opt.value}
-                  type="button"
-                  aria-pressed={latency === opt.value}
-                  className={`explorer-chip ${latency === opt.value ? 'explorer-chip--active' : ''}`}
-                  onClick={() => setLatency(opt.value as typeof latency)}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="explorer-control-group">
-            <span className="explorer-control-group__label">{explorer.silosLabel}</span>
-            <div className="explorer-chip-group" role="group" aria-label={explorer.silosLabel}>
-              {explorer.silosOptions.map((opt) => (
-                <button
-                  key={opt.value}
-                  type="button"
-                  aria-pressed={silos === opt.value}
-                  className={`explorer-chip ${silos === opt.value ? 'explorer-chip--active' : ''}`}
-                  onClick={() => setSilos(opt.value as typeof silos)}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="explorer-control-group">
-            <span className="explorer-control-group__label">{explorer.aiLabel}</span>
-            <div className="explorer-chip-group" role="group" aria-label={explorer.aiLabel}>
-              {explorer.aiOptions.map((opt) => (
-                <button
-                  key={opt.value}
-                  type="button"
-                  aria-pressed={aiActivity === opt.value}
-                  className={`explorer-chip ${aiActivity === opt.value ? 'explorer-chip--active' : ''}`}
-                  onClick={() => setAiActivity(opt.value as typeof aiActivity)}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-          </div>
+          {renderControlGroup(
+            explorer.scaleLabel,
+            explorer.scaleOptions,
+            scale,
+            (v: string) => setScale(v as typeof scale),
+            explorer.scaleLabel,
+            'scale'
+          )}
+          {renderControlGroup(
+            explorer.latencyLabel,
+            explorer.latencyOptions,
+            latency,
+            (v: string) => setLatency(v as typeof latency),
+            explorer.latencyLabel,
+            'latency'
+          )}
+          {renderControlGroup(
+            explorer.silosLabel,
+            explorer.silosOptions,
+            silos,
+            (v: string) => setSilos(v as typeof silos),
+            explorer.silosLabel,
+            'silos'
+          )}
+          {renderControlGroup(
+            explorer.aiLabel,
+            explorer.aiOptions,
+            aiActivity,
+            (v: string) => setAiActivity(v as typeof aiActivity),
+            explorer.aiLabel,
+            'aiActivity'
+          )}
         </div>
 
         <div className="complexity-explorer__results">

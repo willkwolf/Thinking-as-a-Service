@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useI18n } from '../../hooks/useI18n';
 import { Reveal } from '../ui/Reveal';
 import './EvidenceLayer.css';
@@ -5,10 +6,11 @@ import './EvidenceLayer.css';
 export function EvidenceLayer() {
   const { content, locale } = useI18n();
   const { evidence } = content.complexity;
+  const [bulletsExpanded, setBulletsExpanded] = useState(false);
 
   return (
     <section id="iceberg-evidence" className="layer layer--evidence" aria-labelledby="evidence-title">
-      <div className="content-wrapper evidence-grid">
+      <div className="full-bleed evidence-grid">
         <div>
           <Reveal>
             <p className="eyebrow">{evidence.eyebrow}</p>
@@ -16,9 +18,23 @@ export function EvidenceLayer() {
             <p className="lead">{evidence.lead}</p>
           </Reveal>
           <Reveal delay={0.12}>
-            <ul className="bullet-list">
-              {evidence.bullets.map((b) => (
-                <li key={b}>{b}</li>
+            <button
+              type="button"
+              className={`bullet-list-toggle ${bulletsExpanded ? 'expanded' : ''}`}
+              onClick={() => setBulletsExpanded(!bulletsExpanded)}
+              aria-expanded={bulletsExpanded}
+              aria-controls="evidence-bullets"
+            >
+              {locale === 'es' ? 'Ver puntos clave' : 'View key points'}
+            </button>
+            <ul
+              id="evidence-bullets"
+              className={`bullet-list ${bulletsExpanded ? 'expanded' : ''}`}
+              role="region"
+              aria-label={locale === 'es' ? 'Puntos clave de evidencia' : 'Key evidence points'}
+            >
+              {evidence.bullets.map((b, i) => (
+                <li key={i}>{b}</li>
               ))}
             </ul>
           </Reveal>

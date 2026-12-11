@@ -190,7 +190,7 @@ def test_simplicity_matrix_centered_and_intact(page: Page, base_url: str, device
 
     # Find and expand the Simplicity Matrix validator card (3rd card, index 2)
     expand_buttons = page.locator("#validators .validator-expand-btn")
-    expect(expand_buttons).to_have_count(6)
+    expect(expand_buttons).to_have_count(5)
     
     # Click 3rd expand button (Simplicity Matrix)
     expand_buttons.nth(2).click()
@@ -314,9 +314,9 @@ def test_validators_section_mobile_expand_collapse(page: Page, base_url: str, de
     expect(validators_section).to_be_visible()
     validators_section.scroll_into_view_if_needed()
 
-    # 6 validator cards
+    # 5 validator cards (Kumu moved to Case Studies)
     validator_cards = page.locator(".validator-card")
-    expect(validator_cards).to_have_count(6)
+    expect(validator_cards).to_have_count(5)
 
     # Test expand/collapse on first card (CEMSTWO)
     first_card = validator_cards.first

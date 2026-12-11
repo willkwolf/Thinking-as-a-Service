@@ -263,13 +263,6 @@ export const siteContent = {
           icon: 'person',
           component: 'SignalLead',
         },
-        {
-          id: 'cases',
-          title: 'Casos de Estudio Kumu',
-          description: 'Mapas organizacionales reales: BPO 1.866 nodos, Megatendencias tecnológicas. Explore la topología de decisiones en vivo.',
-          icon: 'case',
-          component: 'KumuEmbeds',
-        },
       ],
     },
     
@@ -608,6 +601,22 @@ export const siteContent = {
       embedTitle: 'Mapa de megatendencias y tecnologías',
       embedUrl: 'https://embed.kumu.io/617b678e390c4370872cda91f74ffdbe',
     },
+    kumuEmbeds: [
+      {
+        id: 'bpo-map',
+        title: 'Mapa de organización BPO',
+        description: '1.866 nodos: centralidad, intermediación y tipos de liderazgo en red.',
+        embedUrl: 'https://embed.kumu.io/5947f71e13542aa11dca864b1453d778',
+        embedTitle: 'Mapa de organización BPO',
+      },
+      {
+        id: 'megatrends-map',
+        title: 'Megatendencias y tecnologías',
+        description: 'Marcos de entorno vs. playbooks de simplicidad operativa.',
+        embedUrl: 'https://embed.kumu.io/617b678e390c4370872cda91f74ffdbe',
+        embedTitle: 'Mapa de megatendencias y tecnologías',
+      },
+    ],
     footer: {
       eyebrow: 'Pregunta de cierre',
       title: '¿Dónde está su organización en la matriz de simplicidad?',
@@ -987,13 +996,6 @@ export const siteContent = {
           icon: 'person',
           component: 'SignalLead',
         },
-        {
-          id: 'cases',
-          title: 'Kumu Case Studies',
-          description: 'Real organizational maps: BPO 1,866 nodes, Technology Megatrends. Explore live decision topology.',
-          icon: 'case',
-          component: 'KumuEmbeds',
-        },
       ],
     },
     
@@ -1327,6 +1329,22 @@ export const siteContent = {
       embedTitle: 'Megatrends & Technologies Map',
       embedUrl: 'https://embed.kumu.io/617b678e390c4370872cda91f74ffdbe',
     },
+    kumuEmbeds: [
+      {
+        id: 'bpo-map',
+        title: 'BPO Organizational Map',
+        description: '1,866 nodes: centrality, betweenness, and network leadership archetypes.',
+        embedUrl: 'https://embed.kumu.io/5947f71e13542aa11dca864b1453d778',
+        embedTitle: 'BPO Organizational Map',
+      },
+      {
+        id: 'megatrends-map',
+        title: 'Megatrends & Technologies',
+        description: 'Macro-environmental frameworks vs. operational simplicity playbooks.',
+        embedUrl: 'https://embed.kumu.io/617b678e390c4370872cda91f74ffdbe',
+        embedTitle: 'Megatrends & Technologies Map',
+      },
+    ],
     footer: {
       eyebrow: 'Closing Question',
       title: 'Where does your organization stand on the simplicity matrix?',

@@ -10,9 +10,12 @@ export function ValidatorsSection({ defaultExpanded = false }: ValidatorsSection
   const { content, locale } = useI18n();
   const { farming } = content as any;
 
+  // Filter out 'cases' validator (moved to Case Studies)
+  const validators = farming?.validators?.filter((v: any) => v.id !== 'cases') || [];
+
   return (
     <section id="validators" className="layer layer--validators" aria-labelledby="validators-title">
-      <div className="content-wrapper">
+      <div className="full-bleed">
         <Reveal>
           <header className="validators-header">
             <span className="eyebrow eyebrow--validators">
@@ -31,7 +34,7 @@ export function ValidatorsSection({ defaultExpanded = false }: ValidatorsSection
           </header>
 
           <div className="validators-grid" role="list" aria-label={locale === 'es' ? 'Validadores disponibles' : 'Available validators'}>
-            {farming?.validators?.map((validator: any, index: number) => (
+            {validators.map((validator: any, index: number) => (
               <Reveal key={validator.id} delay={index * 0.06} role="listitem">
                 <div className="validator-item validator-group">
                   <div className="validator-group__wrapper">

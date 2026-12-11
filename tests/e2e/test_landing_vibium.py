@@ -308,16 +308,15 @@ def test_validators_section(vibe, base_url):
         f"Validators section missing header: '{validators_text[:200]}'"
     )
 
-    # 6 Validator Cards
+    # 5 Validator Cards (Kumu moved to Case Studies)
     validator_cards = vibe.findAll(".validator-card")
-    assert len(validator_cards) == 6, f"Expected exactly 6 validator cards, found {len(validator_cards)}"
+    assert len(validator_cards) == 5, f"Expected exactly 5 validator cards, found {len(validator_cards)}"
 
     # Verify validator titles present
     validator_text = " ".join([c.text() for c in validator_cards])
     expected_validators = [
         "CEMSTWO", "Explorador", "Exposure", "Evidencia", "Video",
         "Simplicidad", "Simplicity", "Liderazgo", "Leadership", "Advisor",
-        "Casos", "Cases", "Kumu"
     ]
     found = [exp for exp in expected_validators if exp in validator_text]
     assert len(found) >= 4, f"Missing expected validator titles, found: {found}"
@@ -359,7 +358,7 @@ def test_validators_cemstwo_graph(vibe, base_url):
 
     # CEMSTWO is the first validator (index 0)
     expand_btns = vibe.findAll("#validators .validator-expand-btn")
-    assert len(expand_btns) >= 6, f"Expected at least 6 expand buttons, found {len(expand_btns)}"
+    assert len(expand_btns) >= 5, f"Expected at least 5 expand buttons, found {len(expand_btns)}"
     
     # Click first expand button (CEMSTWO)
     expand_btns[0].click()
@@ -568,47 +567,44 @@ def test_validators_advisor(vibe, base_url):
     )
 
 
-def test_validators_kumu_embeds(vibe, base_url):
+def test_casestudies_kumu_embeds(vibe, base_url):
     """
-    Scenario 8: Kumu Embeds (inside validator)
-    Verifies 2 kumu-embed iframes are present when cases validator expanded.
+    Scenario 8: Kumu Embeds (inside Case Studies)
+    Verifies 2 Kumu embed iframes/fallbacks are present in Case Studies section.
     """
     url = base_url or DEFAULT_BASE_URL
     vibe.go(url)
 
-    validators_section = wait_for_condition(
-        lambda: vibe.find("#validators"),
+    casestudies_section = wait_for_condition(
+        lambda: vibe.find("#casestudies"),
         timeout=10.0,
-        failure_message="Could not find #validators section after hydration",
+        failure_message="Could not find #casestudies section after hydration",
     )
-    validators_section.scrollIntoView()
+    casestudies_section.scrollIntoView()
 
-    # Cases/Kumu is the sixth validator (index 5)
-    expand_btns = vibe.findAll("#validators .validator-expand-btn")
-    assert len(expand_btns) >= 6, "Expected at least 6 expand buttons"
-    
-    # Click sixth expand button (Cases/Kumu)
-    expand_btns[5].click()
-    
-    # Wait for expansion
-    def is_sixth_expanded():
-        cards = vibe.findAll(".validator-card")
-        return len(cards) > 5 and "expanded" in (cards[5].getAttribute("class") or "")
-    
-    wait_for_condition(is_sixth_expanded, timeout=5.0, failure_message="Sixth validator card did not expand")
-    
-    # Wait for lazy load (iframes take longer)
-    time.sleep(3.0)
-
+    # On desktop, should have 2 Kumu embed iframes
+    # On mobile, should have 2 fallback cards
     iframes = vibe.findAll(".kumu-embed iframe")
-    assert len(iframes) == 2, (
-        f"Expected exactly 2 Kumu embed iframes on desktop, found {len(iframes)}"
+    fallback_cards = vibe.findAll(".kumu-fallback-card")
+
+    # Either 2 iframes (desktop) or 2 fallback cards (mobile)
+    total_kumu = len(iframes) + len(fallback_cards)
+    assert total_kumu == 2, (
+        f"Expected exactly 2 Kumu embeds (iframes or fallbacks), found {total_kumu}"
     )
 
     for idx, iframe in enumerate(iframes):
         src = iframe.getAttribute("src") or ""
         assert "embed.kumu.io" in src, (
             f"Iframe #{idx + 1} src does not target embed.kumu.io: '{src}'"
+        )
+
+    for idx, card in enumerate(fallback_cards):
+        link = vibe.find(f".kumu-fallback-card:nth-child({idx + 1}) .kumu-fallback-link")
+        assert link is not None, f"Fallback card #{idx + 1} missing link"
+        href = link.getAttribute("href") or ""
+        assert "embed.kumu.io" in href, (
+            f"Fallback card #{idx + 1} link does not target embed.kumu.io: '{href}'"
         )
 
 

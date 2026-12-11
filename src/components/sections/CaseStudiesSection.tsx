@@ -1,6 +1,7 @@
 import { useI18n } from '../../hooks/useI18n';
 import { Reveal } from '../ui/Reveal';
 import { scrollToSection } from '../../lib/scrollToSection';
+import { KumuEmbedsValidatorChild } from '../validators/ValidatorChildComponents';
 
 interface CaseStudiesSectionProps {
   onOpenIntake?: () => void;
@@ -8,7 +9,7 @@ interface CaseStudiesSectionProps {
 
 export function CaseStudiesSection({ onOpenIntake }: CaseStudiesSectionProps) {
   const { content, locale } = useI18n();
-  const { caseStudy, megatrends } = content;
+  const { caseStudy, megatrends, kumuEmbeds } = content;
 
   const handleRequestCase = () => {
     if (onOpenIntake) {
@@ -89,6 +90,24 @@ export function CaseStudiesSection({ onOpenIntake }: CaseStudiesSectionProps) {
                 </a>
               </Reveal>
             </article>
+
+            {/* Kumu Embeds - Interactive Maps (single component renders both maps) */}
+            {kumuEmbeds && (
+              <article className="casestudy-card casestudy-card--kumu" role="listitem">
+                <Reveal delay={0.12}>
+                  <div className="casestudy-card-header">
+                    <span className="casestudy-badge">{locale === 'es' ? 'Mapas Kumu' : 'Kumu Maps'}</span>
+                    <h3>{locale === 'es' ? 'Mapas organizacionales interactivos' : 'Interactive organizational maps'}</h3>
+                  </div>
+                  <p className="casestudy-desc">
+                    {locale === 'es'
+                      ? 'Dos mapas en vivo: organización BPO (1.866 nodos) y megatendencias tecnológicas.'
+                      : 'Two live maps: BPO organization (1,866 nodes) and technology megatrends.'}
+                  </p>
+                  <KumuEmbedsValidatorChild locale={locale} content={content} />
+                </Reveal>
+              </article>
+            )}
           </div>
 
           {/* Additional Case Study Placeholders */}

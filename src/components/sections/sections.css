@@ -1080,6 +1080,293 @@
 }
 
 /* ==========================================================================
+   FULL-BLEED LAYOUT - Edge-to-edge sections for validators & evidence
+   ========================================================================== */
+
+.full-bleed {
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding-left: max(2rem, env(safe-area-inset-left));
+  padding-right: max(2rem, env(safe-area-inset-right));
+  box-sizing: border-box;
+}
+
+.full-bleed .validators-grid,
+.full-bleed .evidence-grid {
+  max-width: none;
+  width: 100%;
+}
+
+/* Validators: 3-column layout on desktop */
+@media (min-width: 1100px) {
+  .full-bleed .validators-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  
+  /* Group: CEMSTWO + Explorer (col 1), Video + Simplicity (col 2), Signal Lead (col 3 full width below) */
+  .full-bleed .validator-item:nth-child(1),
+  .full-bleed .validator-item:nth-child(2) {
+    grid-column: span 1;
+  }
+  
+  .full-bleed .validator-item:nth-child(5) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1099px) {
+  .full-bleed .validators-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Evidence: full-bleed 2-col already works, just remove max-width */
+.full-bleed .evidence-grid {
+  grid-template-columns: minmax(0, 1.05fr) minmax(20rem, 0.95fr);
+}
+
+/* ==========================================================================
+   MOBILE SIMPLIFICATION - Validators & Evidence
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  /* Validators: collapsed by default, single column */
+  .full-bleed .validators-grid {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  
+  .validator-card {
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+  }
+  
+  .validator-card:first-child {
+    border-top: 0;
+  }
+  
+  .validator-card:last-child {
+    border-bottom: 0;
+  }
+  
+  .validator-card-header {
+    padding: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  
+  .validator-card.expanded .validator-card-header {
+    border-bottom-color: var(--blueprint);
+  }
+  
+  .validator-icon {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .validator-title {
+    font-size: 1rem;
+  }
+  
+  .validator-description {
+    display: none; /* Hide description on mobile to save space */
+  }
+  
+  .validator-expand-btn {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+    min-width: auto;
+  }
+  
+  .validator-card-body.expanded {
+    padding: 1rem;
+  }
+  
+  /* Explorer: use native selects instead of chips */
+  .complexity-explorer__grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .explorer-control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .explorer-chip-group {
+    display: none; /* Hide chips */
+  }
+  
+  .explorer-control-group select {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 0.9rem;
+    font-family: var(--font-body);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--ink);
+  }
+  
+  .explorer-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+  
+  .explorer-metric {
+    padding: 0.75rem;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  
+  .explorer-metric__label {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+  
+  .explorer-metric__val {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  
+  .explorer-tier-desc,
+  .explorer-recommendation p {
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+  
+  .explorer-footnote {
+    font-size: 0.7rem;
+  }
+  
+  /* Signal Lead: compact card */
+  .signal-lead__metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    border-right: 0;
+    padding-right: 0;
+    margin-bottom: 1rem;
+  }
+  
+  .signal-lead__metrics .metric-card {
+    flex: 1 1 calc(50% - 0.25rem);
+    min-width: 120px;
+    padding: 0.75rem;
+  }
+  
+  .signal-lead__body-wrapper {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .signal-lead__quote {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    max-height: 3.6em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  
+  .signal-lead__tarot-sword {
+    display: none;
+  }
+  
+  /* Evidence: video full width, bullets collapsible */
+  .full-bleed .evidence-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .video-module {
+    border-radius: 0;
+  }
+  
+  .bullet-list {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  
+  .bullet-list.expanded {
+    max-height: 500px;
+  }
+  
+  .bullet-list-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    color: var(--ink);
+    cursor: pointer;
+    margin-bottom: 1rem;
+  }
+  
+  .bullet-list-toggle::after {
+    content: '▼';
+    font-size: 0.6rem;
+    transition: transform 0.2s;
+  }
+  
+  .bullet-list-toggle.expanded::after {
+    transform: rotate(180deg);
+  }
+}
+
+/* ==========================================================================
+   CASE STUDIES - Kumu card variant
+   ========================================================================== */
+
+.casestudy-card--kumu {
+  display: flex;
+  flex-direction: column;
+}
+
+.casestudy-card--kumu .kumu-embeds-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 768px) {
+  .casestudy-card--kumu {
+    padding: 1.25rem;
+  }
+  
+  .casestudy-metrics {
+    display: flex;
+    overflow-x: auto;
+    gap: 0.75rem;
+    padding-bottom: 0.5rem;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .casestudy-metric {
+    flex: 0 0 auto;
+    min-width: 100px;
+    scroll-snap-align: start;
+  }
+}
+
+/* ==========================================================================
    RESPONSIVE FIXES - Ensure content-wrapper max-width is respected
    ========================================================================== */
 
