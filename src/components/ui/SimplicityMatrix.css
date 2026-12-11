@@ -237,6 +237,96 @@
   }
 }
 
+/* Desktop: Ensure proper layout and margins */
+@media (min-width: 820px) {
+  .simplicity-matrix-container {
+    padding: 1.5rem 1.5rem 2.5rem 3rem;
+    overflow: visible;
+    position: relative;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+  }
+
+  .simplicity-matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1.75rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .simplicity-matrix__item {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .archetype-card {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Visual Axis Styles - only show on desktop */
+  .simplicity-matrix-axis {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--blueprint);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+  }
+
+  .simplicity-matrix-axis--y {
+    left: 0.75rem;
+    top: 1.5rem;
+    bottom: 2.5rem;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .simplicity-matrix-axis--y .axis-label {
+    writing-mode: vertical-lr;
+    transform: rotate(180deg);
+    white-space: nowrap;
+  }
+
+  .simplicity-matrix-axis--y::before {
+    content: '';
+    position: absolute;
+    left: 1.85rem;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--line);
+    opacity: 0.7;
+  }
+
+  .simplicity-matrix-axis--x {
+    bottom: 0.75rem;
+    left: 3rem;
+    right: 1.5rem;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .simplicity-matrix-axis--x::before {
+    content: '';
+    position: absolute;
+    bottom: 1.65rem;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--line);
+    opacity: 0.7;
+  }
+}
+
 /* Touch target sizes for mobile - ensure all interactive elements meet 44x44px */
 @media (max-width: 819px) {
   .validator-expand-btn {

@@ -988,8 +988,9 @@
   }
 }
 
-.validator-wrapper {
-  display: contents;
+.validator-item {
+  display: block;
+  margin-bottom: 0;
 }
 
 .validator-card {
