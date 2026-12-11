@@ -1,0 +1,1770 @@
+{
+  "universes": [
+    {
+      "name": "Universe A (LLM Oficiales)",
+      "N": 21,
+      "inter_body": [
+        7,
+        "7/21 (33.33%)"
+      ],
+      "geist_body": [
+        0,
+        "0/21 (0.00%)"
+      ],
+      "inter_geist_body": [
+        7,
+        "7/21 (33.33%)"
+      ],
+      "hhi_display_font": 748.2993197278911,
+      "hhi_body_font": 1564.6258503401357,
+      "hhi_display_class": 2925.1700680272106,
+      "hhi_body_class": 4920.63492063492,
+      "cr4_body": 57.14285714285714,
+      "cr8_body": 76.19047619047619,
+      "cr4_display": 33.333333333333336,
+      "entropy_body_bits": 3.2301092343708224,
+      "entropy_body_norm": 0.8728987580950138,
+      "entropy_display_bits": 4.011365041826379,
+      "entropy_display_norm": 0.9619753449855598,
+      "gini_body": 0.336996336996337,
+      "gini_display": 0.1349206349206349,
+      "top_display_fonts": [
+        [
+          "Inter",
+          4
+        ],
+        [
+          "S\u00f6hne",
+          1
+        ],
+        [
+          "Styrene B",
+          1
+        ],
+        [
+          "Google Sans Display",
+          1
+        ],
+        [
+          "Chirp",
+          1
+        ]
+      ],
+      "top_body_fonts": [
+        [
+          "Inter",
+          7
+        ],
+        [
+          "System Sans",
+          3
+        ],
+        [
+          "S\u00f6hne Buch",
+          1
+        ],
+        [
+          "Tiempos Text",
+          1
+        ],
+        [
+          "Google Sans Text",
+          1
+        ]
+      ],
+      "display_classes": {
+        "Neo-grotesque": 9,
+        "Geometric Sans": 6,
+        "Didone": 1,
+        "Humanist Sans": 3,
+        "Display": 1,
+        "Transitional Serif": 1
+      },
+      "body_classes": {
+        "Neo-grotesque": 14,
+        "Transitional Serif": 1,
+        "Geometric Sans": 2,
+        "Humanist Sans": 4
+      }
+    },
+    {
+      "name": "Universe B (AI UI Builders)",
+      "N": 21,
+      "inter_body": [
+        18,
+        "18/21 (85.71%)"
+      ],
+      "geist_body": [
+        1,
+        "1/21 (4.76%)"
+      ],
+      "inter_geist_body": [
+        19,
+        "19/21 (90.48%)"
+      ],
+      "hhi_display_font": 3106.575963718821,
+      "hhi_body_font": 7414.965986394557,
+      "hhi_display_class": 6780.045351473923,
+      "hhi_body_class": 9092.970521541949,
+      "cr4_body": 100.0,
+      "cr8_body": 100.0,
+      "cr4_display": 76.19047619047619,
+      "entropy_body_bits": 0.8180959929710641,
+      "entropy_body_norm": 0.40904799648553203,
+      "entropy_display_bits": 2.353810979580011,
+      "entropy_display_norm": 0.7425446906501036,
+      "gini_body": 0.6071428571428571,
+      "gini_display": 0.48677248677248675,
+      "top_display_fonts": [
+        [
+          "Inter",
+          11
+        ],
+        [
+          "Geist Sans",
+          3
+        ],
+        [
+          "IBM Plex Sans",
+          1
+        ],
+        [
+          "NB International Pro",
+          1
+        ],
+        [
+          "Inter Display",
+          1
+        ]
+      ],
+      "top_body_fonts": [
+        [
+          "Inter",
+          18
+        ],
+        [
+          "Geist Sans",
+          1
+        ],
+        [
+          "IBM Plex Sans",
+          1
+        ],
+        [
+          "NB International Pro",
+          1
+        ]
+      ],
+      "display_classes": {
+        "Neo-grotesque": 17,
+        "Humanist Sans": 1,
+        "Geometric Sans": 3
+      },
+      "body_classes": {
+        "Neo-grotesque": 20,
+        "Humanist Sans": 1
+      }
+    },
+    {
+      "name": "Universe C (Empresas IA Producci\u00f3n)",
+      "N": 26,
+      "inter_body": [
+        8,
+        "8/26 (30.77%)"
+      ],
+      "geist_body": [
+        0,
+        "0/26 (0.00%)"
+      ],
+      "inter_geist_body": [
+        8,
+        "8/26 (30.77%)"
+      ],
+      "hhi_display_font": 591.7159763313609,
+      "hhi_body_font": 1005.9171597633136,
+      "hhi_display_class": 3816.5680473372777,
+      "hhi_body_class": 6686.390532544379,
+      "cr4_body": 38.46153846153846,
+      "cr8_body": 53.84615384615385,
+      "cr4_display": 30.76923076923077,
+      "entropy_body_bits": 3.9446133929717373,
+      "entropy_body_norm": 0.9126975984718555,
+      "entropy_display_bits": 4.315824333525708,
+      "entropy_display_norm": 0.9677969532010734,
+      "gini_body": 0.21923076923076923,
+      "gini_display": 0.14335664335664336,
+      "top_display_fonts": [
+        [
+          "Inter",
+          4
+        ],
+        [
+          "Manrope",
+          2
+        ],
+        [
+          "Inter Variable",
+          1
+        ],
+        [
+          "System Sans",
+          1
+        ],
+        [
+          "Fira Mono",
+          1
+        ]
+      ],
+      "top_body_fonts": [
+        [
+          "Inter",
+          7
+        ],
+        [
+          "Inter Variable",
+          1
+        ],
+        [
+          "System Sans",
+          1
+        ],
+        [
+          "Fira Mono",
+          1
+        ],
+        [
+          "abcNormal",
+          1
+        ]
+      ],
+      "display_classes": {
+        "Neo-grotesque": 15,
+        "Geometric Sans": 5,
+        "Monospace": 1,
+        "Display": 2,
+        "Didone": 1,
+        "Transitional Serif": 1,
+        "Humanist Sans": 1
+      },
+      "body_classes": {
+        "Neo-grotesque": 21,
+        "Monospace": 1,
+        "Geometric Sans": 3,
+        "Humanist Sans": 1
+      }
+    },
+    {
+      "name": "Universe D (Design Systems & Frameworks)",
+      "N": 24,
+      "inter_body": [
+        6,
+        "6/24 (25.00%)"
+      ],
+      "geist_body": [
+        3,
+        "3/24 (12.50%)"
+      ],
+      "inter_geist_body": [
+        9,
+        "9/24 (37.50%)"
+      ],
+      "hhi_display_font": 1770.8333333333333,
+      "hhi_body_font": 1805.5555555555554,
+      "hhi_display_class": 7048.611111111113,
+      "hhi_body_class": 7708.333333333333,
+      "cr4_body": 75.0,
+      "cr8_body": 91.66666666666666,
+      "cr4_display": 70.83333333333333,
+      "entropy_body_bits": 2.838456377350588,
+      "entropy_body_norm": 0.8544605109662473,
+      "entropy_display_bits": 2.921789710683921,
+      "entropy_display_norm": 0.8445866352562394,
+      "gini_body": 0.425,
+      "gini_display": 0.42424242424242425,
+      "top_display_fonts": [
+        [
+          "System Sans",
+          7
+        ],
+        [
+          "Inter",
+          6
+        ],
+        [
+          "Geist Sans",
+          3
+        ],
+        [
+          "Roboto",
+          1
+        ],
+        [
+          "IBM Plex Sans",
+          1
+        ]
+      ],
+      "top_body_fonts": [
+        [
+          "System Sans",
+          7
+        ],
+        [
+          "Inter",
+          6
+        ],
+        [
+          "Geist Sans",
+          3
+        ],
+        [
+          "Roboto",
+          2
+        ],
+        [
+          "IBM Plex Sans",
+          1
+        ]
+      ],
+      "display_classes": {
+        "Neo-grotesque": 20,
+        "Humanist Sans": 1,
+        "Geometric Sans": 2,
+        "Unstyled/Inherit": 1
+      },
+      "body_classes": {
+        "Neo-grotesque": 21,
+        "Humanist Sans": 1,
+        "Unstyled/Inherit": 1,
+        "Geometric Sans": 1
+      }
+    },
+    {
+      "name": "Consolidado Total (N=92)",
+      "N": 92,
+      "inter_body": [
+        39,
+        "39/92 (42.39%)"
+      ],
+      "geist_body": [
+        4,
+        "4/92 (4.35%)"
+      ],
+      "inter_geist_body": [
+        43,
+        "43/92 (46.74%)"
+      ],
+      "hhi_display_font": 956.9943289224951,
+      "hhi_body_font": 1923.4404536862,
+      "hhi_display_class": 4763.7051039697535,
+      "hhi_body_class": 6928.166351606805,
+      "cr4_body": 59.78260869565217,
+      "cr8_body": 67.39130434782608,
+      "cr4_display": 45.65217391304348,
+      "entropy_body_bits": 3.768398985232377,
+      "entropy_body_norm": 0.718073749223649,
+      "entropy_display_bits": 4.60904559995184,
+      "entropy_display_norm": 0.8297725939805216,
+      "gini_body": 0.5520594965675057,
+      "gini_display": 0.44634597594819614,
+      "top_display_fonts": [
+        [
+          "Inter",
+          25
+        ],
+        [
+          "System Sans",
+          9
+        ],
+        [
+          "Geist Sans",
+          6
+        ],
+        [
+          "FK Grotesk",
+          2
+        ],
+        [
+          "CohereText",
+          2
+        ]
+      ],
+      "top_body_fonts": [
+        [
+          "Inter",
+          38
+        ],
+        [
+          "System Sans",
+          11
+        ],
+        [
+          "Geist Sans",
+          4
+        ],
+        [
+          "Unica77 Cohere Web",
+          2
+        ],
+        [
+          "Source Sans 3",
+          2
+        ]
+      ],
+      "display_classes": {
+        "Neo-grotesque": 61,
+        "Geometric Sans": 16,
+        "Didone": 2,
+        "Humanist Sans": 6,
+        "Display": 3,
+        "Transitional Serif": 2,
+        "Monospace": 1,
+        "Unstyled/Inherit": 1
+      },
+      "body_classes": {
+        "Neo-grotesque": 76,
+        "Transitional Serif": 1,
+        "Geometric Sans": 6,
+        "Humanist Sans": 7,
+        "Monospace": 1,
+        "Unstyled/Inherit": 1
+      }
+    }
+  ],
+  "roles": {
+    "display_font": {
+      "HHI": 956.9943289224951,
+      "CR4": 45.65217391304348,
+      "CR8": 54.347826086956516,
+      "entropy_bits": 4.60904559995184,
+      "entropy_norm": 0.8297725939805216,
+      "gini": 0.44634597594819614,
+      "top_5": [
+        [
+          "Inter",
+          25
+        ],
+        [
+          "System Sans",
+          9
+        ],
+        [
+          "Geist Sans",
+          6
+        ],
+        [
+          "FK Grotesk",
+          2
+        ],
+        [
+          "CohereText",
+          2
+        ]
+      ],
+      "distinct_count": 47
+    },
+    "headings_font": {
+      "HHI": 959.3572778827976,
+      "CR4": 45.65217391304348,
+      "CR8": 54.347826086956516,
+      "entropy_bits": 4.587306469517058,
+      "entropy_norm": 0.8304978754672465,
+      "gini": 0.45085066162570886,
+      "top_5": [
+        [
+          "Inter",
+          25
+        ],
+        [
+          "System Sans",
+          9
+        ],
+        [
+          "Geist Sans",
+          6
+        ],
+        [
+          "Google Sans",
+          2
+        ],
+        [
+          "FK Grotesk",
+          2
+        ]
+      ],
+      "distinct_count": 46
+    },
+    "body_font": {
+      "HHI": 1923.4404536862,
+      "CR4": 59.78260869565217,
+      "CR8": 67.39130434782608,
+      "entropy_bits": 3.768398985232377,
+      "entropy_norm": 0.718073749223649,
+      "gini": 0.5520594965675057,
+      "top_5": [
+        [
+          "Inter",
+          38
+        ],
+        [
+          "System Sans",
+          11
+        ],
+        [
+          "Geist Sans",
+          4
+        ],
+        [
+          "Unica77 Cohere Web",
+          2
+        ],
+        [
+          "Source Sans 3",
+          2
+        ]
+      ],
+      "distinct_count": 38
+    },
+    "mono_font": {
+      "HHI": 1611.531190926276,
+      "CR4": 60.869565217391305,
+      "CR8": 77.17391304347827,
+      "entropy_bits": 3.5642933482527615,
+      "entropy_norm": 0.7675287955946946,
+      "gini": 0.5852173913043478,
+      "top_5": [
+        [
+          "System Mono",
+          33
+        ],
+        [
+          "JetBrains Mono",
+          9
+        ],
+        [
+          "Geist Mono",
+          9
+        ],
+        [
+          "SFMono",
+          5
+        ],
+        [
+          "Consolas",
+          5
+        ]
+      ],
+      "distinct_count": 25
+    },
+    "nav_font": {
+      "HHI": 1297.2589792060494,
+      "CR4": 52.173913043478265,
+      "CR8": 60.869565217391305,
+      "entropy_bits": 4.219912240606403,
+      "entropy_norm": 0.7876567949259173,
+      "gini": 0.5031813361611877,
+      "top_5": [
+        [
+          "Inter",
+          30
+        ],
+        [
+          "System Sans",
+          10
+        ],
+        [
+          "Geist Sans",
+          6
+        ],
+        [
+          "Google Sans",
+          2
+        ],
+        [
+          "FK Grotesk",
+          2
+        ]
+      ],
+      "distinct_count": 41
+    }
+  },
+  "industries": {
+    "AI UI Builders & Code Generators": {
+      "name": "AI UI Builders & Code Generators",
+      "N": 21,
+      "inter_body": [
+        18,
+        "18/21 (85.71%)"
+      ],
+      "geist_body": [
+        1,
+        "1/21 (4.76%)"
+      ],
+      "inter_geist_body": [
+        19,
+        "19/21 (90.48%)"
+      ],
+      "hhi_display_font": 3106.575963718821,
+      "hhi_body_font": 7414.965986394557,
+      "hhi_display_class": 6780.045351473923,
+      "hhi_body_class": 9092.970521541949,
+      "cr4_body": 100.0,
+      "cr8_body": 100.0,
+      "cr4_display": 76.19047619047619,
+      "entropy_body_bits": 0.8180959929710641,
+      "entropy_body_norm": 0.40904799648553203,
+      "entropy_display_bits": 2.353810979580011,
+      "entropy_display_norm": 0.7425446906501036,
+      "gini_body": 0.6071428571428571,
+      "gini_display": 0.48677248677248675,
+      "top_display_fonts": [
+        [
+          "Inter",
+          11
+        ],
+        [
+          "Geist Sans",
+          3
+        ],
+        [
+          "IBM Plex Sans",
+          1
+        ],
+        [
+          "NB International Pro",
+          1
+        ],
+        [
+          "Inter Display",
+          1
+        ]
+      ],
+      "top_body_fonts": [
+        [
+          "Inter",
+          18
+        ],
+        [
+          "Geist Sans",
+          1
+        ],
+        [
+          "IBM Plex Sans",
+          1
+        ],
+        [
+          "NB International Pro",
+          1
+        ]
+      ],
+      "display_classes": {
+        "Neo-grotesque": 17,
+        "Humanist Sans": 1,
+        "Geometric Sans": 3
+      },
+      "body_classes": {
+        "Neo-grotesque": 20,
+        "Humanist Sans": 1
+      }
+    },
+    "Big Tech Ecosystem": {
+      "name": "Big Tech Ecosystem",
+      "N": 3,
+      "inter_body": [
+        0,
+        "0/3 (0.00%)"
+      ],
+      "geist_body": [
+        0,
+        "0/3 (0.00%)"
+      ],
+      "inter_geist_body": [
+        0,
+        "0/3 (0.00%)"
+      ],
+      "hhi_display_font": 3333.3333333333326,
+      "hhi_body_font": 3333.3333333333326,
+      "hhi_display_class": 5555.555555555555,
+      "hhi_body_class": 5555.555555555555,
+      "cr4_body": 99.99999999999999,
+      "cr8_body": 99.99999999999999,
+      "cr4_display": 99.99999999999999,
+      "entropy_body_bits": 1.584962500721156,
+      "entropy_body_norm": 1.0,
+      "entropy_display_bits": 1.584962500721156,
+      "entropy_display_norm": 1.0,
+      "gini_body": 0.0,
+      "gini_display": 0.0,
+      "top_display_fonts": [
+        [
+          "Google Sans Display",
+          1
+        ],
+        [
+          "Optimistic Display",
+          1
+        ],
+        [
+          "Segoe UI Variable",
+          1
+        ]
+      ],
+      "top_body_fonts": [
+        [
+          "Google Sans Text",
+          1
+        ],
+        [
+          "Optimistic Text",
+          1
+        ],
+        [
+          "Segoe UI Variable",
+          1
+        ]
+      ],
+      "display_classes": {
+        "Geometric Sans": 1,
+        "Humanist Sans": 2
+      },
+      "body_classes": {
+        "Geometric Sans": 1,
+        "Humanist Sans": 2
+      }
+    },
+    "Cloud & Vector Infrastructure / MLOps": {
+      "name": "Cloud & Vector Infrastructure / MLOps",
+      "N": 12,
+      "inter_body": [
+        4,
+        "4/12 (33.33%)"
+      ],
+      "geist_body": [
+        0,
+        "0/12 (0.00%)"
+      ],
+      "inter_geist_body": [
+        4,
+        "4/12 (33.33%)"
+      ],
+      "hhi_display_font": 1111.1111111111109,
+      "hhi_body_font": 1805.5555555555552,
+      "hhi_display_class": 3888.8888888888887,
+      "hhi_body_class": 4305.555555555556,
+      "cr4_body": 66.66666666666666,
+      "cr8_body": 99.99999999999999,
+      "cr4_display": 49.99999999999999,
+      "entropy_body_bits": 2.7516291673878226,
+      "entropy_body_norm": 0.9172097224626076,
+      "entropy_display_bits": 3.2516291673878226,
+      "entropy_display_norm": 0.9788379141596311,
+      "gini_body": 0.2708333333333333,
+      "gini_display": 0.13333333333333333,
+      "top_display_fonts": [
+        [
+          "Source Sans 3",
+          2
+        ],
+        [
+          "Manrope",
+          2
+        ],
+        [
+          "Space Grotesk",
+          1
+        ],
+        [
+          "Aeonik",
+          1
+        ],
+        [
+          "GT Planar",
+          1
+        ]
+      ],
+      "top_body_fonts": [
+        [
+          "Inter",
+          4
+        ],
+        [
+          "Source Sans 3",
+          2
+        ],
+        [
+          "Aeonik",
+          1
+        ],
+        [
+          "GT Planar",
+          1
+        ],
+        [
+          "Overused Grotesk",
+          1
+        ]
+      ],
+      "display_classes": {
+        "Humanist Sans": 2,
+        "Geometric Sans": 6,
+        "Neo-grotesque": 4
+      },
+      "body_classes": {
+        "Humanist Sans": 2,
+        "Neo-grotesque": 7,
+        "Geometric Sans": 3
+      }
+    },
+    "Consumer & Enterprise AI": {
+      "name": "Consumer & Enterprise AI",
+      "N": 1,
+      "inter_body": [
+        0,
+        "0/1 (0.00%)"
+      ],
+      "geist_body": [
+        0,
+        "0/1 (0.00%)"
+      ],
+      "inter_geist_body": [
+        0,
+        "0/1 (0.00%)"
+      ],
+      "hhi_display_font": 10000.0,
+      "hhi_body_font": 10000.0,
+      "hhi_display_class": 10000.0,
+      "hhi_body_class": 10000.0,
+      "cr4_body": 100.0,
+      "cr8_body": 100.0,
+      "cr4_display": 100.0,
+      "entropy_body_bits": -0.0,
+      "entropy_body_norm": 0.0,
+      "entropy_display_bits": -0.0,
+      "entropy_display_norm": 0.0,
+      "gini_body": 0.0,
+      "gini_display": 0.0,
+      "top_display_fonts": [
+        [
+          "S\u00f6hne",
+          1
+        ]
+      ],
+      "top_body_fonts": [
+        [
+          "S\u00f6hne Buch",
+          1
+        ]
+      ],
+      "display_classes": {
+        "Neo-grotesque": 1
+      },
+      "body_classes": {
+        "Neo-grotesque": 1
+      }
+    },
+    "Creative & Media Generative AI": {
+      "name": "Creative & Media Generative AI",
+      "N": 4,
+      "inter_body": [
+        1,
+        "1/4 (25.00%)"
+      ],
+      "geist_body": [
+        0,
+        "0/4 (0.00%)"
+      ],
+      "inter_geist_body": [
+        1,
+        "1/4 (25.00%)"
+      ],
+      "hhi_display_font": 2500.0,
+      "hhi_body_font": 2500.0,
+      "hhi_display_class": 3750.0,
+      "hhi_body_class": 6250.0,
+      "cr4_body": 100.0,
+      "cr8_body": 100.0,
+      "cr4_display": 100.0,
+      "entropy_body_bits": 2.0,
+      "entropy_body_norm": 1.0,
+      "entropy_display_bits": 2.0,
+      "entropy_display_norm": 1.0,
+      "gini_body": 0.0,
+      "gini_display": 0.0,
+      "top_display_fonts": [
+        [
+          "Fira Mono",
+          1
+        ],
+        [
+          "abcNormal",
+          1
+        ],
+        [
+          "Waldenburg",
+          1
+        ],
+        [
+          "Basier Square",
+          1
+        ]
+      ],
+      "top_body_fonts": [
+        [
+          "Fira Mono",
+          1
+        ],
+        [
+          "abcNormal",
+          1
+        ],
+        [
+          "Inter",
+          1
+        ],
+        [
+          "Basier Square",
+          1
+        ]
+      ],
+      "display_classes": {
+        "Monospace": 1,
+        "Neo-grotesque": 2,
+        "Display": 1
+      },
+      "body_classes": {
+        "Monospace": 1,
+        "Neo-grotesque": 3
+      }
+    },
+    "Design Systems & Frameworks": {
+      "name": "Design Systems & Frameworks",
+      "N": 24,
+      "inter_body": [
+        6,
+        "6/24 (25.00%)"
+      ],
+      "geist_body": [
+        3,
+        "3/24 (12.50%)"
+      ],
+      "inter_geist_body": [
+        9,
+        "9/24 (37.50%)"
+      ],
+      "hhi_display_font": 1770.8333333333333,
+      "hhi_body_font": 1805.5555555555554,
+      "hhi_display_class": 7048.611111111113,
+      "hhi_body_class": 7708.333333333333,
+      "cr4_body": 75.0,
+      "cr8_body": 91.66666666666666,
+      "cr4_display": 70.83333333333333,
+      "entropy_body_bits": 2.838456377350588,
+      "entropy_body_norm": 0.8544605109662473,
+      "entropy_display_bits": 2.921789710683921,
+      "entropy_display_norm": 0.8445866352562394,
+      "gini_body": 0.425,
+      "gini_display": 0.42424242424242425,
+      "top_display_fonts": [
+        [
+          "System Sans",
+          7
+        ],
+        [
+          "Inter",
+          6
+        ],
+        [
+          "Geist Sans",
+          3
+        ],
+        [
+          "Roboto",
+          1
+        ],
+        [
+          "IBM Plex Sans",
+          1
+        ]
+      ],
+      "top_body_fonts": [
+        [
+          "System Sans",
+          7
+        ],
+        [
+          "Inter",
+          6
+        ],
+        [
+          "Geist Sans",
+          3
+        ],
+        [
+          "Roboto",
+          2
+        ],
+        [
+          "IBM Plex Sans",
+          1
+        ]
+      ],
+      "display_classes": {
+        "Neo-grotesque": 20,
+        "Humanist Sans": 1,
+        "Geometric Sans": 2,
+        "Unstyled/Inherit": 1
+      },
+      "body_classes": {
+        "Neo-grotesque": 21,
+        "Humanist Sans": 1,
+        "Unstyled/Inherit": 1,
+        "Geometric Sans": 1
+      }
+    },
+    "Developer Tooling & Code Generation": {
+      "name": "Developer Tooling & Code Generation",
+      "N": 4,
+      "inter_body": [
+        2,
+        "2/4 (50.00%)"
+      ],
+      "geist_body": [
+        0,
+        "0/4 (0.00%)"
+      ],
+      "inter_geist_body": [
+        2,
+        "2/4 (50.00%)"
+      ],
+      "hhi_display_font": 2500.0,
+      "hhi_body_font": 2500.0,
+      "hhi_display_class": 10000.0,
+      "hhi_body_class": 10000.0,
+      "cr4_body": 100.0,
+      "cr8_body": 100.0,
+      "cr4_display": 100.0,
+      "entropy_body_bits": 2.0,
+      "entropy_body_norm": 1.0,
+      "entropy_display_bits": 2.0,
+      "entropy_display_norm": 1.0,
+      "gini_body": 0.0,
+      "gini_display": 0.0,
+      "top_display_fonts": [
+        [
+          "Mona Sans",
+          1
+        ],
+        [
+          "Inter Variable",
+          1
+        ],
+        [
+          "Inter",
+          1
+        ],
+        [
+          "Cursor Gothic",
+          1
+        ]
+      ],
+      "top_body_fonts": [
+        [
+          "System Sans",
+          1
+        ],
+        [
+          "Inter Variable",
+          1
+        ],
+        [
+          "Inter",
+          1
+        ],
+        [
+          "Cursor Gothic",
+          1
+        ]
+      ],
+      "display_classes": {
+        "Neo-grotesque": 4
+      },
+      "body_classes": {
+        "Neo-grotesque": 4
+      }
+    },
+    "Enterprise SaaS & Knowledge": {
+      "name": "Enterprise SaaS & Knowledge",
+      "N": 8,
+      "inter_body": [
+        2,
+        "2/8 (25.00%)"
+      ],
+      "geist_body": [
+        0,
+        "0/8 (0.00%)"
+      ],
+      "inter_geist_body": [
+        2,
+        "2/8 (25.00%)"
+      ],
+      "hhi_display_font": 1562.5,
+      "hhi_body_font": 1562.5,
+      "hhi_display_class": 4375.0,
+      "hhi_body_class": 10000.0,
+      "cr4_body": 62.5,
+      "cr8_body": 100.0,
+      "cr4_display": 62.5,
+      "entropy_body_bits": 2.75,
+      "entropy_body_norm": 0.979569764547061,
+      "entropy_display_bits": 2.75,
+      "entropy_display_norm": 0.979569764547061,
+      "gini_body": 0.10714285714285714,
+      "gini_display": 0.10714285714285714,
+      "top_display_fonts": [
+        [
+          "Inter",
+          2
+        ],
+        [
+          "CohereText",
+          1
+        ],
+        [
+          "System Sans",
+          1
+        ],
+        [
+          "TWK Ghost",
+          1
+        ],
+        [
+          "Selecta",
+          1
+        ]
+      ],
+      "top_body_fonts": [
+        [
+          "Inter",
+          2
+        ],
+        [
+          "Unica77 Cohere Web",
+          1
+        ],
+        [
+          "System Sans",
+          1
+        ],
+        [
+          "ABC Diatype",
+          1
+        ],
+        [
+          "Selecta",
+          1
+        ]
+      ],
+      "display_classes": {
+        "Display": 1,
+        "Neo-grotesque": 5,
+        "Didone": 1,
+        "Transitional Serif": 1
+      },
+      "body_classes": {
+        "Neo-grotesque": 8
+      }
+    },
+    "Foundation Model Lab": {
+      "name": "Foundation Model Lab",
+      "N": 4,
+      "inter_body": [
+        1,
+        "1/4 (25.00%)"
+      ],
+      "geist_body": [
+        0,
+        "0/4 (0.00%)"
+      ],
+      "inter_geist_body": [
+        1,
+        "1/4 (25.00%)"
+      ],
+      "hhi_display_font": 2500.0,
+      "hhi_body_font": 2500.0,
+      "hhi_display_class": 2500.0,
+      "hhi_body_class": 6250.0,
+      "cr4_body": 100.0,
+      "cr8_body": 100.0,
+      "cr4_display": 100.0,
+      "entropy_body_bits": 2.0,
+      "entropy_body_norm": 1.0,
+      "entropy_display_bits": 2.0,
+      "entropy_display_norm": 1.0,
+      "gini_body": 0.0,
+      "gini_display": 0.0,
+      "top_display_fonts": [
+        [
+          "Styrene B",
+          1
+        ],
+        [
+          "PP Editorial Old",
+          1
+        ],
+        [
+          "System Sans",
+          1
+        ],
+        [
+          "CohereText",
+          1
+        ]
+      ],
+      "top_body_fonts": [
+        [
+          "Tiempos Text",
+          1
+        ],
+        [
+          "Inter",
+          1
+        ],
+        [
+          "System Sans",
+          1
+        ],
+        [
+          "Unica77 Cohere Web",
+          1
+        ]
+      ],
+      "display_classes": {
+        "Geometric Sans": 1,
+        "Didone": 1,
+        "Neo-grotesque": 1,
+        "Display": 1
+      },
+      "body_classes": {
+        "Transitional Serif": 1,
+        "Neo-grotesque": 3
+      }
+    },
+    "Frontier AI / Social": {
+      "name": "Frontier AI / Social",
+      "N": 1,
+      "inter_body": [
+        0,
+        "0/1 (0.00%)"
+      ],
+      "geist_body": [
+        0,
+        "0/1 (0.00%)"
+      ],
+      "inter_geist_body": [
+        0,
+        "0/1 (0.00%)"
+      ],
+      "hhi_display_font": 10000.0,
+      "hhi_body_font": 10000.0,
+      "hhi_display_class": 10000.0,
+      "hhi_body_class": 10000.0,
+      "cr4_body": 100.0,
+      "cr8_body": 100.0,
+      "cr4_display": 100.0,
+      "entropy_body_bits": -0.0,
+      "entropy_body_norm": 0.0,
+      "entropy_display_bits": -0.0,
+      "entropy_display_norm": 0.0,
+      "gini_body": 0.0,
+      "gini_display": 0.0,
+      "top_display_fonts": [
+        [
+          "Chirp",
+          1
+        ]
+      ],
+      "top_body_fonts": [
+        [
+          "Chirp",
+          1
+        ]
+      ],
+      "display_classes": {
+        "Neo-grotesque": 1
+      },
+      "body_classes": {
+        "Neo-grotesque": 1
+      }
+    },
+    "Search & Consumer AI Assistants": {
+      "name": "Search & Consumer AI Assistants",
+      "N": 10,
+      "inter_body": [
+        5,
+        "5/10 (50.00%)"
+      ],
+      "geist_body": [
+        0,
+        "0/10 (0.00%)"
+      ],
+      "inter_geist_body": [
+        5,
+        "5/10 (50.00%)"
+      ],
+      "hhi_display_font": 2400.0,
+      "hhi_body_font": 3000.0,
+      "hhi_display_class": 4600.0,
+      "hhi_body_class": 6600.0,
+      "cr4_body": 80.0,
+      "cr8_body": 100.0,
+      "cr4_display": 80.0,
+      "entropy_body_bits": 2.1609640474436813,
+      "entropy_body_norm": 0.8359750080865053,
+      "entropy_display_bits": 2.321928094887362,
+      "entropy_display_norm": 0.8982444017039272,
+      "gini_body": 0.3333333333333333,
+      "gini_display": 0.3,
+      "top_display_fonts": [
+        [
+          "Inter",
+          4
+        ],
+        [
+          "FK Grotesk",
+          2
+        ],
+        [
+          "Poppins",
+          1
+        ],
+        [
+          "GT Alpina",
+          1
+        ],
+        [
+          "Pangea",
+          1
+        ]
+      ],
+      "top_body_fonts": [
+        [
+          "Inter",
+          5
+        ],
+        [
+          "FK Grotesk Neue",
+          1
+        ],
+        [
+          "System Sans",
+          1
+        ],
+        [
+          "Proxima Nova",
+          1
+        ],
+        [
+          "Lexend",
+          1
+        ]
+      ],
+      "display_classes": {
+        "Neo-grotesque": 6,
+        "Geometric Sans": 3,
+        "Transitional Serif": 1
+      },
+      "body_classes": {
+        "Neo-grotesque": 8,
+        "Geometric Sans": 1,
+        "Humanist Sans": 1
+      }
+    }
+  },
+  "tiers": {
+    "Big Tech Ecosystem": {
+      "name": "Big Tech Ecosystem",
+      "N": 2,
+      "inter_body": [
+        0,
+        "0/2 (0.00%)"
+      ],
+      "geist_body": [
+        1,
+        "1/2 (50.00%)"
+      ],
+      "inter_geist_body": [
+        1,
+        "1/2 (50.00%)"
+      ],
+      "hhi_display_font": 5000.0,
+      "hhi_body_font": 5000.0,
+      "hhi_display_class": 10000.0,
+      "hhi_body_class": 10000.0,
+      "cr4_body": 100.0,
+      "cr8_body": 100.0,
+      "cr4_display": 100.0,
+      "entropy_body_bits": 1.0,
+      "entropy_body_norm": 1.0,
+      "entropy_display_bits": 1.0,
+      "entropy_display_norm": 1.0,
+      "gini_body": 0.0,
+      "gini_display": 0.0,
+      "top_display_fonts": [
+        [
+          "Mona Sans",
+          1
+        ],
+        [
+          "Geist Sans",
+          1
+        ]
+      ],
+      "top_body_fonts": [
+        [
+          "System Sans",
+          1
+        ],
+        [
+          "Geist Sans",
+          1
+        ]
+      ],
+      "display_classes": {
+        "Neo-grotesque": 2
+      },
+      "body_classes": {
+        "Neo-grotesque": 2
+      }
+    },
+    "Design System / Framework": {
+      "name": "Design System / Framework",
+      "N": 24,
+      "inter_body": [
+        6,
+        "6/24 (25.00%)"
+      ],
+      "geist_body": [
+        3,
+        "3/24 (12.50%)"
+      ],
+      "inter_geist_body": [
+        9,
+        "9/24 (37.50%)"
+      ],
+      "hhi_display_font": 1770.8333333333333,
+      "hhi_body_font": 1805.5555555555554,
+      "hhi_display_class": 7048.611111111113,
+      "hhi_body_class": 7708.333333333333,
+      "cr4_body": 75.0,
+      "cr8_body": 91.66666666666666,
+      "cr4_display": 70.83333333333333,
+      "entropy_body_bits": 2.838456377350588,
+      "entropy_body_norm": 0.8544605109662473,
+      "entropy_display_bits": 2.921789710683921,
+      "entropy_display_norm": 0.8445866352562394,
+      "gini_body": 0.425,
+      "gini_display": 0.42424242424242425,
+      "top_display_fonts": [
+        [
+          "System Sans",
+          7
+        ],
+        [
+          "Inter",
+          6
+        ],
+        [
+          "Geist Sans",
+          3
+        ],
+        [
+          "Roboto",
+          1
+        ],
+        [
+          "IBM Plex Sans",
+          1
+        ]
+      ],
+      "top_body_fonts": [
+        [
+          "System Sans",
+          7
+        ],
+        [
+          "Inter",
+          6
+        ],
+        [
+          "Geist Sans",
+          3
+        ],
+        [
+          "Roboto",
+          2
+        ],
+        [
+          "IBM Plex Sans",
+          1
+        ]
+      ],
+      "display_classes": {
+        "Neo-grotesque": 20,
+        "Humanist Sans": 1,
+        "Geometric Sans": 2,
+        "Unstyled/Inherit": 1
+      },
+      "body_classes": {
+        "Neo-grotesque": 21,
+        "Humanist Sans": 1,
+        "Unstyled/Inherit": 1,
+        "Geometric Sans": 1
+      }
+    },
+    "Early Stage / Builder": {
+      "name": "Early Stage / Builder",
+      "N": 15,
+      "inter_body": [
+        13,
+        "13/15 (86.67%)"
+      ],
+      "geist_body": [
+        0,
+        "0/15 (0.00%)"
+      ],
+      "inter_geist_body": [
+        13,
+        "13/15 (86.67%)"
+      ],
+      "hhi_display_font": 3955.5555555555557,
+      "hhi_body_font": 7600.000000000001,
+      "hhi_display_class": 7688.88888888889,
+      "hhi_body_class": 8755.555555555555,
+      "cr4_body": 100.0,
+      "cr8_body": 100.0,
+      "cr4_display": 86.66666666666667,
+      "entropy_body_bits": 0.6998428398862386,
+      "entropy_body_norm": 0.4415516705081735,
+      "entropy_display_bits": 1.871602261409798,
+      "entropy_display_norm": 0.7240345888528967,
+      "gini_body": 0.5333333333333333,
+      "gini_display": 0.4777777777777778,
+      "top_display_fonts": [
+        [
+          "Inter",
+          9
+        ],
+        [
+          "Geist Sans",
+          2
+        ],
+        [
+          "Lufga",
+          1
+        ],
+        [
+          "Poppins",
+          1
+        ],
+        [
+          "Archivo",
+          1
+        ]
+      ],
+      "top_body_fonts": [
+        [
+          "Inter",
+          13
+        ],
+        [
+          "Lexend",
+          1
+        ],
+        [
+          "Overused Grotesk",
+          1
+        ]
+      ],
+      "display_classes": {
+        "Neo-grotesque": 13,
+        "Geometric Sans": 2
+      },
+      "body_classes": {
+        "Neo-grotesque": 14,
+        "Humanist Sans": 1
+      }
+    },
+    "Scale-up Unicorn": {
+      "name": "Scale-up Unicorn",
+      "N": 44,
+      "inter_body": [
+        19,
+        "19/44 (43.18%)"
+      ],
+      "geist_body": [
+        0,
+        "0/44 (0.00%)"
+      ],
+      "inter_geist_body": [
+        19,
+        "19/44 (43.18%)"
+      ],
+      "hhi_display_font": 754.1322314049587,
+      "hhi_body_font": 1859.5041322314053,
+      "hhi_display_class": 3615.7024793388423,
+      "hhi_body_class": 6828.5123966942165,
+      "cr4_body": 56.81818181818182,
+      "cr8_body": 65.90909090909092,
+      "cr4_display": 36.36363636363637,
+      "entropy_body_bits": 3.5545784929980906,
+      "entropy_body_norm": 0.7857919328900842,
+      "entropy_display_bits": 4.431720687981079,
+      "entropy_display_norm": 0.9122556659702825,
+      "gini_body": 0.4426877470355731,
+      "gini_display": 0.2962382445141066,
+      "top_display_fonts": [
+        [
+          "Inter",
+          10
+        ],
+        [
+          "FK Grotesk",
+          2
+        ],
+        [
+          "System Sans",
+          2
+        ],
+        [
+          "CohereText",
+          2
+        ],
+        [
+          "Source Sans 3",
+          2
+        ]
+      ],
+      "top_body_fonts": [
+        [
+          "Inter",
+          18
+        ],
+        [
+          "System Sans",
+          3
+        ],
+        [
+          "Unica77 Cohere Web",
+          2
+        ],
+        [
+          "Source Sans 3",
+          2
+        ],
+        [
+          "FK Grotesk Neue",
+          1
+        ]
+      ],
+      "display_classes": {
+        "Neo-grotesque": 24,
+        "Display": 3,
+        "Geometric Sans": 10,
+        "Transitional Serif": 2,
+        "Humanist Sans": 3,
+        "Monospace": 1,
+        "Didone": 1
+      },
+      "body_classes": {
+        "Neo-grotesque": 36,
+        "Geometric Sans": 4,
+        "Humanist Sans": 3,
+        "Monospace": 1
+      }
+    },
+    "Tier 1 Foundation Lab": {
+      "name": "Tier 1 Foundation Lab",
+      "N": 7,
+      "inter_body": [
+        1,
+        "1/7 (14.29%)"
+      ],
+      "geist_body": [
+        0,
+        "0/7 (0.00%)"
+      ],
+      "inter_geist_body": [
+        1,
+        "1/7 (14.29%)"
+      ],
+      "hhi_display_font": 1428.5714285714284,
+      "hhi_body_font": 1428.5714285714284,
+      "hhi_display_class": 2653.0612244897957,
+      "hhi_body_class": 3061.224489795918,
+      "cr4_body": 57.14285714285714,
+      "cr8_body": 100.0,
+      "cr4_display": 57.14285714285714,
+      "entropy_body_bits": 2.8073549220576037,
+      "entropy_body_norm": 0.9999999999999999,
+      "entropy_display_bits": 2.8073549220576037,
+      "entropy_display_norm": 0.9999999999999999,
+      "gini_body": 0.0,
+      "gini_display": 0.0,
+      "top_display_fonts": [
+        [
+          "S\u00f6hne",
+          1
+        ],
+        [
+          "Styrene B",
+          1
+        ],
+        [
+          "Google Sans Display",
+          1
+        ],
+        [
+          "Chirp",
+          1
+        ],
+        [
+          "PP Editorial Old",
+          1
+        ]
+      ],
+      "top_body_fonts": [
+        [
+          "S\u00f6hne Buch",
+          1
+        ],
+        [
+          "Tiempos Text",
+          1
+        ],
+        [
+          "Google Sans Text",
+          1
+        ],
+        [
+          "Chirp",
+          1
+        ],
+        [
+          "Inter",
+          1
+        ]
+      ],
+      "display_classes": {
+        "Neo-grotesque": 2,
+        "Geometric Sans": 2,
+        "Didone": 1,
+        "Humanist Sans": 2
+      },
+      "body_classes": {
+        "Neo-grotesque": 3,
+        "Transitional Serif": 1,
+        "Geometric Sans": 1,
+        "Humanist Sans": 2
+      }
+    }
+  }
+}

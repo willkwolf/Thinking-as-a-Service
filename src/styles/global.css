@@ -256,6 +256,7 @@ p {
 .btn-primary {
   background: var(--line-strong);
   color: var(--panel-solid);
+  min-height: 44px;
 }
 
 .btn-primary:hover {
@@ -275,6 +276,7 @@ p {
   background: transparent;
   color: var(--ink);
   border-color: var(--line-strong);
+  min-height: 44px;
 }
 
 .btn-secondary:hover {

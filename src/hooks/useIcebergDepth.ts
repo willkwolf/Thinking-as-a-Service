@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
-import type { IcebergLayerId } from '../content/iceberg';
-import { icebergLayers } from '../content/iceberg';
+import type { IcebergLayerId } from '../content/site';
+import { siteContent } from '../content/site';
 
 export function useIcebergDepth() {
-  const [activeLayer, setActiveLayer] = useState<IcebergLayerId>('surface');
+  const [activeLayer, setActiveLayer] = useState<IcebergLayerId>('problem');
 
   useEffect(() => {
-    const sections = icebergLayers
+    const layers = siteContent.es.icebergLayers;
+    const sections = layers
       .map((layer) => ({
         id: layer.id,
         el: document.getElementById(`iceberg-${layer.id}`),
@@ -42,5 +43,5 @@ export function useIcebergDepth() {
     return () => observer.disconnect();
   }, []);
 
-  return { activeLayer, layers: icebergLayers };
+  return { activeLayer, layers: siteContent.es.icebergLayers };
 }

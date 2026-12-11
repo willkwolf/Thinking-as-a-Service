@@ -1,0 +1,137 @@
+{
+  "dataset_checks": {
+    "total_json_cases": 92,
+    "total_csv_cases": 92,
+    "json_partition": {
+      "A": 21,
+      "B": 21,
+      "C": 26,
+      "D": 24
+    },
+    "csv_partition": {
+      "A": 21,
+      "B": 21,
+      "C": 26,
+      "D": 24
+    }
+  },
+  "math_recalculations": {
+    "A": {
+      "N": 21,
+      "hhi_display": 748.3,
+      "hhi_body": 1564.63,
+      "hhi_disp_class": 2925.17,
+      "hhi_body_class": 4920.63,
+      "cr4_display": 33.33,
+      "cr4_body": 57.14,
+      "cr8_body": 76.19,
+      "entropy_disp": 4.011,
+      "entropy_disp_norm": 0.962,
+      "entropy_body": 3.23,
+      "entropy_body_norm": 0.873,
+      "gini_disp": 0.135,
+      "gini_body": 0.337,
+      "inter_body": 7,
+      "geist_body": 0,
+      "inter_geist_body": 7
+    },
+    "B": {
+      "N": 21,
+      "hhi_display": 3106.58,
+      "hhi_body": 7414.97,
+      "hhi_disp_class": 6780.05,
+      "hhi_body_class": 9092.97,
+      "cr4_display": 76.19,
+      "cr4_body": 100.0,
+      "cr8_body": 100.0,
+      "entropy_disp": 2.354,
+      "entropy_disp_norm": 0.743,
+      "entropy_body": 0.818,
+      "entropy_body_norm": 0.409,
+      "gini_disp": 0.487,
+      "gini_body": 0.607,
+      "inter_body": 18,
+      "geist_body": 1,
+      "inter_geist_body": 19
+    },
+    "C": {
+      "N": 26,
+      "hhi_display": 591.72,
+      "hhi_body": 1005.92,
+      "hhi_disp_class": 3816.57,
+      "hhi_body_class": 6686.39,
+      "cr4_display": 30.77,
+      "cr4_body": 38.46,
+      "cr8_body": 53.85,
+      "entropy_disp": 4.316,
+      "entropy_disp_norm": 0.968,
+      "entropy_body": 3.945,
+      "entropy_body_norm": 0.913,
+      "gini_disp": 0.143,
+      "gini_body": 0.219,
+      "inter_body": 8,
+      "geist_body": 0,
+      "inter_geist_body": 8
+    },
+    "D": {
+      "N": 24,
+      "hhi_display": 1770.83,
+      "hhi_body": 1805.56,
+      "hhi_disp_class": 7048.61,
+      "hhi_body_class": 7708.33,
+      "cr4_display": 70.83,
+      "cr4_body": 75.0,
+      "cr8_body": 91.67,
+      "entropy_disp": 2.922,
+      "entropy_disp_norm": 0.845,
+      "entropy_body": 2.838,
+      "entropy_body_norm": 0.854,
+      "gini_disp": 0.424,
+      "gini_body": 0.425,
+      "inter_body": 6,
+      "geist_body": 3,
+      "inter_geist_body": 9
+    },
+    "Total": {
+      "N": 92,
+      "hhi_display": 952.27,
+      "hhi_body": 1923.44,
+      "hhi_disp_class": 4763.71,
+      "hhi_body_class": 6928.17,
+      "cr4_display": 45.65,
+      "cr4_body": 59.78,
+      "cr8_body": 67.39,
+      "entropy_disp": 4.653,
+      "entropy_disp_norm": 0.829,
+      "entropy_body": 3.768,
+      "entropy_body_norm": 0.718,
+      "gini_disp": 0.435,
+      "gini_body": 0.552,
+      "inter_body": 39,
+      "geist_body": 4,
+      "inter_geist_body": 43
+    }
+  },
+  "mece_stress_tests": {},
+  "nbwa_stress_tests": {},
+  "discrepancies": [
+    {
+      "category": "Math-Total",
+      "description": "hhi_display mismatch",
+      "expected": 956.99,
+      "actual": 952.2684
+    },
+    {
+      "category": "Math-Total",
+      "description": "entropy_disp mismatch",
+      "expected": 4.609,
+      "actual": 4.6525
+    },
+    {
+      "category": "Math-Total",
+      "description": "gini_disp mismatch",
+      "expected": 0.446,
+      "actual": 0.4352
+    }
+  ]
+}

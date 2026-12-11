@@ -1,0 +1,1 @@
+import { DesktopArchive } from "@/sections/ResearchArchive/components/DesktopArchive";import { MobileArchive } from "@/sections/ResearchArchive/components/MobileArchive";export const ResearchArchive = () => {  return (    <div className="box-border caret-transparent outline-[3px] no-underline">      <DesktopArchive />      <MobileArchive />    </div>  );};

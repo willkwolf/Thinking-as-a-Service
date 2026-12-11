@@ -184,3 +184,138 @@
     grid-column: 2;
   }
 }
+
+/* Mobile: Stack cards, hide axis labels to prevent overflow */
+@media (max-width: 819px) {
+  .simplicity-matrix-container {
+    padding: 1.5rem;
+    overflow: hidden;
+    position: relative;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+  }
+
+  .simplicity-matrix-axis {
+    display: none !important;
+  }
+
+  .simplicity-matrix {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  .simplicity-matrix__item {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  .archetype-card {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+  }
+  
+  /* Ensure the container itself doesn't go negative */
+  .simplicity-matrix-container::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* Touch target sizes for mobile - ensure all interactive elements meet 44x44px */
+@media (max-width: 819px) {
+  .validator-expand-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.75rem 1rem;
+  }
+  
+  .diff-card {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  
+  .unit-card {
+    min-height: 44px;
+  }
+  
+  .btn-primary,
+  .btn-secondary,
+  .btn-hero-main,
+  .btn-hero-intake,
+  .btn-unit-cta {
+    min-height: 44px;
+  }
+  
+  .archetype-card {
+    min-height: 44px;
+  }
+  
+  .validator-expand-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  
+  .unit-card {
+    min-height: 44px;
+  }
+}
+
+/* Kumu Mobile Fallback Styles */
+.kumu-embeds-wrapper.kumu-mobile-fallback {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+.kumu-fallback-card {
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.kumu-fallback-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.kumu-fallback-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(176, 141, 62, 0.1);
+  border-radius: 50%;
+  color: var(--blueprint);
+}
+
+.kumu-fallback-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.kumu-fallback-desc {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0;
+}

@@ -1,13 +1,8 @@
 export type Locale = 'es' | 'en';
 export type IcebergLayerId =
-  | 'surface'
-  | 'diagnosis'
-  | 'evidence'
-  | 'formula'
-  | 'cemstwo'
-  | 'signal'
-  | 'proposal'
-  | 'depth';
+  | 'problem'
+  | 'offer'
+  | 'validators';
 export type ArchetypeTone = 'neutral' | 'warning' | 'critical' | 'opportunity';
 
 export interface IcebergLayer {
@@ -41,6 +36,34 @@ export interface PlaybookItem {
   children?: { title: string; summary: string }[];
 }
 
+export interface DifferentiationItem {
+  id: string;
+  label: string;
+  claim: string;
+  evidence: string;
+  icon: string;
+}
+
+export interface UnitOffer {
+  id: 'unit01' | 'unit02' | 'unit03';
+  number: string;
+  name: string;
+  duration: string;
+  price: number;
+  priceLabel: string;
+  outcome: string;
+  deliverables: string[];
+  ctaLabel: string;
+}
+
+export interface Validator {
+  id: string;
+  title: string;
+  description: string;
+  icon: string;
+  component: string;
+}
+
 export const locales = ['es', 'en'] as const;
 
 export const siteContent = {
@@ -63,15 +86,193 @@ export const siteContent = {
       noVideo: 'Su navegador no soporta video HTML5.',
     },
     icebergLayers: [
-      { id: 'surface', label: 'Visión Ejecutiva - El Ruido', shortLabel: 'Visión', depth: 0 },
-      { id: 'diagnosis', label: 'Diagnóstico de Complejidad', shortLabel: 'Diagnóstico', depth: 1 },
-      { id: 'evidence', label: 'Evidencia Visual & Mapeo', shortLabel: 'Evidencia', depth: 2 },
-      { id: 'formula', label: 'Métricas de Estructura', shortLabel: 'Métricas', depth: 3 },
-      { id: 'cemstwo', label: 'Ciencia de Redes (CEMSTWO)', shortLabel: 'Redes', depth: 4 },
-      { id: 'signal', label: 'Estrategia y Liderazgo', shortLabel: 'Estrategia', depth: 5 },
-      { id: 'proposal', label: 'Propuesta y Pricing', shortLabel: 'Pricing', depth: 6 },
-      { id: 'depth', label: 'Casos de Estudio', shortLabel: 'Casos', depth: 7 },
+      { id: 'problem', label: 'Problema y Enfoque', shortLabel: 'Problema', depth: 0 },
+      { id: 'offer', label: 'Oferta Comercial', shortLabel: 'Oferta', depth: 1 },
+      { id: 'validators', label: 'Validadores', shortLabel: 'Validadores', depth: 2 },
     ] satisfies IcebergLayer[],
+    
+    // === HUNTING: Claims para A/B Testing ===
+    hunting: {
+      hero: {
+        variants: {
+          headline: {
+            A: 'Automatizar lo ineficiente solo escala el caos',
+            B: 'No automatices caos, automatiza margen',
+            C: 'El 74% de la IA falla: automatizan sin validar',
+          },
+          subheadline: {
+            A: 'Hacer algo más fácil de automatizar no significa que valga la pena automatizarlo.',
+            B: 'Muchas organizaciones descubren que automatizar procesos ineficientes solo complica los problemas existentes.',
+            C: 'Kyndryl automatizó un proceso sin validarlo: resultado, más complejidad, no menos.',
+          },
+        },
+        activeVariant: 'A' as const,
+      },
+      offer: {
+        variants: {
+          cta: {
+            A: 'Ver cómo funciona',
+            B: 'Ver oferta para mi organización',
+            C: 'Calcular mi exposición',
+          },
+        },
+        activeVariant: 'A' as const,
+      },
+    },
+    
+    // === FARMING: Texto canónico reutilizable ===
+    farming: {
+      problem: {
+        statement: 'La IA está haciendo que la recuperación de conocimiento, el procesamiento de información y las tareas cognitivas rutinarias sean cada vez más accesibles y baratas. Pero aquí está el problema de negocio: hacer algo más fácil de automatizar no significa que valga la pena automatizarlo.',
+        kyndrylCase: 'Muchas organizaciones aún están descubriendo cómo convertir agentes de IA en resultados de negocio medibles. Y algunas están aprendiendo que automatizar procesos ineficientes solo hace que los problemas existentes sean más complicados. Kim Basile, CIO de Kyndryl, reconoció exactamente este problema: la empresa invirtió en automatizar un proceso antes de validarlo properly. ¿El resultado? Más complejidad, no menos.',
+        stats: [
+          { metric: '74%', label: 'Iniciativas IA no generan EBITDA (MIT/BCG)' },
+          { metric: '10.2%', label: 'EBITDA drenado por complejidad no resuelta (Warwick/GSI)' },
+        ],
+      },
+      approach: {
+        headline: 'Nuestro enfoque: validar antes de automatizar',
+        steps: [
+          'Radiografía 14 días: mapear la red real de decisiones',
+          'Rediseño 8 semanas: piloto humano-IA en flujo crítico',
+          'Gobernanza 12 semanas: autonomía interna sostenible',
+        ],
+        principles: [
+          'Precio fijo, sin bolsas de horas',
+          'Artefactos ISO 30401 verificables',
+          'Skin in the game: solo cobramos si entregamos',
+        ],
+      },
+      differentiation: [
+        {
+          id: 'ethnography',
+          label: 'Etnografía corporativa',
+          claim: '6-12 meses, solo diagnostica',
+          evidence: 'Sin ejecución, sin skin in the game',
+          icon: 'calendar',
+        },
+        {
+          id: 'ai-agents',
+          label: 'Agentes IA / RPA',
+          claim: '\"Automatiza ya\" sin validar',
+          evidence: 'Escala el caos existente',
+          icon: 'bot',
+        },
+        {
+          id: 'traditional-consulting',
+          label: 'Consultores tradicionales',
+          claim: 'Horas/hombre, facturación abierta',
+          evidence: 'Incentivo a alargar, no a resolver',
+          icon: 'briefcase',
+        },
+      ],
+      offer: {
+        units: [
+          {
+            id: 'unit01',
+            number: '01',
+            name: 'Diagnóstico',
+            duration: '~14 días',
+            price: 28500,
+            priceLabel: 'USD 28,500',
+            outcome: 'Mapa real de decisiones + Matriz decisión pre-IA',
+            deliverables: [
+              'Mapa de Realidad Organizacional',
+              'Snapshot CEMSTWO (7 dimensiones)',
+              'Registro Evidencia y Fricción',
+              'Matriz Decisión Pre-IA (7 opciones)',
+              'Playbook Simplificación Operativa',
+              'Briefing Ejecutivo 90 min',
+              'Plan 30-60-90 días',
+            ],
+            ctaLabel: 'Solicitar Radiografía',
+          },
+          {
+            id: 'unit02',
+            number: '02',
+            name: 'Rediseño',
+            duration: '8 semanas',
+            price: 79000,
+            priceLabel: 'USD 79,000',
+            outcome: 'Piloto vivo humano-IA + Hoja de ruta escalado',
+            deliverables: [
+              'Arquitectura Flujo Estado Futuro',
+              'Modelo Responsabilidad Humano-IA',
+              'Piloto Configurado en Entorno Real',
+              'Informe Evaluación y Calidad',
+              'Comparación Baseline vs Piloto',
+              'Hoja de Ruta Implementación',
+            ],
+            ctaLabel: 'Solicitar Rediseño',
+          },
+          {
+            id: 'unit03',
+            number: '03',
+            name: 'Gobernanza',
+            duration: '12 semanas',
+            price: 120000,
+            priceLabel: 'USD 120,000',
+            outcome: 'Autonomía interna + Marco gobernanza IA',
+            deliverables: [
+              'Mapa Operativo/Conocimiento Vivo',
+              'Marco Gobernanza IA y Automatización',
+              'Scorecard Salud Operacional',
+              'Registro Deriva Complejidad',
+              'Matriz Propiedad Conocimiento/Decisiones',
+              'Paquete Transferencia Capacidad',
+              'Evaluación Autonomía',
+            ],
+            ctaLabel: 'Solicitar Gobernanza',
+          },
+        ],
+      },
+      validators: [
+        {
+          id: 'cemstwo',
+          title: 'Ciencia de Redes CEMSTWO',
+          description: 'Grafo interactivo 7 dimensiones: Composición, Entorno, Mecanismo, Estructura, Transformación, Weltanschauung, Ownership. Mapea la topología real de poder y decisiones.',
+          icon: 'network',
+          component: 'CemstwoGraph',
+        },
+        {
+          id: 'explorer',
+          title: 'Explorador de Exposición',
+          description: 'Simulador indicativo: calibre la vulnerabilidad de su organización por escala, latencia de decisión, silos e iniciativas IA. Modelo referencial GSI/Warwick.',
+          icon: 'gauge',
+          component: 'ComplexityExposureExplorer',
+        },
+        {
+          id: 'video',
+          title: 'Evidencia Visual (07:36)',
+          description: 'Documental completo: Visual Mapping como navegación de hipótesis. Reduce ambigüedad antes de flujos agénticos, bases de conocimiento o automatización.',
+          icon: 'video',
+          component: 'VideoPlayer',
+        },
+        {
+          id: 'simplicity-matrix',
+          title: 'Matriz de Simplicidad',
+          description: 'Autodiagnóstico: ¿Performer, Complicator, Struggler o Simplifier? Identifique su cuadrante y la acción prioritaria.',
+          icon: 'matrix',
+          component: 'SimplicityMatrix',
+        },
+        {
+          id: 'advisor',
+          title: 'Liderazgo: Dr. Andrés López Astudillo, PhD',
+          description: '20+ años, 10+ países, 50+ organizaciones. Auditor de Realidad · Estrategia y Organizaciones. Reduce ambigüedad donde otros solo ven caos.',
+          icon: 'person',
+          component: 'SignalLead',
+        },
+        {
+          id: 'cases',
+          title: 'Casos de Estudio Kumu',
+          description: 'Mapas organizacionales reales: BPO 1.866 nodos, Megatendencias tecnológicas. Explore la topología de decisiones en vivo.',
+          icon: 'case',
+          component: 'KumuEmbeds',
+        },
+      ],
+    },
+    
+    // === LEGACY: Contenido original para compatibilidad ===
     hero: {
       macro: 'Diseño Organizacional',
       narrative: 'Ciencia de Redes & Simplificación',
@@ -331,37 +532,37 @@ export const siteContent = {
         {
           id: 'filter',
           title: '1. El Filtro Anti-Desperdicio',
-          summary: 'El 74% de las iniciativas de IA fracasan porque automatizan el desorden humano y silos desconectados. Si automatiza un proceso ineficiente, solo acelera la fuga de EBITDA. No gaste un solo dólar en licencias o desarrollo hasta auditar la red real de decisiones que debe devolver esa inversión.'
+          summary: 'El 74% de las iniciativas de IA fracasan porque automatizan el desorden humano y silos desconectados. Si automatiza un proceso ineficiente, solo acelera la fuga de EBITDA. No gaste un solo dólar en licencias o desarrollo hasta auditar la red real de decisiones que debe devolver esa inversión.',
         },
         {
           id: 'radiography',
           title: '2. Radiografía de la Estructura Real',
-          summary: 'Los organigramas en PDF mienten. Las decisiones críticas, los cuellos de botella y las fugas de margen ocurren en la red informal del día a día. Revelamos con topología matemática en qué nodos se traban sus proyectos y dónde se destruye valor.'
+          summary: 'Los organigramas en PDF mienten. Las decisiones críticas, los cuellos de botella y las fugas de margen ocurren en la red informal del día a día. Revelamos con topología matemática en qué nodos se traban sus proyectos y dónde se destruye valor.',
         },
         {
           id: 'simplification',
           title: '3. El Playbook de Poda y Simplificación Operativa',
-          summary: 'Las empresas tradicionales intentan resolver la fricción creando comités redundantes y más capas burocráticas, quemando capital. Entregamos un plan matemático de poda: qué interfaces eliminar, qué procesos descongestionar y qué iniciativas zombis detener.'
+          summary: 'Las empresas tradicionales intentan resolver la fricción creando comités redundantes y más capas burocráticas, quemando capital. Entregamos un plan matemático de poda: qué interfaces eliminar, qué procesos descongestionar y qué iniciativas zombis detener.',
         },
         {
           id: 'methodology',
           title: 'Cierre Metodológico: Modelo Land & Expand',
-          summary: 'Arquitectura comercial de dos fases para garantizar resultados inmediatos sin fricción de compras ni consultorías eternas:',
+          summary: 'Arquitectura comercial de tres unidades para garantizar resultados inmediatos sin fricción de compras ni consultorías eternas:',
           children: [
             {
-              title: 'Fase 1: Radiografía de Complejidad Organizacional (~14 Días / Alcance Cerrado)',
-              summary: 'Sprint estructurado de ~14 días sin requerir accesos profundos de TI. Entregamos el Grafo Snapshot Interactivo Privado y el Playbook de Poda para identificar silos, iniciativas zombis y cuellos de botella que impactan el EBITDA.'
+              title: 'Unidad 01: Radiografía de Complejidad Organizacional (~14 Días / Alcance Cerrado)',
+              summary: 'Sprint estructurado de ~14 días sin requerir accesos profundos de TI. Entregamos el Grafo Snapshot Interactivo Privado y el Playbook de Poda para identificar silos, iniciativas zombis y cuellos de botella que impactan el EBITDA.',
             },
             {
-              title: 'Fase 2: Forward Deployed Simplification & Live Ontology (Retainer FDE)',
-              summary: 'Suscripción mensual/trimestral con ingenieros asignados (Forward Deployed Engineers) acotados estrictamente a los nodos críticos de Fase 1, manteniendo el grafo vivo y auditando nuevas contrataciones de software o agentes IA.'
+              title: 'Unidad 02: Forward Deployed Simplification (8 Semanas / Alcance Cerrado)',
+              summary: 'Rediseño de flujo de trabajo diagnosticado, piloto humano-IA configurado y validado con el equipo operativo.',
             },
             {
-              title: 'Fase 3: Autonomía Operativa y Blindaje de Margen (ISO 30401)',
-              summary: 'Transferencia de capacidades, sondas de verificación y protocolos de gobernanza para que la dirección mantenga el control total de su margen sin dependencias externas eternas.'
-            }
-          ]
-        }
+              title: 'Unidad 03: Gobernanza de Sistemas Empresariales y Autonomía (12 Semanas / Alcance Cerrado)',
+              summary: 'Institucionalizar gobernanza, propiedad del conocimiento, monitoreo y capacidad interna para sostener los flujos rediseñados.',
+            },
+          ],
+        },
       ] satisfies PlaybookItem[],
       ctaLabel: 'Solicitar el Playbook',
     },
@@ -376,7 +577,7 @@ export const siteContent = {
       metrics: [
         { value: '20+', label: 'Años de Experiencia', desc: 'En consultoría de alta dirección, diseño organizacional y modelado de complejidad.' },
         { value: '10+', label: 'Países Impactados', desc: 'Auditorías operativas e intervenciones estratégicas en América Latina y Europa.' },
-        { value: '50+', label: 'Organizaciones', desc: 'Corporaciones complejas, entidades industriales y Pymes guiadas hacia la simplicidad.' }
+        { value: '50+', label: 'Organizaciones', desc: 'Corporaciones complejas, entidades industriales y Pymes guiadas hacia la simplicidad.' },
       ],
     },
     caseStudy: {
@@ -457,18 +658,18 @@ export const siteContent = {
           usa: {
             name: 'Unit 01: Executive Complexity X-Ray (~14 Days / Fixed Scope)',
             desc: 'Structured ~14-day sprint under fixed scope: analytical x-ray of real decision networks detecting bottlenecks and critical interfaces before committing software or AI capital.',
-            targetBuyer: 'Chief Operating Officers (COO), Chief Financial Officers (CFO), and CEOs seeking to halt EBITDA destruction and bound risks.'
+            targetBuyer: 'Chief Operating Officers (COO), Chief Financial Officers (CFO), and CEOs seeking to halt EBITDA destruction and bound risks.',
           },
           canada: {
             name: 'Unit 01: Executive Complexity X-Ray (~14-Day Reality Audit)',
             desc: 'Structured ~14-day sprint mapping real knowledge flows, undocumented dependencies, and pre-AI governance, without demanding deep IT integrations.',
-            targetBuyer: 'Chief Operating Officers (COO) and Governance Committees focused on responsible efficiency.'
+            targetBuyer: 'Chief Operating Officers (COO) and Governance Committees focused on responsible efficiency.',
           },
           latam: {
             name: 'Unidad 01: Radiografía de Complejidad Ejecutiva (~14 Días)',
             desc: 'Diagnóstico ejecutivo en ~14 días para visibilizar cuellos de botella informales, desarticular silos y estabilizar el margen operativo antes de implementar tecnología.',
-            targetBuyer: 'Dirección General (CEO) y Gerencia de Operaciones comprometidas con desburocratizar la ejecución.'
-          }
+            targetBuyer: 'Dirección General (CEO) y Gerencia de Operaciones comprometidas con desburocratizar la ejecución.',
+          },
         },
         {
           id: 'unit02',
@@ -488,18 +689,18 @@ export const siteContent = {
           usa: {
             name: 'Unit 02: Forward Deployed Simplification (8 Weeks / Fixed Scope)',
             desc: 'Redesign a diagnosed workflow and configure/validate a bounded working pilot with the client\'s operational team. Hybrid execution model.',
-            targetBuyer: 'Executive Sponsors (COO / CTO) requiring technical execution without hiring external bureaucracy.'
+            targetBuyer: 'Executive Sponsors (COO / CTO) requiring technical execution without hiring external bureaucracy.',
           },
           canada: {
             name: 'Unit 02: Forward Deployed Simplification (8 Weeks)',
             desc: 'Workflow redesign and pilot validation focused on live interface governance, decision flow verification, and responsible adoption.',
-            targetBuyer: 'Transformation and Operations Directors leading live systems governance.'
+            targetBuyer: 'Transformation and Operations Directors leading live systems governance.',
           },
           latam: {
             name: 'Unidad 02: Simplificación Desplegada (8 Semanas)',
             desc: 'Rediseño de flujo de trabajo y validación de piloto acotado para erradicar silos, disolver comités redundantes y mantener el mapa de red operativo calibrado.',
-            targetBuyer: 'Gerencias de Operaciones y Transformación que necesitan ejecución directa en la simplificación operativa.'
-          }
+            targetBuyer: 'Gerencias de Operaciones y Transformación que necesitan ejecución directa en la simplificación operativa.',
+          },
         },
         {
           id: 'unit03',
@@ -520,23 +721,23 @@ export const siteContent = {
           usa: {
             name: 'Unit 03: Enterprise Systems Governance & Autonomy (12 Weeks / Fixed Scope)',
             desc: 'Institutionalize governance, knowledge ownership, performance monitoring, and internal capability for the redesigned operating model.',
-            targetBuyer: 'CEOs and Board Members safeguarding total operating EBITDA and enforcing pre-AI discipline.'
+            targetBuyer: 'CEOs and Board Members safeguarding total operating EBITDA and enforcing pre-AI discipline.',
           },
           canada: {
             name: 'Unit 03: Enterprise Systems Governance & Autonomy (12 Weeks)',
             desc: 'End-to-end governance framework for AI/automation, operational health monitoring, and capability transfer for sustained autonomy.',
-            targetBuyer: 'Managing Directors (CEO) and Executive Committees optimizing enterprise resilience.'
+            targetBuyer: 'Managing Directors (CEO) and Executive Committees optimizing enterprise resilience.',
           },
           latam: {
             name: 'Unidad 03: Gobernanza de Sistemas Empresariales y Autonomía (12 Semanas)',
             desc: 'Institucionalizar gobernanza, propiedad del conocimiento, monitoreo y capacidad interna para mantener flujos rediseñados sin dependencia externa.',
-            targetBuyer: 'Dirección General (CEO) y VP de Operaciones comprometidos con la salud estructural empresarial.'
-          }
-        }
-      ]
+            targetBuyer: 'Dirección General (CEO) y VP de Operaciones comprometidos con la salud estructural empresarial.',
+          },
+        },
+      ],
     },
     intakeModal: {
-      badge: 'Fase 1: Executive Complexity X-Ray',
+      badge: 'Unidad 01: Executive Complexity X-Ray',
       title: 'Solicitud de Radiografía de Complejidad Organizacional (14 Días)',
       subtitle: 'Evaluación ejecutiva confidencial a precio cerrado para mapear la red real de decisiones, erradicar silos operacionales y blindar su EBITDA antes de gastar en IA.',
       steps: {
@@ -599,15 +800,190 @@ export const siteContent = {
       noVideo: 'Your browser does not support HTML5 video.',
     },
     icebergLayers: [
-      { id: 'surface', label: 'Executive Vision – The Noise', shortLabel: 'Vision', depth: 0 },
-      { id: 'diagnosis', label: 'Complexity Diagnosis', shortLabel: 'Diagnosis', depth: 1 },
-      { id: 'evidence', label: 'Visual Evidence & Mapping', shortLabel: 'Evidence', depth: 2 },
-      { id: 'formula', label: 'Structural Metrics', shortLabel: 'Metrics', depth: 3 },
-      { id: 'cemstwo', label: 'Network Science (CEMSTWO)', shortLabel: 'Networks', depth: 4 },
-      { id: 'signal', label: 'Strategy & Leadership', shortLabel: 'Strategy', depth: 5 },
-      { id: 'proposal', label: 'Proposal & Pricing', shortLabel: 'Pricing', depth: 6 },
-      { id: 'depth', label: 'Case Studies', shortLabel: 'Cases', depth: 7 },
+      { id: 'problem', label: 'Problem & Approach', shortLabel: 'Problem', depth: 0 },
+      { id: 'offer', label: 'Commercial Offer', shortLabel: 'Offer', depth: 1 },
+      { id: 'validators', label: 'Validators', shortLabel: 'Validators', depth: 2 },
     ] satisfies IcebergLayer[],
+    
+    hunting: {
+      hero: {
+        variants: {
+          headline: {
+            A: 'Automating the inefficient only scales chaos',
+            B: 'Don\'t automate chaos, automate margins',
+            C: '74% of AI fails: they automate without validating',
+          },
+          subheadline: {
+            A: 'Making something easier to automate doesn\'t mean it\'s worth automating.',
+            B: 'Many organizations discover that automating inefficient processes only complicates existing problems.',
+            C: 'Kyndryl automated a process without validating it: result, more complexity, not less.',
+          },
+        },
+        activeVariant: 'A' as const,
+      },
+      offer: {
+        variants: {
+          cta: {
+            A: 'See how it works',
+            B: 'View offer for my organization',
+            C: 'Calculate my exposure',
+          },
+        },
+        activeVariant: 'A' as const,
+      },
+    },
+    
+    farming: {
+      problem: {
+        statement: 'AI is making knowledge retrieval, information processing, and routine cognitive tasks increasingly accessible and cheaper. But here\'s the business problem: making something easier to automate doesn\'t mean it\'s worth automating.',
+        kyndrylCase: 'Many organizations are still figuring out how to turn AI agents into measurable business outcomes. And some are discovering that automating inefficient processes only makes existing problems more complicated. Kim Basile, CIO at Kyndryl, acknowledged exactly this problem: the company invested in automating a process before properly validating it. The result? More complexity, not less.',
+        stats: [
+          { metric: '74%', label: 'AI initiatives generate no EBITDA (MIT/BCG)' },
+          { metric: '10.2%', label: 'EBITDA drained by unresolved complexity (Warwick/GSI)' },
+        ],
+      },
+      approach: {
+        headline: 'Our approach: validate before automating',
+        steps: [
+          '14-day X-Ray: map the real decision network',
+          '8-week Redesign: human-AI pilot in critical workflow',
+          '12-week Governance: sustainable internal autonomy',
+        ],
+        principles: [
+          'Fixed price, no hour buckets',
+          'ISO 30401 verifiable artifacts',
+          'Skin in the game: we only get paid if we deliver',
+        ],
+      },
+      differentiation: [
+        {
+          id: 'ethnography',
+          label: 'Corporate Ethnography',
+          claim: '6-12 months, diagnosis only',
+          evidence: 'No execution, no skin in the game',
+          icon: 'calendar',
+        },
+        {
+          id: 'ai-agents',
+          label: 'AI Agents / RPA',
+          claim: '"Automate now" without validating',
+          evidence: 'Scales existing chaos',
+          icon: 'bot',
+        },
+        {
+          id: 'traditional-consulting',
+          label: 'Traditional Consultants',
+          claim: 'Billable hours, open-ended billing',
+          evidence: 'Incentive to extend, not solve',
+          icon: 'briefcase',
+        },
+      ],
+      offer: {
+        units: [
+          {
+            id: 'unit01',
+            number: '01',
+            name: 'Diagnosis',
+            duration: '~14 days',
+            price: 28500,
+            priceLabel: 'USD 28,500',
+            outcome: 'Real decision map + Pre-AI decision matrix',
+            deliverables: [
+              'Organizational Reality Map',
+              'CEMSTWO Snapshot (7 dimensions)',
+              'Evidence & Friction Register',
+              'Pre-AI Decision Matrix (7 options)',
+              'Operational Simplification Playbook',
+              'Executive Briefing 90 min',
+              '30-60-90 Day Plan',
+            ],
+            ctaLabel: 'Request X-Ray',
+          },
+          {
+            id: 'unit02',
+            number: '02',
+            name: 'Redesign',
+            duration: '8 weeks',
+            price: 79000,
+            priceLabel: 'USD 79,000',
+            outcome: 'Live human-AI pilot + Scale roadmap',
+            deliverables: [
+              'Future-State Workflow Architecture',
+              'Human-AI Responsibility Model',
+              'Configured Working Pilot',
+              'Evaluation & Quality Report',
+              'Baseline vs Pilot Comparison',
+              'Implementation Roadmap',
+            ],
+            ctaLabel: 'Request Redesign',
+          },
+          {
+            id: 'unit03',
+            number: '03',
+            name: 'Governance',
+            duration: '12 weeks',
+            price: 120000,
+            priceLabel: 'USD 120,000',
+            outcome: 'Internal autonomy + AI governance framework',
+            deliverables: [
+              'Living Operating/Knowledge Map',
+              'AI & Automation Governance Framework',
+              'Operational Health Scorecard',
+              'Complexity Drift Register',
+              'Knowledge & Decision Ownership Matrix',
+              'Capability Transfer Pack',
+              'Autonomy Assessment',
+            ],
+            ctaLabel: 'Request Governance',
+          },
+        ],
+      },
+      validators: [
+        {
+          id: 'cemstwo',
+          title: 'Network Science CEMSTWO',
+          description: 'Interactive 7-dimension graph: Composition, Environment, Mechanism, Structure, Transformation, Weltanschauung, Ownership. Maps real power and decision topology.',
+          icon: 'network',
+          component: 'CemstwoGraph',
+        },
+        {
+          id: 'explorer',
+          title: 'Exposure Explorer',
+          description: 'Indicative simulator: calibrate organizational vulnerability by scale, decision latency, silos, and AI initiatives. GSI/Warwick reference model.',
+          icon: 'gauge',
+          component: 'ComplexityExposureExplorer',
+        },
+        {
+          id: 'video',
+          title: 'Visual Evidence (07:36)',
+          description: 'Full documentary: Visual Mapping as hypothesis navigation. Reduces ambiguity before agentic workflows, knowledge bases, or automation.',
+          icon: 'video',
+          component: 'VideoPlayer',
+        },
+        {
+          id: 'simplicity-matrix',
+          title: 'Simplicity Matrix',
+          description: 'Self-diagnosis: Performer, Complicator, Struggler, or Simplifier? Identify your quadrant and priority action.',
+          icon: 'matrix',
+          component: 'SimplicityMatrix',
+        },
+        {
+          id: 'advisor',
+          title: 'Leadership: Dr. Andrés López Astudillo, PhD',
+          description: '20+ years, 10+ countries, 50+ organizations. Reality Auditor · Strategy & Organizations. Reduces ambiguity where others only see chaos.',
+          icon: 'person',
+          component: 'SignalLead',
+        },
+        {
+          id: 'cases',
+          title: 'Kumu Case Studies',
+          description: 'Real organizational maps: BPO 1,866 nodes, Technology Megatrends. Explore live decision topology.',
+          icon: 'case',
+          component: 'KumuEmbeds',
+        },
+      ],
+    },
+    
     hero: {
       macro: 'Organizational Design',
       narrative: 'Network Science & Simplification',
@@ -615,7 +991,7 @@ export const siteContent = {
       eyebrow: '',
       title: 'Stop automating chaos. Automate margins.',
       subcopy:
-        'We do not sell software or open-ended engineering hours. We deliver standardized knowledge artifacts (ISO 30401) through a structured ~14-day Complexity X-Ray to map real decision networks, decouple operational silos, and contain EBITDA erosion. We diagnose your organization’s relational architecture through a systemic approach so leadership can identify bottlenecks before automating with AI, ensuring technology runs on a modeled system and protected margins.',
+        'We do not sell software or open-ended engineering hours. We deliver standardized knowledge artifacts (ISO 30401) through a structured ~14-day Complexity X-Ray to map real decision networks, decouple operational silos, and contain EBITDA erosion. We diagnose your organization\'s relational architecture through a systemic approach so leadership can identify bottlenecks before automating with AI, ensuring technology runs on a modeled system and protected margins.',
       proofPoints: [
         { metric: '10.2%', label: 'Annual EBITDA drained by unaddressed operational complexity (Warwick/GSI)' },
         { metric: '74%', label: 'AI initiatives stalled by structural human interface friction (MIT/BCG)' },
@@ -650,7 +1026,7 @@ export const siteContent = {
       },
       explorer: {
         eyebrow: 'Systemic Exposure Explorer',
-        title: 'Calibrate your organization’s vulnerability to complexity',
+        title: 'Calibrate your organization\'s vulnerability to complexity',
         lead: 'Assess how decision latency, operational silos, and unmapped AI initiatives destroy EBITDA and amplify the cost of inaction.',
         scaleLabel: 'Organization Scale (Annual Revenue / Headcount)',
         scaleOptions: [
@@ -863,37 +1239,37 @@ export const siteContent = {
         {
           id: 'filter',
           title: '1. The Anti-Waste Filter',
-          summary: '74% of AI initiatives fail because they attempt to automate human disorder and disconnected silos. Automating an inefficient process only accelerates EBITDA loss. Do not spend a single dollar on software or licenses until you map the real decision network that must return that investment.'
+          summary: '74% of AI initiatives fail because they attempt to automate human disorder and disconnected silos. Automating an inefficient process only accelerates EBITDA loss. Do not spend a single dollar on software or licenses until you map the real decision network that must return that investment.',
         },
         {
           id: 'radiography',
           title: '2. Radiography of the Real Structure',
-          summary: 'Org charts in PDF lie. Real decisions, bottlenecks, and margin leaks occur across informal day-to-day interactions. We reveal through mathematical network topology where your transformation projects stall and where economic value is destroyed.'
+          summary: 'Org charts in PDF lie. Real decisions, bottlenecks, and margin leaks occur across informal day-to-day interactions. We reveal through mathematical network topology where your transformation projects stall and where economic value is destroyed.',
         },
         {
           id: 'simplification',
           title: '3. The Operational Simplification & Pruning Playbook',
-          summary: 'Traditional enterprises attempt to address friction by creating redundant committees and bureaucratic overhead, burning capital. We deliver a mathematical pruning plan: which interfaces to eliminate, which handoffs to streamline, and which zombie initiatives to kill.'
+          summary: 'Traditional enterprises attempt to address friction by creating redundant committees and bureaucratic overhead, burning capital. We deliver a mathematical pruning plan: which interfaces to eliminate, which handoffs to streamline, and which zombie initiatives to kill.',
         },
         {
           id: 'methodology',
           title: 'Methodological Closure: Land & Expand Model',
-          summary: 'Two-phase commercial architecture delivering immediate results without procurement drag or endless 6-month consulting bloat:',
+          summary: 'Three-unit commercial architecture delivering immediate results without procurement drag or endless 6-month consulting bloat:',
           children: [
             {
-              title: 'Phase 1: Organizational Complexity X-Ray (~14 Days / Fixed Scope)',
-              summary: 'Structured ~14-day sprint without deep IT access requirements. We deliver the Private Interactive Snapshot Graph and Pruning Playbook to identify silos, zombie initiatives, and bottlenecks affecting EBITDA.'
+              title: 'Unit 01: Organizational Complexity X-Ray (~14 Days / Fixed Scope)',
+              summary: 'Structured ~14-day sprint without deep IT access requirements. We deliver the Private Interactive Snapshot Graph and Pruning Playbook to identify silos, zombie initiatives, and bottlenecks affecting EBITDA.',
             },
             {
-              title: 'Phase 2: Forward Deployed Simplification & Live Ontology (FDE Retainer)',
-              summary: 'Monthly/quarterly Forward Deployed Engineering subscription strictly scoped to Phase 1 critical nodes, maintaining the live ontology and vetting new software or AI deployments.'
+              title: 'Unit 02: Forward Deployed Simplification (8 Weeks / Fixed Scope)',
+              summary: 'Workflow redesign and pilot validation on diagnosed critical nodes.',
             },
             {
-              title: 'Phase 3: Operational Autonomy & Margin Shield (ISO 30401)',
-              summary: 'Capability transfer, verification probes, and governance protocols enabling leadership to maintain permanent margin control without perpetual external dependency.'
-            }
-          ]
-        }
+              title: 'Unit 03: Enterprise Systems Governance & Autonomy (12 Weeks / Fixed Scope)',
+              summary: 'Institutionalize governance, knowledge ownership, monitoring, and internal capability for the redesigned operating model.',
+            },
+          ],
+        },
       ] satisfies PlaybookItem[],
       ctaLabel: 'Request the Playbook',
     },
@@ -904,11 +1280,11 @@ export const siteContent = {
       role: 'Reality Auditor · Strategy & Organizations',
       photo: `${import.meta.env.BASE_URL}Assets/equipo/espada.png`,
       quote:
-        'Reduces ambiguity where others only see chaos. Tests executive narratives against observable structures before accelerating with AI.',
+        'Reduces ambiguity where others only see chaos. Tests executive narratives against observable structures before accelerating with IA.',
       metrics: [
         { value: '20+', label: 'Years of Experience', desc: 'In senior executive consulting, organizational design, and complexity modeling.' },
         { value: '10+', label: 'Countries Served', desc: 'Operational audits and strategic interventions across Latin America and Europe.' },
-        { value: '50+', label: 'Organizations', desc: 'Complex corporations, industrial enterprises, and SMEs guided toward operational simplicity.' }
+        { value: '50+', label: 'Organizations', desc: 'Complex corporations, industrial enterprises, and SMEs guided toward operational simplicity.' },
       ],
     },
     caseStudy: {
@@ -989,18 +1365,18 @@ export const siteContent = {
           usa: {
             name: 'Unit 01: Executive Complexity X-Ray (~14 Days / Fixed Scope)',
             desc: 'Structured ~14-day sprint under fixed scope: analytical x-ray of real decision networks detecting bottlenecks and critical interfaces before committing software or AI capital.',
-            targetBuyer: 'Chief Operating Officers (COO), Chief Financial Officers (CFO), and CEOs seeking to halt EBITDA destruction and bound risks.'
+            targetBuyer: 'Chief Operating Officers (COO), Chief Financial Officers (CFO), and CEOs seeking to halt EBITDA destruction and bound risks.',
           },
           canada: {
             name: 'Unit 01: Executive Complexity X-Ray (~14-Day Reality Audit)',
             desc: 'Structured ~14-day sprint mapping real knowledge flows, undocumented dependencies, and pre-AI governance, without demanding deep IT integrations.',
-            targetBuyer: 'Chief Operating Officers (COO) and Governance Committees focused on responsible efficiency.'
+            targetBuyer: 'Chief Operating Officers (COO) and Governance Committees focused on responsible efficiency.',
           },
           latam: {
             name: 'Unit 01: Executive Complexity X-Ray (~14 Days)',
             desc: 'Structured ~14-day executive diagnostic mapping informal bottlenecks, breaking down silos, and stabilizing operating margins before deploying technology.',
-            targetBuyer: 'Managing Directors (CEO) and Operations Heads committed to cutting bureaucratic friction.'
-          }
+            targetBuyer: 'Managing Directors (CEO) and Operations Heads committed to cutting bureaucratic friction.',
+          },
         },
         {
           id: 'unit02',
@@ -1020,18 +1396,18 @@ export const siteContent = {
           usa: {
             name: 'Unit 02: Forward Deployed Simplification (8 Weeks / Fixed Scope)',
             desc: 'Redesign a diagnosed workflow and configure/validate a bounded working pilot with the client\'s operational team. Hybrid execution model.',
-            targetBuyer: 'Executive Sponsors (COO / CTO) requiring technical execution without hiring external bureaucracy.'
+            targetBuyer: 'Executive Sponsors (COO / CTO) requiring technical execution without hiring external bureaucracy.',
           },
           canada: {
             name: 'Unit 02: Forward Deployed Simplification (8 Weeks)',
             desc: 'Workflow redesign and pilot validation focused on live interface governance, decision flow verification, and responsible adoption.',
-            targetBuyer: 'Transformation and Operations Directors leading live systems governance.'
+            targetBuyer: 'Transformation and Operations Directors leading live systems governance.',
           },
           latam: {
             name: 'Unit 02: Forward Deployed Simplification (8 Weeks)',
             desc: 'Workflow redesign and bounded pilot validation to eradicate silos, dissolve redundant committees, and keep operational network maps calibrated.',
-            targetBuyer: 'Operations and Transformation Heads requiring hands-on operational simplification execution.'
-          }
+            targetBuyer: 'Operations and Transformation Heads requiring hands-on operational simplification execution.',
+          },
         },
         {
           id: 'unit03',
@@ -1052,23 +1428,23 @@ export const siteContent = {
           usa: {
             name: 'Unit 03: Enterprise Systems Governance & Autonomy (12 Weeks / Fixed Scope)',
             desc: 'Institutionalize governance, knowledge ownership, performance monitoring, and internal capability for the redesigned operating model.',
-            targetBuyer: 'CEOs and Board Members safeguarding total operating EBITDA and enforcing pre-AI discipline.'
+            targetBuyer: 'CEOs and Board Members safeguarding total operating EBITDA and enforcing pre-AI discipline.',
           },
           canada: {
             name: 'Unit 03: Enterprise Systems Governance & Autonomy (12 Weeks)',
             desc: 'End-to-end governance framework for AI/automation, operational health monitoring, and capability transfer for sustained autonomy.',
-            targetBuyer: 'Managing Directors (CEO) and Executive Committees optimizing enterprise resilience.'
+            targetBuyer: 'Managing Directors (CEO) and Executive Committees optimizing enterprise resilience.',
           },
           latam: {
             name: 'Unit 03: Enterprise Systems Governance & Autonomy (12 Weeks)',
             desc: 'Institutionalize governance, knowledge ownership, monitoring, and internal capability to sustain redesigned workflows without external dependency.',
-            targetBuyer: 'Managing Directors (CEO) and VPs of Operations committed to enterprise structural health.'
-          }
-        }
-      ]
+            targetBuyer: 'Managing Directors (CEO) and VPs of Operations committed to enterprise structural health.',
+          },
+        },
+      ],
     },
     intakeModal: {
-      badge: 'Phase 1: Executive Complexity X-Ray',
+      badge: 'Unit 01: Executive Complexity X-Ray',
       title: 'Executive Complexity X-Ray Request (14 Days)',
       subtitle: 'Confidential fixed-price executive assessment to map real decision networks, eradicate operational silos, and protect EBITDA before investing in AI.',
       steps: {

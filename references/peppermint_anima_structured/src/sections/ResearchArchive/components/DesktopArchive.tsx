@@ -1,0 +1,1 @@
+export const DesktopArchive = () => {  return (    <div className="box-border caret-transparent hidden h-[3200px] outline-[3px] no-underline md:block"></div>  );};

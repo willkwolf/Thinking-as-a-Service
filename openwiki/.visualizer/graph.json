@@ -1,0 +1,667 @@
+{
+  "root": "openwiki",
+  "generatedAt": "2026-09-18T18:56:27.235Z",
+  "types": [
+    "architecture",
+    "audit",
+    "comparison",
+    "concept",
+    "content",
+    "design-system",
+    "governance",
+    "index",
+    "market-analysis",
+    "reference",
+    "roadmap",
+    "testing"
+  ],
+  "nodes": [
+    {
+      "id": "architecture",
+      "title": "System Architecture & Runtime Lifecycle",
+      "type": "architecture",
+      "description": "Core technical architecture, component hierarchy, 8 iceberg layers, D3 isolation boundary, and unidirectional state flow.",
+      "tags": [
+        "architecture",
+        "react19",
+        "vite",
+        "d3",
+        "state-flow",
+        "components"
+      ],
+      "body": "\n# System Architecture & Runtime Lifecycle\n\n> **Authoritative Baseline:** React 19.1.0, TypeScript ~5.8.2 strict, Vite 6.2.3, Native CSS, D3.js 7.9.0.  \n> **Repository Root:** `c:\\Dev\\Kumu-Service`  \n> **Parent Hub:** [OpenWiki Master Hub](index.md)\n\n---\n\n## 1. Architectural Overview & Component Tree\n\nThe `Thinking-as-a-Service` web application is an executive-facing Single Page Application (SPA) structured as a metaphorical **Iceberg Exploration** across 8 descending depth layers. Each layer represents a progressively deeper investigation into enterprise complexity and governance.\n\n```\nApp.tsx (Root Controller)\n├── IcebergProgress (Desktop vertical depth ruler; >768px)\n├── IcebergProgressMobile (Mobile top progress bar; <=768px)\n├── LanguageSwitch / HeaderNav (Locale selector & navigation)\n│\n├── [Layer 0: Surface]      HeroSurface.tsx (Headline, Video, Executive Summary)\n├── [Layer 1: Perception]   DiagnosisLayer.tsx (The 10.2% EBITDA Tax & Complexity Thesis)\n├── [Layer 2: Real Structure] MethodologyLayer.tsx (4-Phase Protocol & Network Mapping)\n├── [Layer 3: Visualization] VisualMappingSection.tsx (Kumu Embed & Mobile Fallback)\n├── [Layer 4: Systems Rigor] CemstwoSection.tsx (Interactive D3 CEMSTWO Force Graph)\n├── [Layer 5: Evidence]     EvidenceSection.tsx (Dr. Andrés López Astudillo Credentials)\n├── [Layer 6: Offerings]    CommercialTiers.tsx (Pricing Architecture & Deliverables)\n└── [Layer 7: Grounding]    FooterDepth.tsx (Legal, Taxonomy, Subpath Links)\n│\n└── FloatingCta.tsx (Dynamic WhatsApp / Scoping Trigger; scrolls >= 45% viewport)\n```\n\n---\n\n## 2. Unidirectional Data Flow & State Management\n\nThe application strictly avoids external state libraries (no Redux, Zustand, or MobX). State synchronization is achieved through functional React primitives and custom hooks:\n\n```\n┌──────────────────────────────────────────────────────────┐\n│                   src/content/site.ts                    │\n│        (Bilingual Content Store: siteContent.es / .en)   │\n└────────────────────────────┬─────────────────────────────┘\n                             │ Subscribes\n                             ▼\n┌──────────────────────────────────────────────────────────┐\n│                   src/hooks/useI18n.ts                   │\n│        (Injects localized copy to all components)        │\n└────────────────────────────┬─────────────────────────────┘\n                             │\n       ┌─────────────────────┴─────────────────────┐\n       ▼                                           ▼\n┌──────────────────────────────┐    ┌──────────────────────────────┐\n│  src/hooks/useIcebergDepth   │    │  src/hooks/useThemeMode.ts   │\n│  (IntersectionObserver syncs │    │  (Manages day/night mode;    │\n│   active layer & progress)   │    │   defaults to 'day' palette) │\n└──────────────────────────────┘    └──────────────────────────────┘\n```\n\n### Key Custom Hooks\n1. **`useI18n.ts`:** Reads active locale (`es` or `en`), exports the current content slice, and provides language toggling.\n2. **`useIcebergDepth.ts`:** Mounts an `IntersectionObserver` across all sections tagged with `data-depth-index`. Calculates real-time depth percentage and highlights the active layer on the vertical depth ruler.\n3. **`useThemeMode.ts`:** Controls color mode. Standardized on the \"Crema Editorial\" day palette (`--bg: #f7f6f2`, `--ink: #121614`).\n4. **`useD3Background.ts`:** Manages an ambient, lightweight canvas/SVG background with slow topological particle drift.\n\n---\n\n## 3. The React–D3 Boundary Invariant (`CemstwoGraph.tsx`)\n\nA critical architectural hazard in data-heavy web applications is DOM reconciliation conflict between React's Virtual DOM and D3's imperative rendering engine.\n\n> **MANDATORY INVARIANT:** React manages the container element reference (`ref`) and high-level component state (`selectedNodeId`). D3 imperatively renders and manipulates SVG elements **strictly inside `useEffect`**. \n> React must never attempt to reconcile D3-generated nodes, and D3 must never alter React-controlled UI elements.\n\n```typescript\n// Pattern enforced in src/components/ui/CemstwoGraph.tsx:\nconst svgRef = useRef<SVGSVGElement | null>(null);\nconst [selectedNode, setSelectedNode] = useState<CemstwoNode | null>(null);\n\nuseEffect(() => {\n  if (!svgRef.current) return;\n  const svg = d3.select(svgRef.current);\n  \n  // D3 imperatively builds simulation, nodes, and links\n  const simulation = d3.forceSimulation(nodes)\n    .force(\"charge\", d3.forceManyBody().strength(-200))\n    .force(\"center\", d3.forceCenter(width / 2, height / 2));\n    \n  // Node click communicates back to React state:\n  nodeSelection.on(\"click\", (event, d) => {\n    setSelectedNode(d); // React triggers detail drawer update\n  });\n\n  return () => {\n    simulation.stop();\n  };\n}, [data]); // Only re-run when data changes\n```\n\n---\n\n## 4. Sub-Path Hosting & Asset Pipeline Invariants\n\n### 1. Base URL Routing\n- The SPA is hosted on GitHub Pages under the sub-path `/Thinking-as-a-Service/` (`vite.config.ts`).\n- **Never** use absolute root paths (e.g. `<img src=\"/Assets/img.png\">`).\n- **Always** use relative paths or Vite's `import.meta.env.BASE_URL`:\n  ```tsx\n  <img src={`${import.meta.env.BASE_URL}Assets/diagram.png`} alt=\"Diagram\" />\n  ```\n\n### 2. The Asset Synchronization Script (`scripts/sync-assets.mjs`)\n- Raw media assets live in root `Assets/`.\n- Vite serves static assets from `public/Assets/`.\n- `sync-assets.mjs` mirrors `Assets/` into `public/Assets/` before dev and build. `public/Assets/` is strictly read-only and git-ignored.\n\n---\n\n## 5. Cross-References\n\n- Multi-agent rules and modification boundaries: [Governance & Agents](governance-and-agents.md)\n- Styling tokens and typography: [Frontend Design System](frontend-design-system.md)\n- Single source of truth for text and data: [Content & i18n](content-and-i18n.md)\n- Verification and regression gate: [Testing & QA](testing-and-qa.md)\n",
+      "size": 5895,
+      "links": [
+        "index",
+        "governance-and-agents",
+        "frontend-design-system",
+        "content-and-i18n",
+        "testing-and-qa"
+      ],
+      "backlinks": [
+        "content-and-i18n",
+        "decision-records",
+        "frontend-design-system",
+        "governance-and-agents",
+        "index",
+        "methodology-cemstwo",
+        "skills-taxonomy",
+        "testing-and-qa"
+      ]
+    },
+    {
+      "id": "content-and-i18n",
+      "title": "Content Architecture & Bilingual Engine (SSOT)",
+      "type": "content",
+      "description": "Single Source of Truth in src/content/site.ts, bilingual hook useI18n, layer schemas, and dead legacy files notice.",
+      "tags": [
+        "content",
+        "i18n",
+        "site-ts",
+        "ssot",
+        "typescript",
+        "localization"
+      ],
+      "body": "\n# Content Architecture & Bilingual Engine (SSOT)\n\n> **Single Source of Truth:** `src/content/site.ts`  \n> **Consuming Hook:** `src/hooks/useI18n.ts`  \n> **Parent Hub:** [OpenWiki Master Hub](index.md)\n\n---\n\n## 1. The Active Content Store: `src/content/site.ts`\n\nAll user-facing copy, section titles, interactive badges, pricing tiers, and metadata belong **exclusively** in `src/content/site.ts`.\n\n### Bilingual Structure\nThe store exports `siteContent` containing two top-level language trees:\n- `siteContent.es`: Spanish (Default language of the platform).\n- `siteContent.en`: English (International mid-market enterprise audience).\n\n```typescript\n// Canonical Structure in src/content/site.ts:\nexport const siteContent = {\n  es: {\n    hero: {\n      eyebrow: \"AUDITORÍA DE REALIDAD PARA LA ALTA DIRECCIÓN\",\n      headline: \"Deje de automatizar el caos. Automatice el margen.\",\n      subhead: \"Asumimos la complejidad de su organización mediante un enfoque sistémico para activar simplicidad estratégica...\",\n      ctaPrimary: \"Hablemos de su margen\",\n      videoDuration: \"07:36\",\n    },\n    ui: {\n      floatingCta: \"Solicitar Diagnóstico Ejecutivo\",\n      depthLabel: \"PROFUNDIDAD DEL ICEBERG\",\n    },\n    // Sections 01 through 08...\n  },\n  en: {\n    hero: { /* English equivalents */ },\n    ui: { /* English equivalents */ },\n    // Sections 01 through 08...\n  }\n};\n```\n\n---\n\n## 2. The `useI18n` Hook\n\nThe React component tree accesses localized content through the custom hook:\n\n```typescript\n// Pattern in src/hooks/useI18n.ts\nexport type Locale = 'es' | 'en';\n\nexport function useI18n() {\n  const [locale, setLocale] = useState<Locale>('es');\n  const content = siteContent[locale];\n\n  const toggleLocale = () => {\n    setLocale((prev) => (prev === 'es' ? 'en' : 'es'));\n  };\n\n  return { locale, content, toggleLocale };\n}\n```\n\nComponents subscribe to `useI18n()` and destructure the required slice, guaranteeing instant reactivity upon locale change without a page reload.\n\n---\n\n## 3. Active Schemas & Interfaces\n\n`src/content/site.ts` defines and exports the core domain types:\n\n1. **`IcebergLayer`:** Defines the 8 depth layers (`id`, `depthIndex`, `title`, `subtitle`, `anchorId`).\n2. **`CemstwoNode`:** Defines the 7 nodes of the CEMSTWO systems graph (`id`, `label`, `description`, `fullExplanation`, `academicCitation`).\n3. **`SimplicityArchetype`:** Defines the 4 quadrants of the Simplicity Matrix (Buena vs Mala Complejidad).\n4. **`PlaybookItem`:** The 4 phases of diagnostic engagement delivery.\n5. **`CommercialOption` / `PricingTier`:** The commercial packages, regional rates, and target revenue bands.\n\n---\n\n## 4. STRICT PROHIBITION: Dead Legacy Content Files\n\nThe codebase contains two legacy files that have **zero incoming imports** in the build tree:\n\n- ❌ `src/content/complexity.ts` (168 lines, 0 active imports) — **DO NOT MODIFY**.\n- ❌ `src/content/playbook.ts` (109 lines, 0 active imports) — **DO NOT MODIFY**.\n\n> **CRITICAL WARNING FOR AGENTS:** Any edits to `complexity.ts` or `playbook.ts` produce **zero changes** in the running application and in `dist/`. All content changes must target `src/content/site.ts`.\n\n---\n\n## 5. Ancillary Content Files\n\n- `src/content/iceberg.ts`: Referenced strictly by `useIcebergDepth.ts` for structural layer ID arrays and depth index calculations. Keep labels synchronized with `site.ts`.\n\n---\n\n## 6. Cross-References\n\n- System architecture and hook tree: [System Architecture](architecture.md)\n- Product horizon and pricing refactor: [Execution Horizon](execution-horizon-aligned.md)\n- Design tokens and typography: [Frontend Design System](frontend-design-system.md)\n",
+      "size": 3640,
+      "links": [
+        "index",
+        "architecture",
+        "execution-horizon-aligned",
+        "frontend-design-system"
+      ],
+      "backlinks": [
+        "architecture",
+        "frontend-design-system",
+        "index"
+      ]
+    },
+    {
+      "id": "decision-records",
+      "title": "Architectural Decision Records (ADRs)",
+      "type": "reference",
+      "description": "Canonical logs of major architectural decisions, technology stack selections, and testing framework evaluations.",
+      "tags": [
+        "adr",
+        "decisions",
+        "architecture",
+        "tech-stack",
+        "vite",
+        "react19",
+        "vibium"
+      ],
+      "body": "\n# Architectural Decision Records (ADRs)\n\n> **Document Classification:** Canonical Architectural Records  \n> **Source Directory:** `docs/adr/`  \n> **Parent Hub:** [OpenWiki Master Hub](index.md)\n\n---\n\n## Index of Architectural Decisions\n\n| ADR ID | Decision Title | Status | Date | Primary Drivers |\n|---|---|---|---|---|\n| **ADR-001** | Core Technology Stack & Bundler Selection | **Accepted** | 2026-03-10 | React 19 + TypeScript + Vite 6 + Native CSS Custom Properties. |\n| **ADR-002** | Testing Protocol: Vibium BiDi over Pure Playwright | **Accepted** | 2026-03-12 | Deterministic W3C BiDi protocol, elimination of flaky async waits. |\n| **ADR-003** | React–D3 Isolation Boundary Pattern | **Accepted** | 2026-03-14 | Zero virtual DOM conflict on SVG nodes; hook-driven state syncing. |\n| **ADR-004** | Single Source of Truth in `src/content/site.ts` | **Accepted** | 2026-03-15 | Eradication of scattered hardcoded copy; bilingual parity engine. |\n\n---\n\n## ADR-001: Core Technology Stack & Bundler Selection\n\n### Context\nThe original v1 application was an unstructured static HTML/JS site (`legacy/index.static.html`, `css/`, `js/`). It suffered from state desynchronization, fragile DOM queries, and lack of type safety when rendering complex interactive graphs.\n\n### Decision\n1. **React 19.1.0:** Adopted as the UI declarative framework.\n2. **TypeScript ~5.8.2 (`strict: true`):** Compile-time validation across all component props, content stores, and D3 node schemas.\n3. **Vite ^6.2.3:** Replaced legacy Webpack/Gulp setups for sub-second HMR and deterministic production bundling.\n4. **Native CSS Custom Variables (Zero Tailwind):** Total rejection of utility CSS classes in favor of structured BEM naming and custom variables in `tokens.css`.\n\n### Consequences\n- **Positive:** Strict type safety, clean bundle output in `dist/`, consistent design token inheritance.\n- **Negative / Constraints:** Requires manual asset mirroring via `scripts/sync-assets.mjs` before dev and build.\n\n---\n\n## ADR-002: Deterministic Testing via Vibium (W3C BiDi)\n\n### Context\nTraditional end-to-end tests relying on synthetic browser automation often suffer from timing flakes, especially when interacting with heavy D3 SVG force graphs and iframe embeds.\n\n### Decision\nImplement **Vibium** (`tests/e2e/test_landing_vibium.py`) as the primary test runner using the **W3C BiDi WebDriver** protocol through Python `pytest`. Maintain an isolated Playwright test (`test_landing_fallback.py`) strictly as an engine edge-case fallback.\n\n### Consequences\n- **Positive:** Direct bidirectional event stream with browser processes; 100% deterministic test execution.\n- **Negative / Constraints:** Requires a configured Python environment (`.venv`) and pytest runner.\n\n---\n\n## ADR-003: React–D3 Isolation Boundary\n\n### Context\nD3.js requires direct, imperative manipulation of SVG geometry, while React expects complete declarative control over the DOM. Allowing both to manipulate the same SVG nodes causes reconciliation crashes.\n\n### Decision\nReact manages only the outer container reference (`<svg ref={svgRef}>`) and reactive state (`selectedId`). D3 imperatively builds and manipulates simulation nodes inside `useEffect()`. When a user clicks a node, D3 calls a React state setter, which in turn renders the HTML detail drawer declaratively.\n\n---\n\n## ADR-004: Single Source of Truth (SSOT) Content Governance\n\n### Context\nSite copy was historically duplicated across several markdown and script files, leading to divergent pricing figures and dead copy files.\n\n### Decision\nConsolidate all user-facing content into `src/content/site.ts`. Formally declare `src/content/complexity.ts` and `src/content/playbook.ts` as dead legacy files and prohibit their modification.\n\n---\n\n## Cross-References\n\n- Complete system architecture: [System Architecture](architecture.md)\n- Governance and command matrix: [Governance & Agents](governance-and-agents.md)\n- Testing and quality gate details: [Testing & QA](testing-and-qa.md)\n",
+      "size": 4003,
+      "links": [
+        "index",
+        "architecture",
+        "governance-and-agents",
+        "testing-and-qa"
+      ],
+      "backlinks": [
+        "index"
+      ]
+    },
+    {
+      "id": "execution-horizon-aligned",
+      "title": "Aligned 90-Day Technical & Product Execution Horizon",
+      "type": "roadmap",
+      "description": "Authoritative, synthesized 90-day technical and commercial roadmap aligning code architecture, product codification, pricing as a system, and benchmark data moat.",
+      "tags": [
+        "roadmap",
+        "execution-horizon",
+        "productization",
+        "pricing-system",
+        "data-moat",
+        "engineering"
+      ],
+      "body": "\n# Aligned 90-Day Technical & Product Execution Horizon\n\n> **Document ID:** `ROADMAP-CANONICAL-2026`  \n> **Synthesis Basis:** `deepseek_markdown_20260918_75202e.md` + `ROADMAP-TECH-KB-001` + `ARCHITECTURE.md`  \n> **Status:** Authoritative Execution Plan / Confidential  \n> **Parent Hub:** [OpenWiki Master Hub](index.md)\n\n---\n\n## 1. Product Specification: The Complexity Diagnostic\n\nThe entry-level commercial offer is codifying into a standardized, named product:\n\n```\n┌─────────────────────────────────────────────────────────────────────────────┐\n│                       PRODUCT: COMPLEXITY DIAGNOSTIC                        │\n├───────────────────┬─────────────────────────────────────────────────────────┤\n│ Duration          │ 3 Weeks (Compressed from 3 months)                      │\n│ Price             │ Fixed Fee: $18,000–$28,500 USD (by enterprise scale)    │\n│ Client Input      │ Org data (headcount, reporting lines, IT/AI budget),    │\n│                   │ 3–5 executive interviews (60 min), existing process maps│\n│ Analytical Method │ Network mapping (decision flows, dependencies),         │\n│                   │ Soft Systems CEMSTWO analysis, Simplicity Matrix scoring│\n│ Value Guarantee   │ Full refund if diagnostic fails to identify at least    │\n│                   │ 3x in quantified complexity cost or capital at risk.    │\n└───────────────────┴─────────────────────────────────────────────────────────┘\n```\n\n### The 5 Standardized Deliverables\n1. **Complexity Map (SVG / Network Graph):** Visual topology of decision flows, bottleneck nodes, and single points of failure.\n2. **Value-at-Risk Scorecard:** Quantified annual EBITDA complexity tax expressed in the client's financial figures.\n3. **AI Readiness Assessment:** Strategic matrix showing where automation will create margin vs. where it will accelerate waste.\n4. **90-Day Simplification Roadmap:** Prioritized operational interventions with explicit owners and milestone gates.\n5. **Executive Readout Plenary:** 90-minute board/C-suite delivery session presenting findings and strategic choices.\n\n---\n\n## 2. The 3-Tier Productized Commercial Architecture\n\nThe hourly consulting rate card in `src/content/site.ts` and `CommercialTiers.tsx` is replaced by 3 productized tiers:\n\n```\n┌───────────────────────────┬───────────────────────────┬───────────────────────────┐\n│ TIER 1: ENTRY WEDGE       │ TIER 2: EXECUTION SPRINT  │ TIER 3: RECURRING MOAT    │\n│ Complexity Diagnostic     │ Simplification Sprint     │ Governance Retainer       │\n├───────────────────────────┼───────────────────────────┼───────────────────────────┤\n│ - Duration: 3 Weeks       │ - Duration: 4–6 Weeks     │ - Cadence: Quarterly      │\n│ - Price: $18k–$28.5k USD  │ - Price: $45k–$75k USD    │ - Price: $8k–$15k / month │\n│ - Scope: Full 5-document  │ - Scope: Structural node  │ - Scope: Continuous graph │\n│   diagnostic package      │   de-coupling, decision   │   monitoring, quarterly   │\n│ - Guarantee: 3x value     │   latency reduction       │   health scores, AI audit │\n└───────────────────────────┴───────────────────────────┴───────────────────────────┘\n```\n\n---\n\n## 3. The 90-Day Sequenced Execution Phases\n\n```\nTIMELINE: 90-DAY EXECUTION HORIZON\n┌─────────────────────────────────────────────────────────────────────────────┐\n│ FASE 0: Codificación del Producto y Plantillas (Días 1–7)                  │\n│ ├── 0.1 Especificación técnica de 1 página del Complexity Diagnostic       │\n│ ├── 0.2 Creación de 5 plantillas de entregables estandarizados              │\n│ ├── 0.3 Definición del esquema JSON de captura de datos de benchmark        │\n│ └── 0.4 Dry-run de validación sobre un engagement histórico pasado         │\n├─────────────────────────────────────────────────────────────────────────────┤\n│ FASE 1: Precio como Sistema y Refactor Frontend (Días 8–14)                 │\n│ ├── 1.1 Purga de tarifas horarias en site.ts y CommercialTiers.tsx         │\n│ ├── 1.2 Implementación de las 3 tarjetas de producto con insignia 3x       │\n│ ├── 1.3 Desarrollo del componente interactivo RoiCalculator.tsx             │\n│ └── 1.4 Gatillo algorítmico de upsell al Retainer dentro del diagnóstico   │\n├─────────────────────────────────────────────────────────────────────────────┤\n│ FASE 2: Prueba de Resultados y Mecánica de Conversión (Días 15–30)          │\n│ ├── 2.1 Ejecución de 2–3 diagnósticos pagados con seguimiento de datos      │\n│ ├── 2.2 Creación del registro estructurado de casos en CaseEvidence.tsx     │\n│ ├── 2.3 Publicación de 1 caso de estudio anonimizado con métricas           │\n│ ├── 2.4 Modal de intake y calificación de C-Suite (DiagnosticIntakeModal)   │\n│ └── 2.5 Expansión de suite de pruebas Vibium (W3C BiDi)                     │\n├─────────────────────────────────────────────────────────────────────────────┤\n│ FASE 3: Institucionalización y Workbench de Asociados (Días 31–60)          │\n│ ├── 3.1 Redacción del Manual de Entrega para analistas asociados            │\n│ ├── 3.2 Capacitación del primer asociado de entrega bajo supervisión        │\n│ ├── 3.3 Especificación del producto Simplicity Governance Retainer          │\n│ └── 3.4 Publicación del Manifiesto: \"The Case for Pre-AI Simplification\"   │\n├─────────────────────────────────────────────────────────────────────────────┤\n│ FASE 4: Compounding del Activo de Datos de Benchmark (Días 61–90)           │\n│ ├── 4.1 Análisis estadístico de los primeros 5–10 datasets de diagnóstico   │\n│ ├── 4.2 Primer Complexity Benchmark Report (Medianas por sector y escala)   │\n│ ├── 4.3 Capa comparativa en CemstwoGraph (\"Score Cliente vs Mediana\")       │\n│ └── 4.4 Exploración de variantes sectoriales (Servicios, Logística, PE)     │\n└─────────────────────────────────────────────────────────────────────────────┘\n```\n\n---\n\n## 4. Frontend Component Specifications & Code Contracts\n\n### 4.1 Refactored Schema in `src/content/site.ts`\n\n```typescript\nexport interface ProductizedOffering {\n  id: 'complexity-diagnostic' | 'simplification-sprint' | 'governance-retainer';\n  name: string;\n  tagline: string;\n  duration: string;\n  priceUsd: number;\n  formattedPrice: string;\n  deliverables: string[];\n  guaranteeBadge?: string;\n  ctaText: string;\n  recommended: boolean;\n}\n```\n\n### 4.2 Mathematical Logic for `RoiCalculator.tsx`\n\n```typescript\n// Inputs: Revenue (R), EBITDA Margin % (M), Planned AI Spend (B_AI)\nconst calculateComplexityExposure = (R: number, M: number, B_AI: number) => {\n  const ebitda = R * (M / 100);\n  const complexityTax = ebitda * 0.102;          // Warwick GSI 10.2% Baseline\n  const capitalAtRisk = B_AI * 0.61;            // MIT Sloan/BCG AI Mirage 61%\n  const totalExposure = complexityTax + capitalAtRisk;\n  const conservativeRecovery = complexityTax * 0.30;\n  const diagnosticFee = 28500;\n  const roiMultiple = conservativeRecovery / diagnosticFee;\n\n  return {\n    complexityTax,\n    capitalAtRisk,\n    totalExposure,\n    conservativeRecovery,\n    roiMultiple: Number(roiMultiple.toFixed(1))\n  };\n};\n```\n\n---\n\n## 5. The Proprietary Data Asset Specification\n\nThe enduring moat is the accumulation of cross-client network topology data:\n\n```typescript\n// Proposed src/types/benchmark.ts\nexport interface ComplexityBenchmarkRecord {\n  clientHash: string;\n  sector: string;\n  revenueBand: string;\n  headcount: number;\n  timestamp: string;\n  topologyMetrics: {\n    totalNodes: number;\n    density: number;\n    centralityMax: number;\n    criticalBottlenecks: number;\n    decisionLatencyDays: number;\n    siloIndex: number;\n  };\n  financialMetrics: {\n    calculatedTax: number;\n    aiBudgetAtRisk: number;\n  };\n  outcomeTracking?: {\n    interventionApplied: boolean;\n    measuredLatencyDeltaPercent: number;\n  };\n}\n```\n\n---\n\n## 6. Definition of Done for Roadmap Milestones\n\n1. **Clean Compilation:** `npm run build` exits code 0.\n2. **Strict Type Safety:** `npm run lint` passes with 0 diagnostics.\n3. **Automated BiDi Tests:** `npm test` (`npm run test:vibium`) passes 100% green.\n4. **Taste Standards:** Visual variance `4/10`, Motion intensity `5/10`, Visual density `8/10`.\n5. **No Code Drift:** `openwiki/` remains strictly local and excluded from git commits via `.gitignore`.\n\n---\n\n## 7. Cross-References\n\n- Complete strategic diagnosis: [Strategic Audit](strategic-audit.md)\n- Market benchmark shifts: [Market Evidence 2026](market-evidence-2026.md)\n- Detailed comparison between original and 2026 roadmap: [Product Horizon Comparison](product-horizon-comparison.md)\n- Testing architecture and regression gate: [Testing & QA](testing-and-qa.md)\n",
+      "size": 8529,
+      "links": [
+        "index",
+        "strategic-audit",
+        "market-evidence-2026",
+        "product-horizon-comparison",
+        "testing-and-qa"
+      ],
+      "backlinks": [
+        "content-and-i18n",
+        "governance-and-agents",
+        "index",
+        "market-evidence-2026",
+        "methodology-cemstwo",
+        "product-horizon-comparison",
+        "strategic-audit",
+        "testing-and-qa"
+      ]
+    },
+    {
+      "id": "frontend-design-system",
+      "title": "Frontend Design System & Editorial Tokens",
+      "type": "design-system",
+      "description": "Crema Editorial / Industrial Luxury design system, native CSS custom variables, typography hierarchy, taste dials, and anti-slop rules.",
+      "tags": [
+        "frontend",
+        "design-system",
+        "css",
+        "typography",
+        "tokens",
+        "editorial"
+      ],
+      "body": "\n# Frontend Design System & Editorial Tokens\n\n> **Aesthetic Archetype:** \"Crema Editorial / Industrial Luxury\"  \n> **Source Files:** `src/styles/tokens.css`, `src/styles/global.css`, `FRONTEND.md`  \n> **Parent Hub:** [OpenWiki Master Hub](index.md)\n\n---\n\n## 1. Design Language & Palette Standards\n\nThe visual language communicates high-ticket, sober executive consulting. It avoids generic tech agency tropes (dark neon glows, purple gradients, cookie-cutter cards) in favor of a warm, disciplined, academic luxury aesthetic.\n\n### Core Color Palette (`src/styles/tokens.css`)\n\n```css\n:root {\n  /* Surface & Base */\n  --bg: #f7f6f2;              /* Warm cream / Italian paper tone */\n  --bg-subtle: #f0eee6;       /* Slightly deeper cream for nested cards */\n  --ink: #121614;             /* Deep soot black for authoritative typography */\n  --ink-muted: #525a55;       /* Editorial graphite for secondary body copy */\n  --ink-faint: #8a948e;       /* Light stone for telemetry and metadata */\n\n  /* Accents & Brand Signals */\n  --accent-gold: #c89d5c;     /* Brushed gold accent for primary highlights */\n  --accent-olive: #3d4a3e;    /* Deep olive green for systems grounding */\n  --accent-crimson: #8b322c;  /* Warning signal / Value-at-Risk indicators */\n\n  /* Structural Rules & Borders */\n  --border-editorial: rgba(18, 22, 20, 0.12);\n  --border-focus: rgba(200, 157, 92, 0.6);\n}\n```\n\n> **STRICT BAN:** **Zero Tailwind CSS.** All styles must use BEM-structured CSS and custom properties defined in `tokens.css`.\n\n---\n\n## 2. Typography Hierarchy\n\nThe typographic stack balances classical serif authority with Swiss sans clarity and monospace telemetry:\n\n| Level | Font Family | CSS Variable | Usage in UI |\n|---|---|---|---|\n| **Display / Headlines** | `'Fraunces', serif` | `--font-display` | Hero headline (*\"Deje de automatizar el caos\"*), section titles, iceberg depth names. |\n| **Body / Narrative** | `'Sora', sans-serif` | `--font-body` | Explanatory text, diagnostic descriptions, playbook steps. |\n| **Secondary Body** | `'Plus Jakarta Sans', sans-serif` | `--font-body-alt` | Card descriptions, pricing details, executive bios. |\n| **Telemetry / Code** | `'IBM Plex Mono', monospace` | `--font-mono` | Depth indexes (`[01/08]`), video timestamps (`07:36`), financial metrics, node IDs. |\n\n---\n\n## 3. Quantitative Taste Dials (`SPEC-SKILL-TAX-001`)\n\nThe frontend visual output is calibrated against 3 quantitative dials specifically tuned for C-Suite advisory:\n\n```\nDESIGN VARIANCE:   [■■■■░░░░░░] 4/10  (Disciplined editorial consistency; zero decorative randomness)\nMOTION INTENSITY:  [■■■■■░░░░░] 5/10  (Functional, dignified kinematics; smooth opacity & subtle drift)\nVISUAL DENSITY:    [■■■■■■■■░░] 8/10  (High data-ink ratio; analytical density; Tufte compliant)\n```\n\n### The Anti-Slop Forbidden Inventory\nThe following elements are **strictly forbidden** in UI generation:\n1. ❌ Floating neon gradients or purple/cyan \"AI slop\" glows.\n2. ❌ Generic Lucide/FontAwesome icons (all iconography must be custom, precise inline SVGs).\n3. ❌ Meaningless bouncing, spinning, or continuous looping animations that distract from text.\n4. ❌ Low-contrast gray-on-white text that fails WCAG 2.1 AA legibility.\n5. ❌ Generic card grids with equal height that ignore the hierarchy of content.\n\n---\n\n## 4. Responsive Strategy & Breakpoints\n\nThe design uses a primary threshold at **768px** (`--breakpoint-md`):\n\n### Desktop (> 768px)\n- Fixed left-aligned vertical ruler (`IcebergProgress.tsx`) tracing user scroll through the 8 depth layers.\n- Full D3 interactive force-directed graph (`CemstwoGraph.tsx`) with draggable nodes and click-to-inspect drawers.\n- Interactive Kumu embeds in full responsive iframes.\n\n### Mobile (<= 768px)\n- Fixed top progress bar (`IcebergProgressMobile.tsx`).\n- Heavy Kumu iframes are unmounted to conserve device memory and replaced with static `MobileKumuFallback` cards.\n- Horizontal scrollable or accordion-style layouts for complex matrices.\n\n---\n\n## 5. Cross-References\n\n- Component tree and DOM architecture: [System Architecture](architecture.md)\n- Content strings and localized copy: [Content & i18n](content-and-i18n.md)\n- Multi-agent skills and visual dials: [Skills Taxonomy](skills-taxonomy.md)\n",
+      "size": 4238,
+      "links": [
+        "index",
+        "architecture",
+        "content-and-i18n",
+        "skills-taxonomy"
+      ],
+      "backlinks": [
+        "architecture",
+        "content-and-i18n",
+        "index",
+        "skills-taxonomy"
+      ]
+    },
+    {
+      "id": "governance-and-agents",
+      "title": "Autonomous Agent Governance & Definition of Done",
+      "type": "governance",
+      "description": "Governance manual for autonomous agents, modification matrix, canonical commands, and Definition of Done.",
+      "tags": [
+        "governance",
+        "agents",
+        "rules",
+        "definition-of-done",
+        "commands"
+      ],
+      "body": "\n# Autonomous Agent Governance & Definition of Done\n\n> **Governance Standard:** `AGENTS.md` v2.0.0  \n> **Scope:** Mandatory protocol for all human and autonomous contributors.  \n> **Parent Hub:** [OpenWiki Master Hub](index.md)\n\n---\n\n## 1. Governance Principles & Epistemic Boundaries\n\nEvery agent operating within `Thinking-as-a-Service` must adhere to strict behavioral rules. **Zero implicit knowledge is assumed**: any behavior not documented in this wiki or in the codebase is non-canonical.\n\n### Directory Ownership Matrix\n\n```\nc:\\Dev\\Kumu-Service\\\n├── src/                          # [READ/WRITE] Core application source code\n│   ├── components/layout/        # Layout elements (IcebergProgress, FloatingCta)\n│   ├── components/sections/      # 8 Iceberg depth layers\n│   ├── components/ui/            # UI components (CemstwoGraph, KumuEmbed, etc.)\n│   ├── content/site.ts           # [READ/WRITE] Sole content store\n│   ├── hooks/                    # Custom React hooks (useI18n, useIcebergDepth)\n│   └── styles/                   # Global tokens and CSS\n├── tests/                        # [READ/WRITE] Vibium & Playwright test suites\n├── openwiki/                     # [READ/WRITE] Canonical OpenWiki knowledge base\n├── docs/                         # [READ/WRITE] Architecture ADRs and taxonomy\n├── dist/                         # [READ-ONLY] Bundler build output. NEVER EDIT.\n├── public/Assets/                # [READ-ONLY] Mirrored assets. Edit in root Assets/.\n├── legacy/, css/, js/            # [READ-ONLY] Dead v1 legacy artifacts. DO NOT IMPORT.\n└── .github/                      # [RESTRICTED] CI/CD workflows. Requires sign-off.\n```\n\n---\n\n## 2. Canonical Command Matrix\n\nAll automation, testing, and compilation tasks must use these canonical scripts:\n\n| Canonical Command | Execution Target | Purpose / Expected Output |\n|---|---|---|\n| `npm run sync-assets` | `node scripts/sync-assets.mjs` | Mirrors media from `Assets/` to `public/Assets/`. Runs automatically before `dev` and `build`. |\n| `npm run dev` | `npm run sync-assets && vite` | Launches local dev server at `http://localhost:5173/Thinking-as-a-Service/`. |\n| `npm run build` | `npm run sync-assets && tsc -p tsconfig.app.json --noEmit && vite build` | Full production build: syncs assets, checks types, bundles to `dist/`. **Must exit with code 0.** |\n| `npm run lint` | `tsc --noEmit` | Strict typecheck across all project files. **Must exit with 0 errors.** |\n| `npm run preview` | `vite preview` | Serves compiled `dist/` on `http://localhost:4173/Thinking-as-a-Service/`. |\n| `npm test` | `npm run test:vibium` | Executes primary deterministic E2E test suite via Vibium (W3C BiDi). |\n| `npm run test:vibium` | `.venv\\Scripts\\pytest.exe tests/e2e/test_landing_vibium.py` | Primary UI and behavioral regression tests using Vibium. |\n| `npm run test:playwright` | `.venv\\Scripts\\pytest.exe tests/e2e/test_landing_fallback.py` | Isolated Playwright fallback for engine edge cases. |\n| `npm run test:gate` | `npm run lint && npm run build && npm test` | **Mandatory 3-tier regression gate.** All three stages must pass sequentially with code 0 before code merge. |\n\n---\n\n## 3. The 5 Cardinal Invariants (Eradication of Implicit Knowledge)\n\n1. **Sub-Path Awareness:** Base URL is `/Thinking-as-a-Service/`. Never write `<a href=\"/...\">` or `<img src=\"/...\">`. Always prepend `import.meta.env.BASE_URL`.\n2. **Floating CTA Mount:** `#floating-cta` must always be mounted in `App.tsx` and dynamically gains `.visible` when scrolled past 45% viewport height.\n3. **React-D3 Separation:** React manages refs and state; D3 imperatively builds geometry inside `useEffect`. No virtual DOM reconciliation on D3 SVG nodes.\n4. **Responsive Strategy (768px Breakpoint):**\n   - Screen `<= 768px`: Desktop `IcebergProgress` ruler is hidden; mobile progress bar activates.\n   - Heavy Kumu iframes are unmounted and replaced with `MobileKumuFallback` cards to prevent memory crash on mobile.\n5. **Color Mode Standard:** The application is standardized on the \"Crema Editorial\" day palette (`--bg: #f7f6f2`, `--ink: #121614`).\n\n---\n\n## 4. Definition of Done (DoD)\n\nA task or pull request is marked as complete **only** when all of the following criteria are satisfied:\n\n1. **Compilation Check:** `npm run build` exits with code 0, producing a clean `dist/` bundle without errors.\n2. **Strict Type Safety:** `npm run lint` passes with 0 diagnostics under TypeScript strict mode.\n3. **Behavioral Integrity:**\n   - Hero section renders headline: *\"Deje de automatizar el caos. Automatice el margen.\"*\n   - Floating CTA renders in DOM and gains `.visible` on scroll >= 45% viewport height.\n   - Video player in `#iceberg-evidence` displays duration `07:36`.\n   - CEMSTWO graph renders 7 interactive nodes; clicking or hovering updates the detail card.\n   - Pricing calculator toggles between regional tiers with correct pricing.\n   - Kumu section displays iframes on desktop (>768px) and fallback cards on mobile (<=768px).\n4. **Regression Gate:** `npm run test:gate` passes sequentially.\n5. **Zero Pollution:** No untracked files in `dist/`, `.agents/`, or legacy directories.\n\n---\n\n## 5. Cross-References\n\n- Architecture and runtime flow: [System Architecture](architecture.md)\n- Testing commands and test runner configuration: [Testing & QA](testing-and-qa.md)\n- Multi-agent skills and contracts: [Skills Taxonomy](skills-taxonomy.md)\n- Product and execution roadmap: [Execution Horizon](execution-horizon-aligned.md)\n",
+      "size": 5484,
+      "links": [
+        "index",
+        "architecture",
+        "testing-and-qa",
+        "skills-taxonomy",
+        "execution-horizon-aligned"
+      ],
+      "backlinks": [
+        "architecture",
+        "decision-records",
+        "index",
+        "skills-taxonomy",
+        "testing-and-qa"
+      ]
+    },
+    {
+      "id": "index",
+      "title": "Thinking-as-a-Service OpenWiki Knowledge Hub",
+      "type": "index",
+      "description": "Authoritative internal knowledge base for autonomous agents and human software engineers.",
+      "tags": [
+        "hub",
+        "overview",
+        "sitemap",
+        "architecture",
+        "governance"
+      ],
+      "body": "\n# Thinking-as-a-Service — OpenWiki Hub\n\n> **Security Classification:** Confidential / Internal Engineering Knowledge Base  \n> **Repository Target:** `Thinking-as-a-Service` (`c:\\Dev\\Kumu-Service`)  \n> **Source of Truth Rule:** The executable codebase (`src/`, `tests/`, `package.json`) is the definitive truth. This wiki codifies the architecture, governance, and strategy driving it.\n\nWelcome to the internal OpenWiki repository documentation hub. This knowledge base consolidates engineering architecture, multi-agent governance, design system invariants, systems thinking methodology, strategic audits, market benchmarks, and the product execution roadmap into an interconnected graph.\n\n---\n\n## Knowledge Map & Core Navigation\n\n```\n                       ┌────────────────────────────────┐\n                       │       OPENWIKI MASTER HUB       │\n                       │          (index.md)            │\n                       └───────────────┬────────────────┘\n                                       │\n        ┌──────────────────────────────┼──────────────────────────────┐\n        ▼                              ▼                              ▼\n┌──────────────────┐          ┌──────────────────┐          ┌──────────────────┐\n│ TECHNICAL CORE   │          │ PRODUCT & MARKET │          │ METHODOLOGY & AI │\n├──────────────────┤          ├──────────────────┤          ├──────────────────┤\n│ architecture.md  │          │ strategic-audit  │          │ methodology-cem  │\n│ governance-and-a │          │ market-evidence  │          │ skills-taxonomy  │\n│ frontend-design  │          │ product-horizon- │          │ decision-records │\n│ content-and-i18n │          │ execution-horizo │          │ testing-and-qa   │\n└──────────────────┘          └──────────────────┘          └──────────────────┘\n```\n\n---\n\n## 1. Technical Core & Codebase Architecture\n\nEssential systems engineering documentation mapping directly to source code:\n\n- [**System Architecture & Runtime Lifecycle**](architecture.md)  \n  *Component hierarchy, 8 Iceberg depth layers, React 19 / Vite bundler, React-D3 boundary isolation, state synchronization via custom hooks.*\n- [**Autonomous Agent Governance & Definition of Done**](governance-and-agents.md)  \n  *Mandatory governance manual (`AGENTS.md`), modification boundaries, 3-tier regression gate, baseline matrix, and implicit knowledge eradication.*\n- [**Frontend Design System & Editorial Tokens**](frontend-design-system.md)  \n  *The \"Crema Editorial / Industrial Luxury\" warm palette, 100% native CSS custom variables, strict typography scale (`Fraunces` / `Sora` / `IBM Plex Mono`), motion kinematics, and anti-slop rules.*\n- [**Content Architecture & Bilingual Engine (SSOT)**](content-and-i18n.md)  \n  *Single Source of Truth in `src/content/site.ts`, active vs dead files notice (`complexity.ts` / `playbook.ts`), `useI18n` localization hook, and layer schemas.*\n- [**Deterministic Testing Architecture & Quality Gates**](testing-and-qa.md)  \n  *Primary Vibium W3C BiDi automation suite, isolated Playwright fallback, behavioral assertions, and the mandatory 3-stage pre-commit gate.*\n\n---\n\n## 2. Commercial Strategy & 2026 Product Horizon\n\nStrategic audits, market evidence, and productization specifications:\n\n- [**Strategic Commercial Audit & Positioning Diagnosis**](strategic-audit.md)  \n  *Executive diagnosis (*\"Deje de automatizar el caos. Automatice el margen\"*), reconstructed business model, Gartner-style positioning quadrant, comprehensive SWOT, value-capture continuum, and defensibility audit.*\n- [**2026 Enterprise AI Consulting Market Evidence**](market-evidence-2026.md)  \n  *Market shifts: West Monroe, Slalom, BCG variable fee models, Anthropic/Blackstone $1.5B JV, OpenAI $4B Deployment Co, and the imperative for paid 3-week diagnostic sprints.*\n- [**Product Horizon Comparison & Strategic Critique**](product-horizon-comparison.md)  \n  *Iterative comparative analysis between the initial roadmap and the 2026 product codification thesis: why labeling failed and how product specification succeeds.*\n- [**Aligned 90-Day Technical & Product Execution Horizon**](execution-horizon-aligned.md)  \n  *The authoritative, synthesized execution plan: 5 standardized deliverables, fixed pricing architecture ($18k–$28k USD), cross-client complexity data moat, interactive ROI engine, and associate workbench.*\n\n---\n\n## 3. Systems Thinking Methodology & Agent Foundations\n\nAcademic foundations, systemic frameworks, and agent orchestration:\n\n- [**Methodology: Soft Systems, CEMSTWO & Network Science**](methodology-cemstwo.md)  \n  *Checkland's Soft Systems Methodology, CATWOE vs CEMSTWO 7 dimensions, organizational graph topology, Kumu embeddings, and the 10.2% EBITDA complexity tax.*\n- [**Multi-Agent Skills Architecture & Taste Taxonomy**](skills-taxonomy.md)  \n  *Zero-overlap 8-domain taxonomy (`SPEC-SKILL-TAX-001`), Taste Skill dials (`DESIGN_VARIANCE: 4/10`, `MOTION_INTENSITY: 5/10`, `VISUAL_DENSITY: 8/10`), and forbidden inventory.*\n- [**Architectural Decision Records (ADRs)**](decision-records.md)  \n  *Canonical decision logs: React 19 adoption, Vite bundler selection, native CSS token architecture, and the Vibium BiDi testing protocol.*\n\n---\n\n## Exploration & Graph Visualization\n\nTo explore this knowledge base as an interactive force-directed node graph:\n\n```bash\n# Start local OpenWiki loopback server\nopenwiki visualize openwiki --port 4321\n\n# Or export static standalone bundle\nopenwiki visualize openwiki --export openwiki/.visualizer\n```\n",
+      "size": 5513,
+      "links": [
+        "architecture",
+        "governance-and-agents",
+        "frontend-design-system",
+        "content-and-i18n",
+        "testing-and-qa",
+        "strategic-audit",
+        "market-evidence-2026",
+        "product-horizon-comparison",
+        "execution-horizon-aligned",
+        "methodology-cemstwo",
+        "skills-taxonomy",
+        "decision-records"
+      ],
+      "backlinks": [
+        "architecture",
+        "content-and-i18n",
+        "decision-records",
+        "execution-horizon-aligned",
+        "frontend-design-system",
+        "governance-and-agents",
+        "market-evidence-2026",
+        "methodology-cemstwo",
+        "product-horizon-comparison",
+        "skills-taxonomy",
+        "strategic-audit",
+        "testing-and-qa"
+      ]
+    },
+    {
+      "id": "market-evidence-2026",
+      "title": "2026 Enterprise AI Consulting Market Evidence",
+      "type": "market-analysis",
+      "description": "Empirical market data on paid diagnostic sprints, enterprise AI spend shifts, foundation model JVs, and the collapse of discovery calls.",
+      "tags": [
+        "market-analysis",
+        "2026-data",
+        "consulting",
+        "diagnostic-product",
+        "anthropic",
+        "openai",
+        "bcg"
+      ],
+      "body": "\n# 2026 Enterprise AI Consulting Market Evidence\n\n> **Source Analysis:** `docs/internal/deepseek_markdown_20260918_75202e.md`  \n> **Market Horizon:** 2026 Current State  \n> **Parent Hub:** [OpenWiki Master Hub](index.md)\n\n---\n\n## 1. The Critical Paradigm Shift: The Diagnostic is the Product\n\nThe single most consequential structural shift in management and AI consulting between 2024 and 2026 is that:\n> **The paid diagnostic sprint has become the standard entry engagement for AI advisory. Firms offering free discovery calls are forfeiting the first-mover commercial advantage.**\n\nThe diagnostic is no longer a sales funnel loss-leader; **it is the core billable wedge** that qualifies the client, establishes intellectual authority, and captures proprietary benchmark data.\n\n---\n\n## 2. Empirical Market Benchmark Data (2026)\n\n| Empirical Evidence | Verified Industry Source | Strategic Implication |\n|---|---|---|\n| West Monroe launched its *Agentic Transformation Service Offering* with a **paid discovery workshop** as the mandatory entry gate. | Upshift Analysis (Sep 2026) | Entry-level discovery is monetized and productized. |\n| Slalom's *Salesforce AI Accelerator* and *Zero Legacy* programs operate as **fixed-result, client-paid sprints** before any build engagement. | Upshift Market Audit | The build phase is sold only after a paid diagnostic blueprint. |\n| **88% of enterprise buyers** in Q1 2026 paid consultants for AI advisory, up from 81% in 2025. | Source Global Research via Upshift | Enterprise willingness to pay for advisory has matured. |\n| BCG CEO statement: **75% of BCG's largest AI engagements** now operate under variable, value-anchored fee agreements. | Wall Street Journal via Upshift | Hourly rate cards are being abandoned by Tier-1 incumbents. |\n| **27% of all consulting projects** now integrate generative AI; 40% of firms sell AI advisory. | SPI Research 2026 (509 firms) | Generic AI advisory is becoming rapidly commoditized. |\n| Recurring IP-based revenue is projected to **exceed 25% of consulting billing by 2028**. | Everest Group Enterprise Report | Consultancies without productized IP or recurring retainers face multiple compression. |\n| Globant bills by **outcomes and token capacity** via monthly \"AI Pods\" ($20,000/mo for 100M tokens) rather than billable hours. | Globant 2026 Corporate Strategy | Technical capacity is billed as synthetic utility. |\n| Cognizant deploys **tokenized rate cards** spanning human-only to agentic delivery. | Cognizant Q2 2026 Earnings Call | Labor hours are being unbundled from knowledge delivery. |\n\n---\n\n## 3. The Structural Threat: Frontier Model Labs Entering Services\n\nThe traditional consulting moat is under direct siege from the model creators:\n\n1. **Anthropic & Blackstone JV ($1.5 Billion):**\n   - Launched May 2026 targeting mid-market enterprises.\n   - Embeds forward-deployed engineers and custom Claude models directly into corporate operations, coupling model infrastructure with organizational transformation.\n2. **OpenAI Deployment Company ($4.0+ Billion Vehicle):**\n   - Acquired Tomoro (~150 forward-deployed engineers).\n   - Backed by Bain Capital, Bain & Company, Capgemini, and McKinsey.\n   - Selling high-touch transformation consulting backed by sovereign model access.\n3. **Sequoia Capital Analysis (Julien Bek):**\n   - Identifies enterprise management consulting as a **$300B–$400B market opportunity**, where AI automates analytical grunt work while human experts retain the scarce **judgment layer**.\n\n---\n\n## 4. Strategic Implications for Thinking-as-a-Service\n\n1. **The Window is Compressing:** Independent consultancies have an estimated 12–18 month window to institutionalize their methodologies and accumulate proprietary benchmark data before foundation model providers bundle organizational strategy into platform agreements.\n2. **The Judgment Layer is the Moat:** The firm cannot compete with Anthropic or OpenAI on compute, tokens, or raw engineering throughput. Its defensible ground is **organizational simplicity and pre-AI governance**—determining what *not* to automate.\n3. **Productization is Mandatory:** The diagnostic must have a fixed name, fixed duration (3 weeks), fixed price ($18k–$28k USD), and fixed 5-document deliverable package.\n\n---\n\n## 5. Cross-References\n\n- Complete commercial audit: [Strategic Audit](strategic-audit.md)\n- Comparative analysis of original vs 2026 roadmap: [Product Horizon Comparison](product-horizon-comparison.md)\n- Aligned 90-day technical roadmap: [Execution Horizon](execution-horizon-aligned.md)\n",
+      "size": 4567,
+      "links": [
+        "index",
+        "strategic-audit",
+        "product-horizon-comparison",
+        "execution-horizon-aligned"
+      ],
+      "backlinks": [
+        "execution-horizon-aligned",
+        "index",
+        "product-horizon-comparison",
+        "strategic-audit"
+      ]
+    },
+    {
+      "id": "methodology-cemstwo",
+      "title": "Methodology: Soft Systems, CEMSTWO & Network Science",
+      "type": "concept",
+      "description": "Epistemic foundations of the consultancy: Checkland SSM, CATWOE vs CEMSTWO 7 dimensions, organizational network topology, and the 10.2% EBITDA tax.",
+      "tags": [
+        "methodology",
+        "systems-thinking",
+        "cemstwo",
+        "catwoe",
+        "network-science",
+        "ssm"
+      ],
+      "body": "\n# Methodology: Soft Systems, CEMSTWO & Network Science\n\n> **Academic Pedigree:** Peter Checkland (Soft Systems Methodology), Network Science, Complexity Theory  \n> **Source Documents:** `CEMSTWO.md`, `kumu.md`, `src/content/site.ts`  \n> **Parent Hub:** [OpenWiki Master Hub](index.md)\n\n---\n\n## 1. The Core Insight: \"Don't Automate Chaos. Automate Margin.\"\n\nModern enterprises facing AI-adoption panic make a fatal category error: **they attempt to automate broken, bloated, or contradictory human processes.**\n\nWhen an organization injects generative AI models or autonomous agents into unmapped organizational entropy:\n1. **Decision latency increases** rather than decreases (agents generate more noise and uncoordinated actions).\n2. **Failure points multiply** (unseen single points of failure become automated choke points).\n3. **Margin evaporates** (the enterprise incurs compute/token costs on top of existing structural waste).\n\nThe methodology of `Thinking-as-a-Service` is an **upstream intervention**: diagnose, untangle, and govern the human and operational system *before* committing software or AI capital.\n\n---\n\n## 2. Checkland's SSM, CATWOE and the Evolution to CEMSTWO\n\nThe framework originates from Peter Checkland's **Soft Systems Methodology (SSM)**, traditionally known by the mnemonic **CATWOE**:\n- **C**ustomers (Beneficiaries or victims)\n- **A**ctors (Those who carry out the activities)\n- **T**ransformation (The core process converting inputs to outputs)\n- **W**eltanschauung (The worldview making the transformation meaningful)\n- **O**wners (Those with power to modify or terminate the system)\n- **E**nvironment (External constraints and boundaries)\n\n### The CEMSTWO Extension\nIn the `Thinking-as-a-Service` architecture, CATWOE is expanded into **CEMSTWO**, tailored specifically for enterprise digital transformation and AI governance:\n\n```\n        ┌────────────────────────────────────────────────────────┐\n        │                  THE CEMSTWO FRAMEWORK                 │\n        └───────────────────────────┬────────────────────────────┘\n                                    │\n    ┌──────────────┬────────────────┼────────────────┬──────────────┐\n    ▼              ▼                ▼                ▼              ▼\n[C] Clientes   [E] Entorno      [M] Metas        [S] Estructura  [T] Transformación\n(Beneficiarios (Fricciones      (EBITDA, Margen, (Nodos, Red,   (Procesos reales\n y Víctimas)    Externas)        Latencia)        Poder real)    vs declarados)\n                                    │\n                     ┌──────────────┴──────────────┐\n                     ▼                             ▼\n              [W] Weltanschauung            [O] Owners\n              (Cosmovisión, Cultura)        (Poder de veto / decisión)\n```\n\n| Dimension | Systematic Question | Diagnostic Evidence Uncovered |\n|---|---|---|\n| **C - Clientes** | ¿Quién se beneficia o sufre las decisiones del sistema? | Desalineación entre quién sufre la latencia y quién toma la decisión. |\n| **E - Entorno** | ¿Qué restricciones contextuales operan sobre el sistema? | Regulaciones, silos de mercado, presiones competitivas no mapeadas. |\n| **M - Metas / Margen** | ¿Qué métrica económica gobierna la dinámica real? | La brecha entre el EBITDA presupuestado y la fuga real por complejidad. |\n| **S - Estructura** | ¿Cómo fluye realmente la información y la autoridad? | La topología informal de la red (nodos sobrecargados, puentes frágiles). |\n| **T - Transformación** | ¿Cuál es el proceso que convierte inputs en outputs? | Los pasos redundantes que añaden fricción sin generar valor. |\n| **W - Weltanschauung** | ¿Qué cosmovisión o creencia no examinada justifica el caos? | Asunciones implícitas de liderazgo que perpetúan la ineficiencia. |\n| **O - Owners** | ¿Quién posee el poder real de transformar o detener el sistema? | Identificación de los verdaderos centros de poder y veto. |\n\n---\n\n## 3. Network Science & Topological Mapping\n\nThe firm treats organizations as **complex information networks**, not static hierarchical trees:\n- **Degree Centrality:** Identifies single points of failure (individuals or departments handling disproportionate decision volume).\n- **Betweenness Centrality:** Highlights critical bridge nodes whose bottleneck delays whole departments.\n- **Modularity & Silo Index:** Measures how isolated teams communicate, predicting where cross-functional AI initiatives will stall.\n\n### Interactive Embeds & Fallbacks (`KumuEmbed.tsx` & `CemstwoGraph.tsx`)\n- In the web application, topological networks are visualized using D3 force simulations (`CemstwoGraph.tsx`) and high-density Kumu network maps (`KumuEmbed.tsx`).\n- Mobile devices unmount heavy WebGL/iframe graphs and display high-density analytical summary cards (`MobileKumuFallback.tsx`).\n\n---\n\n## 4. The 10.2% EBITDA Complexity Tax\n\nThe financial thesis is anchored on rigorous academic and management research (Warwick GSI, McKinsey, MIT Sloan, BCG):\n- **10.2% EBITDA Loss:** Organizations lose on average 10.2% of their operating margin to structural and decision complexity.\n- **The AI Mirage:** While 88% of mid-market enterprises have initiated AI pilots, only 39% report positive EBIT impact—because the technology is injected into unmapped operational chaos.\n\n---\n\n## 5. Cross-References\n\n- Interactive graph implementation: [System Architecture](architecture.md)\n- Commercial audit and defensibility analysis: [Strategic Audit](strategic-audit.md)\n- Interactive ROI calculator specification: [Execution Horizon](execution-horizon-aligned.md)\n",
+      "size": 5554,
+      "links": [
+        "index",
+        "architecture",
+        "strategic-audit",
+        "execution-horizon-aligned"
+      ],
+      "backlinks": [
+        "index",
+        "strategic-audit"
+      ]
+    },
+    {
+      "id": "product-horizon-comparison",
+      "title": "Product Horizon Comparison & Strategic Critique",
+      "type": "comparison",
+      "description": "Iterative comparative evaluation between the original roadmap and the DeepSeek 2026 product codification thesis.",
+      "tags": [
+        "product-horizon",
+        "comparison",
+        "critique",
+        "roadmap-alignment",
+        "product-codification"
+      ],
+      "body": "\n# Product Horizon Comparison & Strategic Critique\n\n> **Source Analysis:** `docs/internal/deepseek_markdown_20260918_75202e.md` vs `docs/internal/technical-improvement-roadmap.md`  \n> **Evaluation Horizon:** 2026 Product Strategy & Engineering Alignment  \n> **Parent Hub:** [OpenWiki Master Hub](index.md)\n\n---\n\n## 1. Executive Summary of the Strategic Divergence\n\nThe original roadmap (`KB-STRAT-AUDIT-001` / `ROADMAP-TECH-KB-001`) correctly diagnosed the commercial tension between the anti-hours narrative and hourly rate cards. However, **it treated productization as an exercise in semantic labeling rather than rigorous product design.**\n\nThe 2026 market update (`deepseek_markdown_20260918_75202e.md`) fundamentally corrects this sequence:\n> **The original roadmap assumed the firm could productize *around* the diagnostic while still selling it as a consulting engagement. The 2026 evidence proves the opposite: The diagnostic must become the product before the retainer can become the system.**\n\n---\n\n## 2. Granular Dimension-by-Dimension Comparison\n\n| Strategic Dimension | Initial Roadmap Position | 2026 DeepSeek Critique & Correction | Aligned Canonical Consensus |\n|---|---|---|---|\n| **Diagnostic Duration** | **3 Months** (\"Fase de Exploración\") | **3 Weeks** (Market standard for discovery sprints) | **3 Weeks.** A 3-month diagnostic creates excessive buying friction and allows competitors to enter. Sprints must be compressed. |\n| **Pricing Architecture** | $28,500 based on internal rate card ($300/hr principal, $229/hr delivery team) | Fixed-fee **$18,000–$28,000 USD**; zero hourly rates; value-based guarantee | **Fixed-fee $18,000–$28,500 USD.** Hourly rates completely purged from client-facing code contracts. |\n| **Deliverable Format** | Vague consulting report & complexity map | **5 Fixed-Format Documents:** Complexity Map, Value-at-Risk Score, AI Readiness Matrix, 90-Day Roadmap, Executive Readout | **Standardized 5-Document Package.** Predictable deliverables that can be delivered by trained associates. |\n| **Productization Sequence** | **Phase 1 & Phase 2:** Name the product (P1#5) and codify delivery later (P2#9) | **Phase 0 (Days 1–7):** Codification must occur first; you cannot price or sell what is not specified | **Codify in Phase 0.** Write product spec and deliverable templates prior to public UI launch. |\n| **Moat Definition** | Academic pedigree (PhD, 20+ years, 50+ clients) + CEMSTWO framework | **Cross-Client Benchmark Data Asset:** Network topologies, bottleneck frequencies, decision latencies by sector | **Proprietary Benchmark Data Engine.** The method can be reverse-engineered; cross-client distributions cannot. |\n| **Proof Mechanism** | Anecdotal qualitative case studies (P0#1) | **Structured Case Records:** Identical reporting schema across past engagements + early outcome metrics | **Structured Case Registry.** Proves repeatability across different organizational scales. |\n| **Risk Reversal** | None visible | **Value Guarantee Clause:** Full refund if diagnostic fails to identify at least 3x in cost of complexity | **Adopt Value Guarantee.** Signals absolute conviction and lowers C-suite purchase friction. |\n| **Retainer Mechanics** | Conceptual ongoing advisory (P1#6) | **Automatic Retainer Trigger:** Diagnostic findings directly define the ongoing monitoring baseline | **Algorithmic Retainer Path.** The diagnostic creates the quantified gap that the retainer monitors. |\n\n---\n\n## 3. Deep Dive: Why the Initial Roadmap Fell Short\n\n### Flaw 1: Naming vs. Designing\nThe original roadmap prescribed: *\"Create a named product: Simplicity Diagnostic or Complexity Audit.\"*  \n- **The Failure:** Naming a service does not make it a product. A product requires fixed scope, fixed inputs, deterministic transformation, fixed outputs, and a fixed price.\n\n### Flaw 2: Retaining the Hourly Cost Baseline\nThe original roadmap recommended: *\"Present diagnostic as a fixed-scope product with hourly rates as an internal cost basis.\"*  \n- **The Failure:** As BCG's CEO confirmed, the top enterprise firms are moving to variable and outcome-based pricing. Exposing or anchoring on hours invites procurement to negotiate hours rather than value.\n\n### Flaw 3: Inverted Sequencing (Scale vs. Product)\nThe original roadmap placed *\"Codify the diagnostic\"* in Phase 2 (P2#9, Weeks 2–6) as a scaling activity.  \n- **The Failure:** Codification is not an optimization for scaling later; **codification IS the creation of the product.** If it is not codified, the firm is still selling bespoke hours.\n\n---\n\n## 4. The Unified Alignment Consensus\n\nBy synthesizing both analyses, we arrive at the **Authoritative 90-Day Execution Horizon**:\n\n```\nPHASE 0 (Days 1–7):   PRODUCT CODIFICATION & SPECIFICATION\n                      └── 1-page spec, 5 deliverable templates, benchmark schema, dry run.\n\nPHASE 1 (Days 8–14):  PRICING AS A SYSTEM & FRONTEND ALIGNMENT\n                      └── Kill hourly rates, 3 fixed tiers, interactive ROI calculator, guarantee.\n\nPHASE 2 (Days 15–30): PROOF WITH RESULTS & INTAKE CONVERSION\n                      └── Structured case records, 1 public case study, C-Suite intake modal.\n\nPHASE 3 (Days 31–60): INSTITUTIONALIZATION & ASSOCIATE WORKBENCH\n                      └── Delivery manual, train associate, retainer productization, category manifesto.\n\nPHASE 4 (Days 61–90): COMPOUNDING THE BENCHMARK DATA MOAT\n                      └── First Complexity Benchmark Report, \"Client vs Median\" graph overlays.\n```\n\n---\n\n## 5. Cross-References\n\n- 2026 market evidence details: [Market Evidence 2026](market-evidence-2026.md)\n- Complete commercial audit: [Strategic Audit](strategic-audit.md)\n- Canonical technical implementation plan: [Execution Horizon](execution-horizon-aligned.md)\n",
+      "size": 5771,
+      "links": [
+        "index",
+        "market-evidence-2026",
+        "strategic-audit",
+        "execution-horizon-aligned"
+      ],
+      "backlinks": [
+        "execution-horizon-aligned",
+        "index",
+        "market-evidence-2026",
+        "strategic-audit"
+      ]
+    },
+    {
+      "id": "skills-taxonomy",
+      "title": "Multi-Agent Skills Architecture & Taste Taxonomy",
+      "type": "architecture",
+      "description": "Authoritative multi-agent skills architecture, 8 orthogonal domains, Taste Skill quantitative dials, and anti-slop standards.",
+      "tags": [
+        "skills",
+        "taxonomy",
+        "agents",
+        "multi-agent",
+        "taste-skill",
+        "architecture"
+      ],
+      "body": "\n# Multi-Agent Skills Architecture & Taste Taxonomy\n\n> **Document Standard:** `SPEC-SKILL-TAX-001` v1.0.0  \n> **Source Document:** `docs/skills-taxonomy.md`  \n> **Parent Hub:** [OpenWiki Master Hub](index.md)\n\n---\n\n## 1. Vision: Eliminating Skill Collisions & Generic \"AI Slop\"\n\nIn contemporary agentic software engineering, autonomous agents frequently suffer from:\n1. **Skill Collision:** Overlapping responsibilities where a \"styling agent\" mutates build scripts, or a \"testing agent\" rewrites source text.\n2. **Hallucinated State:** Agents assuming tools or directories exist without checking the codebase.\n3. **Generic Visual Clichés (\"AI Slop\"):** Defaulting to generic neon gradients, purple cards, and meaningless particle loops.\n\nTo permanently prevent these failure modes, this architecture establishes:\n- **Mathematical Orthogonality:** 8 discrete domains with strict inputs, outputs, boundaries, and veto criteria.\n- **Two-Tier Separation:** Common/Reusable skills vs Project-Specific assets.\n- **Deep Taste Skill Calibration:** 3 quantitative design dials tailored for high-ticket executive consulting.\n\n---\n\n## 2. The 8-Domain Orthogonal Taxonomy\n\n```\n┌─────────────────────────────────────────────────────────────────────────────┐\n│                       THE 8 ORTHOGONAL DOMAINS                              │\n├──────────────────────────┬──────────────────────────┬───────────────────────┤\n│ 1. VISUAL DESIGN SYSTEM  │ 2. UX & INTERACTION      │ 3. WEB STANDARDS      │\n│ - Design Tokens (CSS)    │ - State Machines         │ - Semantic DOM        │\n│ - Typography Scales      │ - Scroll Trigger Logic   │ - Asset Pipelines     │\n│ - Color Contrast Ratios  │ - D3-React Boundaries    │ - Subpath Routing     │\n├──────────────────────────┼──────────────────────────┼───────────────────────┤\n│ 4. ACCESSIBILITY (A11y)  │ 5. RIGOROUS TESTING (QA) │ 6. DATA VISUALIZATION │\n│ - WCAG 2.1 AA Compliance │ - Vibium BiDi Automation │ - D3 Force Graphs     │\n│ - ARIA Trees & Roles     │ - Pytest Regressions     │ - Topological Networks│\n│ - Focus Traps & Modals   │ - Gate Verification      │ - Kumu Embed Renders  │\n├──────────────────────────┼──────────────────────────┼───────────────────────┤\n│ 7. CONTENT & i18n SSOT   │ 8. ARCHITECTURE & GOV    │                       │\n│ - site.ts Content Store  │ - AGENTS.md Governance   │                       │\n│ - Bilingual Locales      │ - Baseline Matrix        │                       │\n│ - Pricing Card Contracts │ - Definition of Done     │                       │\n└──────────────────────────┴──────────────────────────┴───────────────────────┘\n```\n\n---\n\n## 3. Two-Tier Separation\n\nWe enforce a strict boundary between portable skills and repository-specific state:\n\n- **Tier 1: Reusable Skills (Repo-Agnostic):** Design system principles, axe-core accessibility scanners, BiDi automation protocols, Tufte visual density guidelines.\n- **Tier 2: Project-Specific Context (`c:\\Dev\\Kumu-Service`):** Crema editorial palette tokens (`#f7f6f2`, `#121614`), 8 iceberg layer IDs, CEMSTWO node schemas, and GitHub Pages `/Thinking-as-a-Service/` routing base.\n\n---\n\n## 4. Quantitative Taste Dials\n\nTo ensure consistent editorial quality across multi-agent outputs, agents must respect 3 quantitative parameters:\n\n```\n┌────────────────────┬────────┬───────────────────────────────────────────────┐\n│ Dial Name          │ Value  │ Operational Meaning                           │\n├────────────────────┼────────┼───────────────────────────────────────────────┤\n│ DESIGN_VARIANCE    │ 4 / 10 │ Disciplined editorial consistency. Zero       │\n│                    │        │ decorative randomness or jarring layouts.     │\n├────────────────────┼────────┼───────────────────────────────────────────────┤\n│ MOTION_INTENSITY   │ 5 / 10 │ Functional, dignified kinematics. Subtle      │\n│                    │        │ opacity and drift; no gratuitous animations.  │\n├────────────────────┼────────┼───────────────────────────────────────────────┤\n│ VISUAL_DENSITY     │ 8 / 10 │ Executive analytical density. High data-ink   │\n│                    │        │ ratio following Edward Tufte principles.      │\n└────────────────────┴────────┴───────────────────────────────────────────────┘\n```\n\n---\n\n## 5. Cross-References\n\n- Design tokens and CSS implementation: [Frontend Design System](frontend-design-system.md)\n- Agent rules and governance manual: [Governance & Agents](governance-and-agents.md)\n- System architecture: [System Architecture](architecture.md)\n",
+      "size": 4503,
+      "links": [
+        "index",
+        "frontend-design-system",
+        "governance-and-agents",
+        "architecture"
+      ],
+      "backlinks": [
+        "frontend-design-system",
+        "governance-and-agents",
+        "index"
+      ]
+    },
+    {
+      "id": "strategic-audit",
+      "title": "Strategic Commercial Audit & Positioning Diagnosis",
+      "type": "audit",
+      "description": "Executive diagnosis, reconstructed business model, Gartner-style positioning quadrant, comprehensive SWOT, value-capture continuum, and defensibility audit.",
+      "tags": [
+        "strategy",
+        "audit",
+        "positioning",
+        "swot",
+        "value-capture",
+        "defensibility",
+        "moat"
+      ],
+      "body": "\n# Strategic Commercial Audit & Positioning Diagnosis\n\n> **Document ID:** `KB-STRAT-AUDIT-001`  \n> **Source Document:** `docs/internal/strategic-audit-taas.md`  \n> **Target Audience:** Executive Leadership, Product Strategists & Lead Engineers  \n> **Parent Hub:** [OpenWiki Master Hub](index.md)\n\n---\n\n## 1. Executive Diagnosis\n\nThe website presents a consultancy built around a single, sharp insight: **organizations are attempting to automate chaos, and the real economic opportunity is in simplifying the organizational system before injecting AI into it.** \n\nThe headline — *\"Deje de automatizar el caos. Automatice el margen\"* — is one of the clearest commercial framings in the AI consulting space: it reframes the buyer's problem from *\"how do we adopt AI?\"* to *\"how do we stop AI from accelerating value destruction?\"*\n\nThe proposition is **not** generic AI consulting. It is a diagnostic-first, systems-thinking intervention that maps organizational complexity (network analysis, CATWOE/CEMSTWO) before any automation or technology spend. The explicit refusal to sell software or engineering hour-packages is a deliberate category boundary.\n\n### Core Commercial Vulnerability\nThe website communicates **competence** (20+ years, 10+ countries, 50+ organizations, cited research) but does **not yet communicate a moat**. \n\nThe pricing page reveals a conventional consulting-rate structure ($300/hr principal, $229/hr delivery team, $28,500 for 3 months) that directly contradicts the anti-hours positioning on the homepage. The strategic tension lies between:\n- **The Narrative:** Outcome-focused, systems-level, anti-commodity.\n- **The Commercial Mechanism:** Time-and-materials, hourly basis, project-based.\n\n---\n\n## 2. Reconstructed Business Model\n\n| Element | Assessment | Evidence Type |\n|---|---|---|\n| **Core Customer** | Mid-market to enterprise organizations ($10M–$100M USD annual revenue) operating in complex, multi-stakeholder environments | `[Observed]` Pricing page specifies target revenue band |\n| **Economic Buyer** | CEO, COO, or transformation lead facing margin erosion and AI-adoption pressure | `[Inference]` Based on EBITDA/margin framing and board-level language |\n| **Primary Problem** | Value destruction from organizational complexity (10.2% EBITDA drain), compounded by AI initiatives that automate inefficiency rather than eliminate it | `[Observed]` Cited statistics and risk framing |\n| **Job-to-be-Done** | Diagnose and visualize real organizational structure before committing to AI/automation spend; create a governed pathway to \"good complexity\" | `[Observed]` *\"Visual Mapping funciona como mapa de navegación de hipótesis\"* |\n| **Core Value Proposition** | *\"We don't sell software or engineering hours. We assume your organizational complexity through a systemic approach to activate strategic simplicity — so technology runs on a clean system.\"* | `[Observed]` Direct quote from site copy |\n| **Service Model** | Diagnostic consulting engagement (3-month minimum) using network science, systems thinking, and organizational design frameworks | `[Observed]` Pricing structure and delivery description |\n| **Delivery Model** | Remote-first, principal-led with delivery team support; BATNA-anchored rate card | `[Observed]` *\"Estructura de consultoría técnica remote-first\"* |\n| **Expected Outcome** | Clarity on where complexity destroys margin; a governed architecture for AI adoption; reduced \"AI Mirage\" risk | `[Observed]` Multiple references |\n| **Implied Pricing Logic** | Value-anchored hourly rates ($300/hr principal, $229/hr delivery) packaged as a 3-month *\"Exploración de Terreno\"* phase ($28,500 base) | `[Observed]` Explicit pricing table |\n| **Differentiation Mechanism** | Systems thinking + network science + anti-automation-first philosophy + academic credibility (PhD, cited research) | `[Observed]` Frameworks, credentials, citations |\n| **Evidence of Credibility** | 20+ years, 10+ countries, 50+ organizations; PhD credential; academic citations (GSI/Warwick, McKinsey, MIT Sloan/BCG) | `[Observed]` |\n| **Evidence of Repeatability** | *\"Playbook de entrega\"* with 4-step process; Simplicity Matrix framework | `[Observed]` Named methodology exists |\n| **Evidence of Scalability** | **Weak.** Delivery appears strictly principal-dependent; no productized assets, no software, no self-serve tier, no partner ecosystem described | `[Inference]` Deduced from absence of scalable delivery evidence |\n\n---\n\n## 3. Strategic Positioning Quadrant Map\n\n```\nSTRATEGIC DEPTH & GOVERNANCE CAPABILITY\nHIGH ▲\n     │\n     │  [Big 4 AI Practices]        [KPMG Trusted AI]\n     │  [McKinsey / BCG X]           [CGI A3F Frameworks]\n     │  [Anthropic Services JV]\n     │\n     │  ★ AUDITED COMPANY\n     │    (Thinking-as-a-Service)\n     │\n     │  [Boutique Strategy]          [Slalom + Zenity]\n     │\n     │                               [Harvey AI]\n     │  [Generic AI Agencies]        [Glean]\n     │  [Implementation Shops]       [Mechanical Orchard]\n     │                               [Globant AI Pods]\n     │                               [Cognizant Tokenized]\nLOW  ▼\n     └────────────────────────────────────────────────────────►\n     LOW              PRODUCTIZATION & VALUE CAPTURE SCALABILITY             HIGH\n```\n\n### Strategic Implications of the Map\n1. **The Crowded Left:** The high-strategy / low-productization quadrant is dominated by heavily capitalized consulting giants (McKinsey, BCG, Big 4).\n2. **The Defensible White Space:** **High Governance Depth + Moderate Productization.** The audited company can carve out a protected niche by transforming its academic frameworks into a named, standardized, fixed-fee diagnostic product accompanied by a cross-client complexity benchmark asset.\n\n---\n\n## 4. Comprehensive SWOT Analysis\n\n### Strengths (Evidence-Supported)\n- **Sharp Commercial Narrative:** *\"Deje de automatizar el caos. Automatice el margen\"* is provocative, memorable, and immediately relevant to P&L owners.\n- **Academic & Field Pedigree:** PhD credentials, 20+ years of operational experience, cross-border engagements in 10+ countries, 50+ organizations.\n- **Empirically Grounded Arguments:** Directly integrates research from Warwick GSI, McKinsey, MIT Sloan, and BCG.\n- **Anti-Commodity Philosophy:** Explicitly refuses to compete in race-to-the-bottom software development or hourly coding pools.\n- **Structured Conceptual Tooling:** Deploys Simplicity Matrix, CEMSTWO soft-systems methodology, and network topology analysis.\n- **Governance-Centric Framing:** Identifies premature automation as an enterprise governance failure rather than a technical bottleneck.\n- **Target Audience Clarity:** Clear focus on mid-market businesses ($10M–$100M annual revenue).\n\n### Weaknesses (Observed Vulnerabilities & Commercial Gaps)\n- **Zero Visible Evidence of Past Outcomes:** No customer logos, no named case studies, no quantified before-and-after performance metrics.\n- **Cognitive Dissonance in Pricing:** The homepage derides selling hours, while the pricing page explicitly sells principal hours ($300/hr) and delivery hours ($229/hr).\n- **Undefined Category Ownership:** The core brand phrase *\"Thinking as a Service\"* is neither explained nor operationalized on the site.\n- **Overly Academic Nomenclature:** Terms like *\"CATWOE/CEMSTWO\"*, *\"Ciencia de redes\"*, and *\"Complejidad buena vs. mala\"* risk alienating pragmatic executive buyers if unaccompanied by direct financial translations.\n- **Unproductized Core Offer:** The 4-step delivery playbook exists only as narrative description rather than a fixed-scope product with guaranteed deliverables.\n- **Lack of Recurring Commercial Model:** Engagements are one-off 3-month diagnostic sprints with zero ongoing retainer or subscription layer.\n- **Extreme Principal Dependency:** All delivery, analysis, and authority appear concentrated in a single individual.\n- **Language Barrier:** Content is exclusively in Spanish, cutting off the vast majority of North American and European mid-market enterprises.\n\n### Opportunities (Unoccupied Strategic Ground)\n- **Codify \"Pre-AI Simplification Governance\" as an Industry Category:** Stake a proprietary claim on the simplification layer that must precede AI tooling.\n- **Standardize the Diagnostic as a Fixed-Fee Product:** Package the 4-step process into a 3-week, fixed-price productized deliverable with an executive scorecard.\n- **Architect a Recurring Complexity Governance Retainer:** Monetize post-diagnostic oversight through quarterly complexity audits and continuous AI readiness governance.\n- **Build a Proprietary Cross-Client Complexity Benchmark:** Aggregate anonymized network metrics across clients to create an exclusive industry benchmark index.\n- **Establish Strategic Alliances with AI Builders:** Position the firm as the preferred upstream diagnostic partner for AI software agencies.\n- **Deploy an Interactive EBITDA Complexity ROI Calculator:** Turn abstract statistics into a personalized, dynamic financial model for each site visitor.\n\n### Threats (Market & Structural Headwinds)\n- **Encroachment of Frontier Model Labs:** Anthropic and OpenAI expanding into enterprise advisory services.\n- **Commoditization via Tokenized Billing:** Consulting firms moving to consumption and token-based pricing models.\n- **Aggressive Governance Expansion by Big 4:** Incumbents establishing dominant standards around ISO 42001 and AI auditing.\n- **Buyer Shift Toward Provable ROI:** Enterprise boards halting exploratory AI spending in favor of proven, measurable EBIT gains.\n- **Upstream Migration of AI Engineering Shops:** Tactical builders expanding into strategic advisory to capture higher margins.\n\n---\n\n## 5. Defensibility and Moat Analysis: Competence vs. Moat\n\nThe website successfully demonstrates **exceptional professional competence**, but provides **zero evidence of a competitive moat**.\n- *\"Being brilliant at systems thinking\"* is personal expertise.\n- *\"Owning the definitive cross-client organizational complexity benchmark that predicts AI failure rates\"* is an enterprise moat.\n\nTo build defensibility without writing software, the firm must convert its diagnostic engagements into a **proprietary data engine**.\n\n---\n\n## 6. Cross-References\n\n- Methodological foundations: [Methodology: CEMSTWO](methodology-cemstwo.md)\n- 2026 consulting market shift: [Market Evidence 2026](market-evidence-2026.md)\n- Product horizon critique: [Product Horizon Comparison](product-horizon-comparison.md)\n- Aligned technical execution plan: [Execution Horizon](execution-horizon-aligned.md)\n",
+      "size": 10590,
+      "links": [
+        "index",
+        "methodology-cemstwo",
+        "market-evidence-2026",
+        "product-horizon-comparison",
+        "execution-horizon-aligned"
+      ],
+      "backlinks": [
+        "execution-horizon-aligned",
+        "index",
+        "market-evidence-2026",
+        "methodology-cemstwo",
+        "product-horizon-comparison"
+      ]
+    },
+    {
+      "id": "testing-and-qa",
+      "title": "Deterministic Testing Architecture & Quality Gates",
+      "type": "testing",
+      "description": "Primary Vibium W3C BiDi test suite, isolated Playwright fallback, behavioral assertions, and the 3-tier pre-commit quality gate.",
+      "tags": [
+        "testing",
+        "qa",
+        "vibium",
+        "playwright",
+        "bidi",
+        "pytest",
+        "regression-gate"
+      ],
+      "body": "\n# Deterministic Testing Architecture & Quality Gates\n\n> **Primary Runner:** Vibium (W3C BiDi WebDriver Protocol via Python pytest)  \n> **Fallback Runner:** Playwright (Isolated fallback for engine edge cases)  \n> **Test Suite Directory:** `tests/e2e/`  \n> **Parent Hub:** [OpenWiki Master Hub](index.md)\n\n---\n\n## 1. Testing Philosophy: Deterministic Behavioral Verification\n\nThe testing suite does not merely check if pages load; it enforces strict **behavioral and visual invariants** for executive presentation.\n\n### Why Vibium as Primary?\nVibium uses the modern **W3C BiDi (Bidirectional) WebDriver** protocol. Unlike legacy CDP or pure synthetic DOM runners, BiDi provides:\n- Direct bi-directional protocol communication with browser engines.\n- Deterministic event synchronization (no arbitrary sleeps).\n- Full compliance with W3C standards.\n\n---\n\n## 2. Test Suite Inventory\n\n| Test File | Protocol / Engine | Primary Scenarios Covered |\n|---|---|---|\n| [`tests/e2e/test_landing_vibium.py`](file:///c:/Dev/Kumu-Service/tests/e2e/test_landing_vibium.py) | **Vibium (BiDi)** | Hero headline assertion, floating CTA mount & scroll visibility (45% viewport), CEMSTWO 7-node graph interactivity, Kumu embed presence, pricing regional toggle, video duration metadata (`07:36`), executive bio render. |\n| [`tests/e2e/test_landing_fallback.py`](file:///c:/Dev/Kumu-Service/tests/e2e/test_landing_fallback.py) | **Playwright** | Isolated fallback covering browser-specific rendering edge cases (Chromium, Firefox, WebKit). |\n\n---\n\n## 3. The Mandatory 3-Tier Regression Gate (`npm run test:gate`)\n\nNo pull request or automated task is considered complete without passing the 3-tier sequential gate:\n\n```bash\nnpm run test:gate\n```\n\n```\n┌────────────────────────────────────────────────────────┐\n│                   3-TIER QUALITY GATE                  │\n└───────────────────────────┬────────────────────────────┘\n                            │\n     ┌──────────────────────┼──────────────────────┐\n     ▼                      ▼                      ▼\n  STAGE 1                STAGE 2                STAGE 3\nnpm run lint          npm run build            npm test\n(tsc --noEmit)        (Assets + Vite)      (npm run test:vibium)\nExit Code: 0           Exit Code: 0           Exit Code: 0\n0 Type Errors          dist/ Generated        All Tests Green\n```\n\n### Execution Details:\n1. **Stage 1 (`npm run lint`):** Executes `tsc --noEmit` across all project files including tests, configs, and scripts. Exit code must be 0.\n2. **Stage 2 (`npm run build`):** Synchronizes assets (`scripts/sync-assets.mjs`), runs `tsc -p tsconfig.app.json`, and bundles via Vite to `dist/`. Must exit with code 0.\n3. **Stage 3 (`npm test`):** Executes pytest in `.venv`:\n   ```bash\n   .venv\\Scripts\\pytest.exe tests/e2e/test_landing_vibium.py\n   ```\n\n---\n\n## 4. Key Behavioral Assertions\n\nThe automated test suite enforces the following critical invariants:\n\n```python\n# In tests/e2e/test_landing_vibium.py:\n\ndef test_hero_headline(browser):\n    # Verifies the exact commercial wedge\n    headline = browser.find_element(by=\"css selector\", value=\".hero-surface h1\")\n    assert \"Deje de automatizar el caos. Automatice el margen.\" in headline.text\n\ndef test_floating_cta_activation(browser):\n    # Verifies WhatsApp CTA activates past 45% viewport scroll\n    cta = browser.find_element(by=\"css selector\", value=\"#floating-cta\")\n    browser.scroll_to(y=window_height * 0.5)\n    assert \"visible\" in cta.get_attribute(\"class\")\n\ndef test_cemstwo_nodes_count(browser):\n    # Verifies all 7 CEMSTWO nodes are rendered in D3 SVG\n    nodes = browser.find_elements(by=\"css selector\", value=\".cemstwo-graph svg .node\")\n    assert len(nodes) == 7\n```\n\n---\n\n## 5. Cross-References\n\n- System architecture and runtime: [System Architecture](architecture.md)\n- Multi-agent rules and Definition of Done: [Governance & Agents](governance-and-agents.md)\n- Roadmap tests for interactive ROI calculator: [Execution Horizon](execution-horizon-aligned.md)\n",
+      "size": 4001,
+      "links": [
+        "index",
+        "architecture",
+        "governance-and-agents",
+        "execution-horizon-aligned"
+      ],
+      "backlinks": [
+        "architecture",
+        "decision-records",
+        "execution-horizon-aligned",
+        "governance-and-agents",
+        "index"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "architecture",
+      "target": "index"
+    },
+    {
+      "source": "architecture",
+      "target": "governance-and-agents"
+    },
+    {
+      "source": "architecture",
+      "target": "frontend-design-system"
+    },
+    {
+      "source": "architecture",
+      "target": "content-and-i18n"
+    },
+    {
+      "source": "architecture",
+      "target": "testing-and-qa"
+    },
+    {
+      "source": "content-and-i18n",
+      "target": "index"
+    },
+    {
+      "source": "content-and-i18n",
+      "target": "architecture"
+    },
+    {
+      "source": "content-and-i18n",
+      "target": "execution-horizon-aligned"
+    },
+    {
+      "source": "content-and-i18n",
+      "target": "frontend-design-system"
+    },
+    {
+      "source": "decision-records",
+      "target": "index"
+    },
+    {
+      "source": "decision-records",
+      "target": "architecture"
+    },
+    {
+      "source": "decision-records",
+      "target": "governance-and-agents"
+    },
+    {
+      "source": "decision-records",
+      "target": "testing-and-qa"
+    },
+    {
+      "source": "execution-horizon-aligned",
+      "target": "index"
+    },
+    {
+      "source": "execution-horizon-aligned",
+      "target": "strategic-audit"
+    },
+    {
+      "source": "execution-horizon-aligned",
+      "target": "market-evidence-2026"
+    },
+    {
+      "source": "execution-horizon-aligned",
+      "target": "product-horizon-comparison"
+    },
+    {
+      "source": "execution-horizon-aligned",
+      "target": "testing-and-qa"
+    },
+    {
+      "source": "frontend-design-system",
+      "target": "index"
+    },
+    {
+      "source": "frontend-design-system",
+      "target": "architecture"
+    },
+    {
+      "source": "frontend-design-system",
+      "target": "content-and-i18n"
+    },
+    {
+      "source": "frontend-design-system",
+      "target": "skills-taxonomy"
+    },
+    {
+      "source": "governance-and-agents",
+      "target": "index"
+    },
+    {
+      "source": "governance-and-agents",
+      "target": "architecture"
+    },
+    {
+      "source": "governance-and-agents",
+      "target": "testing-and-qa"
+    },
+    {
+      "source": "governance-and-agents",
+      "target": "skills-taxonomy"
+    },
+    {
+      "source": "governance-and-agents",
+      "target": "execution-horizon-aligned"
+    },
+    {
+      "source": "index",
+      "target": "architecture"
+    },
+    {
+      "source": "index",
+      "target": "governance-and-agents"
+    },
+    {
+      "source": "index",
+      "target": "frontend-design-system"
+    },
+    {
+      "source": "index",
+      "target": "content-and-i18n"
+    },
+    {
+      "source": "index",
+      "target": "testing-and-qa"
+    },
+    {
+      "source": "index",
+      "target": "strategic-audit"
+    },
+    {
+      "source": "index",
+      "target": "market-evidence-2026"
+    },
+    {
+      "source": "index",
+      "target": "product-horizon-comparison"
+    },
+    {
+      "source": "index",
+      "target": "execution-horizon-aligned"
+    },
+    {
+      "source": "index",
+      "target": "methodology-cemstwo"
+    },
+    {
+      "source": "index",
+      "target": "skills-taxonomy"
+    },
+    {
+      "source": "index",
+      "target": "decision-records"
+    },
+    {
+      "source": "market-evidence-2026",
+      "target": "index"
+    },
+    {
+      "source": "market-evidence-2026",
+      "target": "strategic-audit"
+    },
+    {
+      "source": "market-evidence-2026",
+      "target": "product-horizon-comparison"
+    },
+    {
+      "source": "market-evidence-2026",
+      "target": "execution-horizon-aligned"
+    },
+    {
+      "source": "methodology-cemstwo",
+      "target": "index"
+    },
+    {
+      "source": "methodology-cemstwo",
+      "target": "architecture"
+    },
+    {
+      "source": "methodology-cemstwo",
+      "target": "strategic-audit"
+    },
+    {
+      "source": "methodology-cemstwo",
+      "target": "execution-horizon-aligned"
+    },
+    {
+      "source": "product-horizon-comparison",
+      "target": "index"
+    },
+    {
+      "source": "product-horizon-comparison",
+      "target": "market-evidence-2026"
+    },
+    {
+      "source": "product-horizon-comparison",
+      "target": "strategic-audit"
+    },
+    {
+      "source": "product-horizon-comparison",
+      "target": "execution-horizon-aligned"
+    },
+    {
+      "source": "skills-taxonomy",
+      "target": "index"
+    },
+    {
+      "source": "skills-taxonomy",
+      "target": "frontend-design-system"
+    },
+    {
+      "source": "skills-taxonomy",
+      "target": "governance-and-agents"
+    },
+    {
+      "source": "skills-taxonomy",
+      "target": "architecture"
+    },
+    {
+      "source": "strategic-audit",
+      "target": "index"
+    },
+    {
+      "source": "strategic-audit",
+      "target": "methodology-cemstwo"
+    },
+    {
+      "source": "strategic-audit",
+      "target": "market-evidence-2026"
+    },
+    {
+      "source": "strategic-audit",
+      "target": "product-horizon-comparison"
+    },
+    {
+      "source": "strategic-audit",
+      "target": "execution-horizon-aligned"
+    },
+    {
+      "source": "testing-and-qa",
+      "target": "index"
+    },
+    {
+      "source": "testing-and-qa",
+      "target": "architecture"
+    },
+    {
+      "source": "testing-and-qa",
+      "target": "governance-and-agents"
+    },
+    {
+      "source": "testing-and-qa",
+      "target": "execution-horizon-aligned"
+    }
+  ]
+}

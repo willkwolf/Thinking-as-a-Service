@@ -1,0 +1,79 @@
+name: OpenWiki Update
+
+on:
+  workflow_dispatch:
+  schedule:
+    # GitHub schedules use UTC; 08:00 UTC is 03:00 EST / 00:00 PST.
+    - cron: "0 8 * * *"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: openwiki-update
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          # Full history so `openwiki code --update` can diff HEAD against the
+          # commit it last documented; a shallow clone hides that commit and the
+          # update runs against an empty change summary.
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install OpenWiki & Diagram Engine
+        # mermaid + jsdom add high-fidelity deterministic validation of Mermaid diagrams in OKF pages.
+        run: npm install --global openwiki mermaid@11.16.0 jsdom@29.1.1
+
+      - name: Run OpenWiki Update
+        id: openwiki
+        continue-on-error: true
+        # --update checks codebase diff since last run and refreshes claims and documentation.
+        run: openwiki code --update --print
+        env:
+          # OpenWiki inference provider configuration:
+          OPENWIKI_PROVIDER: ${{ vars.OPENWIKI_PROVIDER || 'google' }}
+          OPENWIKI_MODEL_ID: ${{ vars.OPENWIKI_MODEL_ID || 'gemini-2.5-pro' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+
+      - name: Remove transient OpenWiki run state
+        if: ${{ !cancelled() }}
+        run: rm -f -- openwiki/.run.json
+
+      - name: Create OpenWiki update pull request
+        if: ${{ !cancelled() }}
+        uses: peter-evans/create-pull-request@v7
+        with:
+          add-paths: |
+            openwiki
+            AGENTS.md
+            CLAUDE.md
+            .github/workflows/openwiki-update.yml
+          branch: openwiki/update
+          commit-message: "docs: update OpenWiki [automated]"
+          title: "docs: update OpenWiki knowledge base"
+          body: |
+            ### Automated OpenWiki Documentation Update
+
+            - **Execution Result:** `${{ steps.openwiki.outcome }}`
+            - **Target:** `openwiki/` knowledge hub
+
+            When the result is `failure`, this PR intentionally preserves only the pages completed before the failure. Review and merge to establish that progress as the new baseline for future runs.
+
+      - name: Propagate OpenWiki failure
+        if: ${{ steps.openwiki.outcome == 'failure' }}
+        run: exit 1
