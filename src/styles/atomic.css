@@ -508,23 +508,10 @@
   min-height: 40px;
 }
 
-/* Mobile responsive */
+/* Mobile: hide topbar entirely - mobile progress header provides navigation */
 @media (max-width: 768px) {
   .org-topbar {
-    padding: 0.6rem 1rem;
-  }
-  
-  .org-topbar__brand {
-    gap: 0.5rem;
-  }
-  
-  .org-topbar__logo {
-    font-size: 0.9rem;
-  }
-  
-  .org-topbar__cta {
-    padding: 0.5rem 0.875rem;
-    font-size: 0.7rem;
+    display: none;
   }
 }
 
