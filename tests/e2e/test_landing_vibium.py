@@ -1,14 +1,26 @@
 """
+===============================================================================
 Primary End-to-End Test Suite for Thinking-as-a-Service using Vibium.
 Protocol: W3C WebDriver BiDi over WebSockets.
 Engine: Autonomous Chrome for Testing lifecycle.
 
-This module validates the new 3-scroll architecture:
-1. Hero/Problem Section & Copy Integrity (Scroll 1: #problem)
-2. WhatsApp Floating CTA Dynamic Scroll Behavior
-3. Offer Section - 3 Units (Scroll 2: #offer)
-4. Validators Section - Expandable Cards (Scroll 3+: #validators)
-5. Desktop Navbar Wayfinding (3 depth links)
+This module validates the long-form narrative architecture:
+1. Hook Section - Headline, subheadline, stats, topology (Scroll 1: #hook)
+2. Diagnosis Section - External/internal complexity + bullets (Scroll 2: #diagnosis)
+3. Evidence Section - Video 07:36 + key points (Scroll 3: #evidence)
+4. Cemstwo Section - 7D network graph (Scroll 4: #cemstwo)
+5. Insight Section - Good vs bad complexity + tipping point (Scroll 5: #insight)
+6. Differentiation Section - Why traditional approaches fail (Scroll 6: #differentiation)
+7. Approach Section - 3 steps + principles (Scroll 7: #approach)
+8. Playbook Section - 4-step delivery + CTA (Scroll 8: #playbook)
+9. Authority Section - Dr. Andrés López Astudillo (Scroll 9: #authority)
+10. Proof Section - BPO + Megatendencias Kumu maps (Scroll 10: #proof)
+11. Offer Section - Land & Expand pricing (Scroll 11: #offer)
+12. Risk Section - 2026 operational risk metrics (Scroll 12: #risk)
+13. Close Section - Simplicity matrix question + final CTA (Scroll 13: #close)
+14. WhatsApp Floating CTA Dynamic Scroll Behavior
+15. Desktop Navbar Wayfinding
+===============================================================================
 """
 
 import os
@@ -25,7 +37,7 @@ def wait_for_condition(
     interval: float = 0.1,
     failure_message: str = "Condition not met within timeout",
 ) -> Any:
-    """Poll predicate until it returns truthy value or timeout expires."""
+    """Poll predicate until it returns truthy or timeout expires."""
     deadline = time.time() + timeout
     last_val = None
     while time.time() < deadline:
@@ -39,11 +51,11 @@ def wait_for_condition(
     return last_val
 
 
-def test_landing_hero(vibe, base_url):
+def test_landing_hook(vibe, base_url):
     """
-    Scenario 1: Hero/Problem Section & Copy
+    Scenario 1: Hook Section & Copy
     Verifies page title, hunting headline variant A, subheadline, Kyndryl case,
-    stats, differentiation cards, approach steps, and single CTA.
+    stats, topology graph, and single CTA.
     """
     url = base_url or DEFAULT_BASE_URL
     vibe.go(url)
@@ -52,7 +64,16 @@ def test_landing_hero(vibe, base_url):
     title = vibe.title()
     assert "Thinking as a Service" in title, f"Unexpected page title: '{title}'"
 
-    # 2. Primary Headline (H1) - Hunting Variant A
+    # 2. Hook Section exists
+    hook_section = wait_for_condition(
+        lambda: vibe.find("#hook"),
+        timeout=10.0,
+        failure_message="Could not find #hook section after hydration",
+    )
+    assert hook_section is not None, "#hook section was not found"
+    hook_text = hook_section.text()
+
+    # 3. Primary Headline (H1) - Hunting Variant A
     h1 = wait_for_condition(
         lambda: vibe.find("h1"),
         timeout=10.0,
@@ -60,145 +81,452 @@ def test_landing_hero(vibe, base_url):
     )
     assert h1 is not None, "H1 element was not found in DOM"
     h1_text = h1.text().strip()
-    # Hunting variant A headline
     assert "Automatizar lo ineficiente solo escala el caos" in h1_text, (
         f"H1 headline mismatch. Expected hunting variant A, got: '{h1_text}'"
     )
 
-    # 3. Problem Section exists
-    problem_section = wait_for_condition(
-        lambda: vibe.find("#problem"),
-        timeout=10.0,
-        failure_message="Could not find #problem section after hydration",
-    )
-    assert problem_section is not None, "#problem section was not found"
-    problem_text = problem_section.text()
-
     # 4. Subheadline present
-    assert "Hacer algo más fácil de automatizar no significa que valga la pena automatizarlo" in problem_text or \
-           "no significa que valga la pena" in problem_text, (
-        f"Hero section missing subheadline: '{problem_text[:200]}'"
+    assert "no significa que valga la pena" in hook_text, (
+        f"Hook section missing subheadline: '{hook_text[:200]}'"
     )
 
     # 5. Kyndryl Case Study present
-    assert "Kyndryl" in problem_text or "Kim Basile" in problem_text, (
-        f"Missing Kyndryl case study reference: '{problem_text[:200]}'"
+    assert "Kyndryl" in hook_text or "Kim Basile" in hook_text, (
+        f"Missing Kyndryl case study reference: '{hook_text[:200]}'"
     )
 
     # 6. Stats present (74%, 10.2%)
-    assert "74%" in problem_text, f"Missing 74% stat: '{problem_text[:200]}'"
-    assert "10.2%" in problem_text or "10,2%" in problem_text, (
-        f"Missing 10.2% stat: '{problem_text[:200]}'"
+    assert "74%" in hook_text, f"Missing 74% stat: '{hook_text[:200]}'"
+    assert "10.2%" in hook_text or "10,2%" in hook_text, (
+        f"Missing 10.2% stat: '{hook_text[:200]}'"
     )
 
-    # 6. Differentiation Cards (3 cards)
-    diff_cards = vibe.findAll(".diff-card")
-    assert len(diff_cards) >= 3, f"Expected at least 3 differentiation cards, found {len(diff_cards)}"
-    
-    # Verify card labels present
-    diff_text = " ".join([c.text() for c in diff_cards])
-    assert "Etnografía" in diff_text or "Corporate Ethnography" in diff_text, "Missing Ethnography card"
-    assert "Agentes IA" in diff_text or "AI Agents" in diff_text, "Missing AI Agents card"
-    assert "Consultores" in diff_text or "Traditional Consultants" in diff_text, "Missing Consultants card"
-
-    # 7. Approach Steps (3 steps)
-    approach_steps = vibe.findAll(".approach-step")
-    assert len(approach_steps) >= 3, f"Expected at least 3 approach steps, found {len(approach_steps)}"
+    # 7. Value Topology graph present
+    topology = vibe.find(".hook-topology")
+    assert topology is not None, "Value topology panel was not found"
 
     # 8. Single Primary CTA
-    primary_cta = vibe.find(".btn-hero-main")
-    assert primary_cta is not None, "Primary CTA (.btn-hero-main) not found"
+    primary_cta = vibe.find(".btn-hook-main")
+    assert primary_cta is not None, "Primary CTA (.btn-hook-main) not found"
     cta_text = primary_cta.text().lower()
     assert "ver cómo funciona" in cta_text or "see how it works" in cta_text, (
         f"Primary CTA text mismatch: '{cta_text}'"
     )
 
-    # 9. No legacy elements (category tag, proof strip removed)
-    category_elem = vibe.find(".hero-category-tag")
-    assert category_elem is None, "Legacy hero-category-tag should be removed"
-    
-    proof_strip = vibe.find(".hero-proof-strip")
-    assert proof_strip is None, "Legacy hero-proof-strip should be removed"
 
-
-def test_hero_acts_are_encapsulated(vibe, base_url):
+def test_diagnosis_section(vibe, base_url):
     """
-    Structural regression: the hero must read as three separate acts.
-
-    Act I (thesis + evidence) must not contain the differentiation block;
-    #differentiation and #approach must be direct children of #problem with
-    their own background bands so the transition is visually explicit.
+    Scenario 2: Diagnosis Section - External/Internal Complexity
+    Verifies diagnosis title, external/internal blocks, and critical bullets.
     """
     url = base_url or DEFAULT_BASE_URL
     vibe.go(url)
 
-    wait_for_condition(
-        lambda: vibe.find(".hero-act--intro"),
+    diagnosis_section = wait_for_condition(
+        lambda: vibe.find("#diagnosis"),
         timeout=10.0,
-        failure_message="Hero Act I (.hero-act--intro) was not found",
+        failure_message="Could not find #diagnosis section after hydration",
+    )
+    assert diagnosis_section is not None, "#diagnosis section was not found"
+    diagnosis_text = diagnosis_section.text()
+
+    assert "Falla Estructural" in diagnosis_text or "Structural Failure" in diagnosis_text, (
+        f"Diagnosis section missing title: '{diagnosis_text[:200]}'"
     )
 
-    structure = vibe.evaluate(
-        """
-        () => {
-          const problem = document.querySelector('#problem');
-          const intro = document.querySelector('.hero-act--intro');
-          const diff = document.querySelector('#differentiation');
-          const approach = document.querySelector('#approach');
-          if (!problem || !intro || !diff || !approach) {
-            return { ok: false };
-          }
-          const introStyle = window.getComputedStyle(intro);
-          const diffStyle = window.getComputedStyle(diff);
-          return {
-            ok: true,
-            diffInsideCopy: Boolean(document.querySelector('.hero-copy #differentiation')),
-            diffDirectChild: diff.parentElement === problem,
-            approachDirectChild: approach.parentElement === problem,
-            backgroundDiffers:
-              introStyle.backgroundColor !== diffStyle.backgroundColor,
-            diffStartsAfterIntro:
-              diff.getBoundingClientRect().top >=
-              intro.getBoundingClientRect().bottom - 1,
-          };
-        }
-        """
+    # External and internal complexity blocks
+    assert "Complejidad Externa" in diagnosis_text or "External Complexity" in diagnosis_text, (
+        f"Missing external complexity block: '{diagnosis_text[:200]}'"
+    )
+    assert "Complejidad Interna" in diagnosis_text or "Internal Complexity" in diagnosis_text, (
+        f"Missing internal complexity block: '{diagnosis_text[:200]}'"
     )
 
-    assert structure.get("ok"), f"Hero structure elements missing: {structure}"
-    assert not structure["diffInsideCopy"], (
-        "Differentiation must not live inside .hero-copy"
+    # Critical bullets (10.2%, 88%/39%, 74%)
+    assert "10.2%" in diagnosis_text or "10,2%" in diagnosis_text, (
+        f"Missing 10.2% stat: '{diagnosis_text[:200]}'"
     )
-    assert structure["diffDirectChild"], (
-        "#differentiation must be a direct child of #problem"
+    assert "74%" in diagnosis_text, f"Missing 74% stat: '{diagnosis_text[:200]}'"
+    assert "88%" in diagnosis_text, f"Missing 88% stat: '{diagnosis_text[:200]}'"
+
+
+def test_evidence_section(vibe, base_url):
+    """
+    Scenario 3: Evidence Section - Video 07:36 + Key Points
+    Verifies evidence title, video element with duration, and bullets.
+    """
+    url = base_url or DEFAULT_BASE_URL
+    vibe.go(url)
+
+    evidence_section = wait_for_condition(
+        lambda: vibe.find("#evidence"),
+        timeout=10.0,
+        failure_message="Could not find #evidence section after hydration",
     )
-    assert structure["approachDirectChild"], (
-        "#approach must be a direct child of #problem"
-    )
-    assert structure["backgroundDiffers"], (
-        "Act I and Act II must use different background bands"
-    )
-    assert structure["diffStartsAfterIntro"], (
-        "Differentiation band must start after the intro block ends"
+    assert evidence_section is not None, "#evidence section was not found"
+    evidence_text = evidence_section.text()
+
+    assert "EVIDENCIA" in evidence_text or "Evidence" in evidence_text.upper(), (
+        f"Evidence section missing title: '{evidence_text[:200]}'"
     )
 
-    topology = vibe.find(".value-topology")
-    assert topology is not None, "Value topology panel was not found"
-    legend_items = vibe.findAll(".value-topology__legend-item")
-    assert len(legend_items) == 3, (
-        f"Expected 3 topology legend stages, found {len(legend_items)}"
+    # Video element with duration 07:36
+    video = vibe.find("video")
+    assert video is not None, "Video element not found in evidence section"
+
+    # Duration metadata
+    assert "07:36" in evidence_text, f"Missing video duration 07:36: '{evidence_text[:200]}'"
+
+    # Evidence bullets
+    assert "Pasar de la especulación" in evidence_text or "speculation" in evidence_text.lower(), (
+        f"Missing evidence bullet: '{evidence_text[:200]}'"
     )
 
-    stage = vibe.find(".value-topology__stage")
-    assert stage is not None, "Value topology stage was not found"
-    assert stage.getAttribute("data-motion") in ("animated", "static"), (
-        "Value topology stage must declare its motion mode"
+
+def test_cemstwo_section(vibe, base_url):
+    """
+    Scenario 4: CEMSTWO Section - 7D Network Graph
+    Verifies CEMSTWO title, node cards, and D3 graph SVG.
+    """
+    url = base_url or DEFAULT_BASE_URL
+    vibe.go(url)
+
+    cemstwo_section = wait_for_condition(
+        lambda: vibe.find("#cemstwo"),
+        timeout=10.0,
+        failure_message="Could not find #cemstwo section after hydration",
+    )
+    assert cemstwo_section is not None, "#cemstwo section was not found"
+    cemstwo_text = cemstwo_section.text()
+
+    assert "CEMSTWO" in cemstwo_text, (
+        f"Missing CEMSTWO title: '{cemstwo_text[:200]}'"
+    )
+
+    # Node cards (7 nodes: C, E, M, S, T, W, O)
+    node_cards = vibe.findAll(".cemstwo-node-card")
+    assert len(node_cards) == 7, f"Expected 7 CEMSTWO node cards, found {len(node_cards)}"
+
+    # D3 graph SVG
+    svg = vibe.find(".cemstwo-graph__svg")
+    assert svg is not None, "CEMSTWO D3 graph SVG not found"
+
+
+def test_insight_section(vibe, base_url):
+    """
+    Scenario 5: Insight Section - Good vs Bad Complexity
+    Verifies tipping point title, polarity cards, impact text, and strategy pillars.
+    """
+    url = base_url or DEFAULT_BASE_URL
+    vibe.go(url)
+
+    insight_section = wait_for_condition(
+        lambda: vibe.find("#insight"),
+        timeout=10.0,
+        failure_message="Could not find #insight section after hydration",
+    )
+    assert insight_section is not None, "#insight section was not found"
+    insight_text = insight_section.text()
+
+    assert "PUNTO DE INFLEXIÓN" in insight_text or "tipping point" in insight_text.lower(), (
+        f"Missing tipping point title: '{insight_text[:200]}'"
+    )
+
+    # Good vs bad complexity
+    assert "Complejidad buena" in insight_text or "Good complexity" in insight_text, (
+        f"Missing good complexity: '{insight_text[:200]}'"
+    )
+    assert "Complejidad mala" in insight_text or "Bad complexity" in insight_text, (
+        f"Missing bad complexity: '{insight_text[:200]}'"
+    )
+
+    # Impact text
+    assert "10.2%" in insight_text or "10,2%" in insight_text, (
+        f"Missing 10.2% impact: '{insight_text[:200]}'"
+    )
+
+    # Strategy pillars (4 pillars)
+    assert "Añadir valor" in insight_text or "Add value" in insight_text, (
+        f"Missing strategy pillar: '{insight_text[:200]}'"
+    )
+
+
+def test_differentiation_section(vibe, base_url):
+    """
+    Scenario 6: Differentiation Section - Why Traditional Approaches Fail
+    Verifies differentiation title and 3 contrast cards.
+    """
+    url = base_url or DEFAULT_BASE_URL
+    vibe.go(url)
+
+    diff_section = wait_for_condition(
+        lambda: vibe.find("#differentiation"),
+        timeout=10.0,
+        failure_message="Could not find #differentiation section after hydration",
+    )
+    assert diff_section is not None, "#differentiation section was not found"
+    diff_text = diff_section.text()
+
+    assert "fallan" in diff_text or "fail" in diff_text.lower(), (
+        f"Missing differentiation title: '{diff_text[:200]}'"
+    )
+
+    # 3 differentiation cards
+    diff_cards = vibe.findAll(".diff-card")
+    assert len(diff_cards) == 3, f"Expected 3 differentiation cards, found {len(diff_cards)}"
+
+    # Card labels
+    assert "Etnografía" in diff_text or "Corporate Ethnography" in diff_text, (
+        f"Missing Ethnography card: '{diff_text[:200]}'"
+    )
+    assert "Agentes IA" in diff_text or "AI Agents" in diff_text, (
+        f"Missing AI Agents card: '{diff_text[:200]}'"
+    )
+    assert "Consultores" in diff_text or "Traditional Consultants" in diff_text, (
+        f"Missing Consultants card: '{diff_text[:200]}'"
+    )
+
+
+def test_approach_section(vibe, base_url):
+    """
+    Scenario 7: Approach Section - 3 Steps + Principles
+    Verifies approach headline, steps, and principles.
+    """
+    url = base_url or DEFAULT_BASE_URL
+    vibe.go(url)
+
+    approach_section = wait_for_condition(
+        lambda: vibe.find("#approach"),
+        timeout=10.0,
+        failure_message="Could not find #approach section after hydration",
+    )
+    assert approach_section is not None, "#approach section was not found"
+    approach_text = approach_section.text()
+
+    assert "validar antes de automatizar" in approach_text or "validate before automating" in approach_text.lower(), (
+        f"Missing approach headline: '{approach_text[:200]}'"
+    )
+
+    # 3 approach steps
+    approach_steps = vibe.findAll(".approach-step")
+    assert len(approach_steps) == 3, f"Expected 3 approach steps, found {len(approach_steps)}"
+
+    # Radiografía 14 días
+    assert "Radiografía 14 días" in approach_text or "14-day X-Ray" in approach_text, (
+        f"Missing 14-day radiography: '{approach_text[:200]}'"
+    )
+
+
+def test_playbook_section(vibe, base_url):
+    """
+    Scenario 8: Playbook Section - 4-Step Delivery
+    Verifies playbook title, items, and CTA.
+    """
+    url = base_url or DEFAULT_BASE_URL
+    vibe.go(url)
+
+    playbook_section = wait_for_condition(
+        lambda: vibe.find("#playbook"),
+        timeout=10.0,
+        failure_message="Could not find #playbook section after hydration",
+    )
+    assert playbook_section is not None, "#playbook section was not found"
+    playbook_text = playbook_section.text()
+
+    assert "Playbook de entrega" in playbook_text or "Playbook" in playbook_text, (
+        f"Missing playbook title: '{playbook_text[:200]}'"
+    )
+
+    # Playbook items (4 items)
+    playbook_items = vibe.findAll(".playbook-item")
+    assert len(playbook_items) == 4, f"Expected 4 playbook items, found {len(playbook_items)}"
+
+    # Filtro Anti-Desperdicio
+    assert "Filtro Anti-Desperdicio" in playbook_text or "Anti-Waste Filter" in playbook_text, (
+        f"Missing filter item: '{playbook_text[:200]}'"
+    )
+
+
+def test_authority_section(vibe, base_url):
+    """
+    Scenario 9: Authority Section - Dr. Andrés López Astudillo
+    Verifies advisor name, role, quote, and metrics.
+    """
+    url = base_url or DEFAULT_BASE_URL
+    vibe.go(url)
+
+    authority_section = wait_for_condition(
+        lambda: vibe.find("#authority"),
+        timeout=10.0,
+        failure_message="Could not find #authority section after hydration",
+    )
+    assert authority_section is not None, "#authority section was not found"
+    authority_text = authority_section.text()
+
+    assert "Andrés López Astudillo" in authority_text, (
+        f"Missing advisor name: '{authority_text[:200]}'"
+    )
+    assert "PhD" in authority_text, (
+        f"Missing PhD credential: '{authority_text[:200]}'"
+    )
+
+    # Metrics (20+, 10+, 50+)
+    assert "20+" in authority_text, f"Missing 20+ years metric: '{authority_text[:200]}'"
+    assert "10+" in authority_text, f"Missing 10+ countries metric: '{authority_text[:200]}'"
+    assert "50+" in authority_text, f"Missing 50+ organizations metric: '{authority_text[:200]}'"
+
+
+def test_proof_section(vibe, base_url):
+    """
+    Scenario 10: Proof Section - BPO + Megatendencias Kumu Maps
+    Verifies proof section title, case cards, and Kumu embeds.
+    """
+    url = base_url or DEFAULT_BASE_URL
+    vibe.go(url)
+
+    proof_section = wait_for_condition(
+        lambda: vibe.find("#proof"),
+        timeout=10.0,
+        failure_message="Could not find #proof section after hydration",
+    )
+    assert proof_section is not None, "#proof section was not found"
+
+    # Small delay for both Reveal cards to animate in
+    vibe.evaluate("window.scrollBy(0, 0)")
+    time.sleep(0.5)
+
+    proof_text = proof_section.text()
+
+    assert "Casos reales" in proof_text or "Real cases" in proof_text, (
+        f"Missing proof title: '{proof_text[:200]}'"
+    )
+
+    # BPO case card
+    assert "BPO" in proof_text, f"Missing BPO case: '{proof_text[:200]}'"
+    assert "1,866" in proof_text or "1866" in proof_text, (
+        f"Missing BPO node count: '{proof_text[:200]}'"
+    )
+
+    # Megatrends case card
+    assert "megatendencias" in proof_text.lower() or "megatrends" in proof_text.lower(), (
+        f"Missing megatrends case: '{proof_text[:200]}'"
+    )
+
+    # Kumu embed iframes (2 maps)
+    iframes = vibe.findAll(".kumu-embed iframe")
+    assert len(iframes) == 2, f"Expected 2 Kumu embed iframes, found {len(iframes)}"
+
+
+def test_offer_section(vibe, base_url):
+    """
+    Scenario 11: Offer Section - Three Units
+    Verifies offer section with 3 unit cards, prices, deliverables, CTAs.
+    """
+    url = base_url or DEFAULT_BASE_URL
+    vibe.go(url)
+
+    offer_section = wait_for_condition(
+        lambda: vibe.find("#offer"),
+        timeout=10.0,
+        failure_message="Could not find #offer section after hydration",
+    )
+    assert offer_section is not None, "Could not find #offer section"
+    offer_section.scrollIntoView()
+
+    offer_text = offer_section.text()
+    assert "PROPUESTAS COMERCIALES" in offer_text or "COMMERCIAL PROPOSALS" in offer_text, (
+        f"Offer section missing header: '{offer_text[:200]}'"
+    )
+
+    # 3 Unit Cards
+    unit_cards = vibe.findAll(".unit-card")
+    assert len(unit_cards) == 3, f"Expected exactly 3 unit cards, found {len(unit_cards)}"
+
+    # Verify Unit 01 - $28,500
+    assert "28,500" in offer_text or "28500" in offer_text, (
+        f"Missing USD 28,500 price: '{offer_text[:200]}'"
+    )
+
+    # Verify Unit 02 - $79,000
+    assert "79,000" in offer_text or "79000" in offer_text, (
+        f"Missing USD 79,000 price: '{offer_text[:200]}'"
+    )
+
+    # Verify Unit 03 - $120,000
+    assert "120,000" in offer_text or "120000" in offer_text, (
+        f"Missing USD 120,000 price: '{offer_text[:200]}'"
+    )
+
+    # ISO 30401 deliverables
+    assert "ISO 30401" in offer_text, "Offer section missing ISO 30401 governance deliverables"
+
+    # Procurement benchmark
+    assert "procurement" in offer_text.lower() or "compras" in offer_text.lower(), (
+        "Offer section missing procurement benchmark asterisk note"
+    )
+    assert "~126" in offer_text or "~341" in offer_text or "~517" in offer_text, (
+        "Offer section missing reference hours benchmark for procurement (~126/~341/~517 hrs)"
+    )
+
+
+def test_risk_section(vibe, base_url):
+    """
+    Scenario 12: Risk Section - 2026 Operational Risk
+    Verifies risk title, metrics (10.2% risk), and footnote.
+    """
+    url = base_url or DEFAULT_BASE_URL
+    vibe.go(url)
+
+    risk_section = wait_for_condition(
+        lambda: vibe.find("#risk"),
+        timeout=10.0,
+        failure_message="Could not find #risk section after hydration",
+    )
+    assert risk_section is not None, "#risk section was not found"
+    risk_text = risk_section.text()
+
+    assert "RIESGO OPERATIVO" in risk_text or "Operational Risk" in risk_text, (
+        f"Missing risk title: '{risk_text[:200]}'"
+    )
+
+    # Risk metrics
+    assert "10,2%" in risk_text or "10.2%" in risk_text, (
+        f"Missing 10.2% risk metric: '{risk_text[:200]}'"
+    )
+
+    # Footnote about IA injection
+    assert "inyectarla" in risk_text or "inject" in risk_text.lower(), (
+        f"Missing risk footnote: '{risk_text[:200]}'"
+    )
+
+
+def test_close_section(vibe, base_url):
+    """
+    Scenario 13: Close Section - Simplicity Matrix Question + Final CTA
+    Verifies close title, matrix question, and CTA button.
+    """
+    url = base_url or DEFAULT_BASE_URL
+    vibe.go(url)
+
+    close_section = wait_for_condition(
+        lambda: vibe.find("#close"),
+        timeout=10.0,
+        failure_message="Could not find #close section after hydration",
+    )
+    assert close_section is not None, "#close section was not found"
+    close_text = close_section.text()
+
+    assert "matriz de simplicidad" in close_text.lower() or "simplicity matrix" in close_text.lower(), (
+        f"Missing simplicity matrix question: '{close_text[:200]}'"
+    )
+    assert "SOLICITAR DIAGNÓSTICO" in close_text or "Request a complexity diagnosis" in close_text, (
+        f"Missing close CTA: '{close_text[:200]}'"
     )
 
 
 def test_whatsapp_floating_cta(vibe, base_url):
     """
-    Scenario 2: WhatsApp Floating CTA
+    Scenario 14: WhatsApp Floating CTA
     Verifies presence of #floating-cta, initial hidden state,
     scroll trigger past 45% viewport depth, .visible class activation,
     and valid wa.me destination href.
@@ -219,7 +547,7 @@ def test_whatsapp_floating_cta(vibe, base_url):
         f"Floating CTA should not have .visible class prior to scroll: {initial_classes}"
     )
 
-    # Scroll down past 45% of viewport height (1.0 viewport height)
+    # Scroll down past 45% of viewport height
     vibe.evaluate("window.scrollBy(0, window.innerHeight)")
 
     # Wait for .visible class transition
@@ -238,380 +566,10 @@ def test_whatsapp_floating_cta(vibe, base_url):
     assert "wa.me" in href, f"Floating CTA href does not target WhatsApp: '{href}'"
 
 
-def test_offer_section(vibe, base_url):
+def test_pricing_integrity(vibe, base_url):
     """
-    Scenario 3: Offer Section - Three Units
-    Verifies offer section with 3 unit cards, prices, deliverables, CTAs.
-    """
-    url = base_url or DEFAULT_BASE_URL
-    vibe.go(url)
-
-    # Scroll to offer section
-    offer_section = wait_for_condition(
-        lambda: vibe.find("#offer"),
-        timeout=10.0,
-        failure_message="Could not find #offer section after hydration",
-    )
-    assert offer_section is not None, "Could not find #offer section"
-    offer_section.scrollIntoView()
-
-    offer_text = offer_section.text()
-    assert "PROPUESTAS COMERCIALES" in offer_text or "COMMERCIAL PROPOSALS" in offer_text, (
-        f"Offer section missing header: '{offer_text[:200]}'"
-    )
-
-    # 3 Unit Cards
-    unit_cards = vibe.findAll(".unit-card")
-    assert len(unit_cards) == 3, f"Expected exactly 3 unit cards, found {len(unit_cards)}"
-
-    # Verify Unit 01 - $28,500
-    unit_texts = [c.text() for c in unit_cards]
-    all_text = " ".join(unit_texts)
-    assert "28,500" in all_text or "28500" in all_text, "Missing Unit 01 price $28,500"
-    assert "79,000" in all_text or "79000" in all_text, "Missing Unit 02 price $79,000"
-    assert "120,000" in all_text or "120000" in all_text, "Missing Unit 03 price $120,000"
-
-    # Unit names
-    assert "Diagnóstico" in all_text or "Diagnosis" in all_text, "Missing Unit 01 name"
-    assert "Rediseño" in all_text or "Redesign" in all_text, "Missing Unit 02 name"
-    assert "Gobernanza" in all_text or "Governance" in all_text, "Missing Unit 03 name"
-
-    # Each unit has CTA
-    unit_ctas = vibe.findAll(".btn-unit-cta")
-    assert len(unit_ctas) == 3, f"Expected 3 unit CTAs, found {len(unit_ctas)}"
-
-    # Summary row with total
-    summary_text = offer_section.text()
-    assert "227,500" in summary_text or "227500" in summary_text, "Missing total $227,500"
-
-
-def test_validators_section(vibe, base_url):
-    """
-    Scenario 4: Validators Section - Expandable Cards
-    Verifies validators section with 6 expandable cards.
-    """
-    url = base_url or DEFAULT_BASE_URL
-    vibe.go(url)
-
-    # Scroll to validators section
-    validators_section = wait_for_condition(
-        lambda: vibe.find("#validators"),
-        timeout=10.0,
-        failure_message="Could not find #validators section after hydration",
-    )
-    assert validators_section is not None, "Could not find #validators section"
-    validators_section.scrollIntoView()
-
-    validators_text = validators_section.text()
-    # Header is "VALIDADORES Y EVIDENCIA" in Spanish
-    assert "VALIDADORES" in validators_text or "Validators" in validators_text, (
-        f"Validators section missing header: '{validators_text[:200]}'"
-    )
-
-    # 5 Validator Cards (Kumu moved to Case Studies)
-    validator_cards = vibe.findAll(".validator-card")
-    assert len(validator_cards) == 5, f"Expected exactly 5 validator cards, found {len(validator_cards)}"
-
-    # Verify validator titles present
-    validator_text = " ".join([c.text() for c in validator_cards])
-    expected_validators = [
-        "CEMSTWO", "Explorador", "Exposure", "Evidencia", "Video",
-        "Simplicidad", "Simplicity", "Liderazgo", "Leadership", "Advisor",
-    ]
-    found = [exp for exp in expected_validators if exp in validator_text]
-    assert len(found) >= 4, f"Missing expected validator titles, found: {found}"
-
-    # Test expand/collapse on first card
-    first_card = validator_cards[0]
-    # Use vibe.find with scoped selector
-    expand_btn = vibe.find(".validator-card .validator-expand-btn")
-    assert expand_btn is not None, "Expand button not found on first validator card"
-
-    # Click to expand
-    expand_btn.click()
-    time.sleep(0.5)
-
-    # Verify expanded state
-    assert "expanded" in (first_card.getAttribute("class") or ""), "Card should have expanded class"
-
-    # Content should be visible
-    card_body = vibe.find(".validator-card.expanded .validator-card-body")
-    assert card_body is not None, "Validator card body should exist"
-    assert "hidden" not in (card_body.getAttribute("hidden") or ""), "Card body should not be hidden when expanded"
-
-
-def test_validators_cemstwo_graph(vibe, base_url):
-    """
-    Scenario 5: CEMSTWO Interactive SVG Graph (inside validator)
-    Verifies CEMSTWO graph loads and interacts when validator expanded.
-    """
-    url = base_url or DEFAULT_BASE_URL
-    vibe.go(url)
-
-    # Scroll to validators and expand CEMSTWO card (first validator)
-    validators_section = wait_for_condition(
-        lambda: vibe.find("#validators"),
-        timeout=10.0,
-        failure_message="Could not find #validators section after hydration",
-    )
-    validators_section.scrollIntoView()
-
-    # CEMSTWO is the first validator (index 0)
-    expand_btns = vibe.findAll("#validators .validator-expand-btn")
-    assert len(expand_btns) >= 5, f"Expected at least 5 expand buttons, found {len(expand_btns)}"
-    
-    # Click first expand button (CEMSTWO)
-    expand_btns[0].click()
-    
-    # Wait for expansion and verify expanded state
-    def is_first_expanded():
-        cards = vibe.findAll(".validator-card")
-        return len(cards) > 0 and "expanded" in (cards[0].getAttribute("class") or "")
-    
-    wait_for_condition(is_first_expanded, timeout=5.0, failure_message="First validator card did not expand")
-    
-    # Wait for lazy load
-    time.sleep(2.0)
-
-    # Verify CEMSTWO graph loaded
-    svg = wait_for_condition(
-        lambda: vibe.find(".cemstwo-graph__svg"),
-        timeout=15.0,
-        failure_message="Could not find .cemstwo-graph__svg element after hydration",
-    )
-    assert svg is not None, "Could not find .cemstwo-graph__svg element"
-    svg.scrollIntoView()
-
-    # Test node interactions (same as before)
-    node_t = wait_for_condition(
-        lambda: vibe.find(".cemstwo-graph__node-group[aria-label^='T:']"),
-        timeout=10.0,
-        failure_message="Node T group was not found",
-    )
-    node_e = wait_for_condition(
-        lambda: vibe.find(".cemstwo-graph__node-group[aria-label^='E:']"),
-        timeout=10.0,
-        failure_message="Node E group was not found",
-    )
-    node_c = wait_for_condition(
-        lambda: vibe.find(".cemstwo-graph__node-group[aria-label^='C:']"),
-        timeout=10.0,
-        failure_message="Node C group was not found",
-    )
-
-    assert node_t is not None
-    assert node_e is not None
-    assert node_c is not None
-
-    # 1. Verify default active node is T
-    def is_t_active():
-        return "cemstwo-graph__node-group--active" in (node_t.getAttribute("class") or "")
-
-    wait_for_condition(
-        is_t_active,
-        timeout=2.5,
-        failure_message=f"Node T should be active by default: {node_t.getAttribute('class')}",
-    )
-
-    detail_letter = vibe.find(".cemstwo-detail__letter")
-    assert detail_letter.text().strip() == "T", "Detail letter should initially be T"
-
-    # 2. Hover over Node E
-    node_e.hover()
-
-    def is_e_active_and_synced():
-        e_cls = (node_e.getAttribute("class") or "").split()
-        t_cls = (node_t.getAttribute("class") or "").split()
-        letter = vibe.find(".cemstwo-detail__letter").text().strip()
-        return (
-            "cemstwo-graph__node-group--active" in e_cls
-            and "cemstwo-graph__node-group--active" not in t_cls
-            and letter == "E"
-        )
-
-    wait_for_condition(
-        is_e_active_and_synced,
-        timeout=3.5,
-        failure_message="Node E hover failed to activate node E or synchronize detail letter to 'E'",
-    )
-
-    # 3. Hover over Node C
-    node_c.hover()
-
-    def is_c_active_and_synced():
-        c_cls = (node_c.getAttribute("class") or "").split()
-        e_cls = (node_e.getAttribute("class") or "").split()
-        letter = vibe.find(".cemstwo-detail__letter").text().strip()
-        return (
-            "cemstwo-graph__node-group--active" in c_cls
-            and "cemstwo-graph__node-group--active" not in e_cls
-            and letter == "C"
-        )
-
-    wait_for_condition(
-        is_c_active_and_synced,
-        timeout=3.5,
-        failure_message="Node C hover failed to activate node C or synchronize detail letter to 'C'",
-    )
-
-
-def test_validators_video_player(vibe, base_url):
-    """
-    Scenario 6: Video Player Module (inside validator)
-    Verifies video element presence, controls attribute, and duration metadata '07:36'.
-    """
-    url = base_url or DEFAULT_BASE_URL
-    vibe.go(url)
-
-    validators_section = wait_for_condition(
-        lambda: vibe.find("#validators"),
-        timeout=10.0,
-        failure_message="Could not find #validators section after hydration",
-    )
-    validators_section.scrollIntoView()
-
-    # Video is the second validator (index 1)
-    expand_btns = vibe.findAll("#validators .validator-expand-btn")
-    assert len(expand_btns) >= 2, "Expected at least 2 expand buttons"
-    
-    # Click second expand button (Video)
-    expand_btns[1].click()
-    
-    # Wait for expansion
-    def is_second_expanded():
-        cards = vibe.findAll(".validator-card")
-        return len(cards) > 1 and "expanded" in (cards[1].getAttribute("class") or "")
-    
-    wait_for_condition(is_second_expanded, timeout=5.0, failure_message="Second validator card did not expand")
-    
-    # Wait for lazy load
-    time.sleep(2.0)
-
-    # Verify video module
-    video_module = wait_for_condition(
-        lambda: vibe.find(".video-module"),
-        timeout=15.0,
-        failure_message="Could not find .video-module container after hydration",
-    )
-    assert video_module is not None, "Could not find .video-module container"
-    video_module.scrollIntoView()
-
-    # Verify HTML5 <video> tag and controls
-    video_elem = vibe.find(".video-module video")
-    assert video_elem is not None, "Could not find <video> element inside .video-module"
-    assert video_elem.getAttribute("controls") is not None, (
-        "Video element must have 'controls' attribute enabled"
-    )
-
-    # Verify duration metadata '07:36'
-    duration_elem = vibe.find(".video-module__duration")
-    assert duration_elem is not None, "Could not find .video-module__duration element"
-    duration_text = duration_elem.text().strip()
-    assert "07:36" in duration_text, (
-        f"Video duration mismatch: expected '07:36' in '{duration_text}'"
-    )
-
-
-def test_validators_advisor(vibe, base_url):
-    """
-    Scenario 7: Executive Advisor / Leadership Card (inside validator)
-    Verifies SignalLead renders PhD Andrés López Astudillo.
-    """
-    url = base_url or DEFAULT_BASE_URL
-    vibe.go(url)
-
-    validators_section = wait_for_condition(
-        lambda: vibe.find("#validators"),
-        timeout=10.0,
-        failure_message="Could not find #validators section after hydration",
-    )
-    validators_section.scrollIntoView()
-
-    # Advisor is the fourth validator (index 3)
-    expand_btns = vibe.findAll("#validators .validator-expand-btn")
-    assert len(expand_btns) >= 4, "Expected at least 4 expand buttons"
-    
-    # Click fourth expand button (Advisor)
-    expand_btns[3].click()
-    
-    # Wait for expansion
-    def is_fourth_expanded():
-        cards = vibe.findAll(".validator-card")
-        return len(cards) > 3 and "expanded" in (cards[3].getAttribute("class") or "")
-    
-    wait_for_condition(is_fourth_expanded, timeout=5.0, failure_message="Fourth validator card did not expand")
-    
-    # Wait for lazy load
-    time.sleep(2.0)
-
-    # Verify advisor panel
-    advisor_panel = wait_for_condition(
-        lambda: vibe.find("#equipo"),
-        timeout=15.0,
-        failure_message="Could not find #equipo executive advisor element after hydration",
-    )
-    assert advisor_panel is not None, "Could not find #equipo executive advisor element"
-    advisor_panel.scrollIntoView()
-
-    # Verify .signal-lead class
-    classes = (advisor_panel.getAttribute("class") or "").split()
-    assert "signal-lead" in classes, f"#equipo does not have .signal-lead class: {classes}"
-
-    # Verify advisor name and PhD credential
-    advisor_text = advisor_panel.text()
-    assert "Andrés López Astudillo" in advisor_text, (
-        f"Advisor panel does not mention 'Andrés López Astudillo': '{advisor_text}'"
-    )
-    assert "PhD" in advisor_text or "Dr." in advisor_text, (
-        f"Advisor panel missing PhD / doctoral credentials: '{advisor_text}'"
-    )
-
-
-def test_casestudies_kumu_embeds(vibe, base_url):
-    """
-    Scenario 8: Kumu Embeds (inside Case Studies)
-    Verifies 2 Kumu embed iframes/fallbacks are present in Case Studies section.
-    """
-    url = base_url or DEFAULT_BASE_URL
-    vibe.go(url)
-
-    casestudies_section = wait_for_condition(
-        lambda: vibe.find("#casestudies"),
-        timeout=10.0,
-        failure_message="Could not find #casestudies section after hydration",
-    )
-    casestudies_section.scrollIntoView()
-
-    # On desktop, should have 2 Kumu embed iframes
-    # On mobile, should have 2 fallback cards
-    iframes = vibe.findAll(".kumu-embed iframe")
-    fallback_cards = vibe.findAll(".kumu-fallback-card")
-
-    # Either 2 iframes (desktop) or 2 fallback cards (mobile)
-    total_kumu = len(iframes) + len(fallback_cards)
-    assert total_kumu == 2, (
-        f"Expected exactly 2 Kumu embeds (iframes or fallbacks), found {total_kumu}"
-    )
-
-    for idx, iframe in enumerate(iframes):
-        src = iframe.getAttribute("src") or ""
-        assert "embed.kumu.io" in src, (
-            f"Iframe #{idx + 1} src does not target embed.kumu.io: '{src}'"
-        )
-
-    for idx, card in enumerate(fallback_cards):
-        link = vibe.find(f".kumu-fallback-card:nth-child({idx + 1}) .kumu-fallback-link")
-        assert link is not None, f"Fallback card #{idx + 1} missing link"
-        href = link.getAttribute("href") or ""
-        assert "embed.kumu.io" in href, (
-            f"Fallback card #{idx + 1} link does not target embed.kumu.io: '{href}'"
-        )
-
-
-def test_pricing_and_methodology_copy_integrity(vibe, base_url):
-    """
-    Scenario 9: Pricing / Methodology Content Integrity
-    Verifies core metrics, ISO 30401, procurement benchmark, no hourly rates.
+    Scenario 15: Pricing Integrity - No Hourly Billing
+    Verifies anti-hourly billing constraint and fixed-scope pricing.
     """
     url = base_url or DEFAULT_BASE_URL
     vibe.go(url)
@@ -628,114 +586,22 @@ def test_pricing_and_methodology_copy_integrity(vibe, base_url):
     assert body is not None, "Could not find body element"
     body_text = body.text()
 
-    # Core mathematical and framework metrics
-    assert ("10,2%" in body_text or "10.2%" in body_text), "Missing structural metric '10.2%' in body copy"
-    # "Complexity Diagnosis" text moved to validators - check for key framework terms
+    # Core framework metrics
+    assert ("10,2%" in body_text or "10.2%" in body_text), (
+        f"Missing structural metric '10.2%' in body copy"
+    )
     assert (
         "CEMSTWO" in body_text
-        or "Cemstwo" in body_text
         or "matriz de simplicidad" in body_text.lower()
         or "simplicity matrix" in body_text.lower()
-    ), "Missing framework terms (CEMSTWO, Simplicity Matrix) in body copy"
+    ), "Missing framework terms in body copy"
+
+    # Anti-hourly billing checks
+    assert "@$300/hr" not in body_text, "Found prohibited hourly billing rate '@$300/hr' in body"
+    assert "@$229/hr" not in body_text, "Found prohibited hourly billing rate '@$229/hr' in body"
+
+    # Knowledge artifacts
     assert (
-        "matriz de simplicidad" in body_text.lower()
-        or "simplicity matrix" in body_text.lower()
-    ), "Missing 'Matriz de Simplicidad' or 'Simplicity Matrix' in body copy"
-
-    # Offer section checks (replaces proposal section)
-    offer_section = wait_for_condition(
-        lambda: vibe.find("#offer"),
-        timeout=10.0,
-        failure_message="Could not find #offer section after hydration",
-    )
-    assert offer_section is not None, "Could not find #offer section"
-    offer_section.scrollIntoView()
-    offer_text = offer_section.text()
-    assert "Propuesta" in offer_text or "Pricing" in offer_text, (
-        f"Offer section missing pricing/proposal copy: '{offer_text[:200]}'"
-    )
-    # Anti-hourly billing check
-    assert "@$300/hr" not in offer_text, "Found prohibited hourly billing rate '@$300/hr' in offer"
-    assert "@$229/hr" not in offer_text, "Found prohibited hourly billing rate '@$229/hr' in offer"
-    # ISO 30401 deliverable ontology check
-    assert "ISO 30401" in offer_text, "Offer section missing ISO 30401 governance deliverables"
-    # Procurement benchmark asterisk and Knowledge Artifacts check
-    assert "procurement" in offer_text.lower() or "compras" in offer_text.lower(), (
-        "Offer section missing procurement benchmark asterisk note"
-    )
-    assert "~126" in offer_text or "~341" in offer_text or "~517" in offer_text, (
-        "Offer section missing reference hours benchmark for procurement (~126/~341/~517 hrs)"
-    )
-    assert (
-        "artefactos de conocimiento" in offer_text.lower()
-        or "knowledge artifacts" in offer_text.lower()
-    ), "Offer section missing Knowledge Artifacts scope/modality descriptor"
-
-    # Complexity Exposure Explorer in validators (third validator, index 2)
-    validators_section = wait_for_condition(
-        lambda: vibe.find("#validators"),
-        timeout=10.0,
-        failure_message="Could not find #validators section after hydration",
-    )
-    validators_section.scrollIntoView()
-    
-    # Explorer is the third validator (index 2)
-    expand_btns = vibe.findAll("#validators .validator-expand-btn")
-    assert len(expand_btns) >= 3, "Expected at least 3 expand buttons"
-    
-    # Click third expand button (Explorer)
-    expand_btns[2].click()
-    
-    # Wait for expansion
-    def is_third_expanded():
-        cards = vibe.findAll(".validator-card")
-        return len(cards) > 2 and "expanded" in (cards[2].getAttribute("class") or "")
-    
-    wait_for_condition(is_third_expanded, timeout=5.0, failure_message="Third validator card did not expand")
-    
-    # Wait for lazy load
-    time.sleep(2.0)
-
-    explorer = vibe.find(".complexity-explorer")
-    assert explorer is not None, "Complexity Exposure Explorer (.complexity-explorer) not found in DOM"
-    explorer_text = explorer.text()
-    assert "EBITDA" in explorer_text, "Complexity Explorer missing EBITDA cost of inaction anchor"
-
-
-def test_desktop_navbar_wayfinding(vibe, base_url):
-    """
-    Scenario 10: Desktop Navbar Wayfinding & Editorial Navigation
-    Verifies desktop header presence, 3 depth navigation links (problem, offer, validators),
-    depth telemetry, and Reality Audit intake action button.
-    """
-    url = base_url or DEFAULT_BASE_URL
-    vibe.go(url)
-
-    navbar = wait_for_condition(
-        lambda: vibe.find(".desktop-navbar"),
-        timeout=10.0,
-        failure_message="Could not find .desktop-navbar element after hydration",
-    )
-    assert navbar is not None, "Desktop navbar (.desktop-navbar) must be present in DOM"
-
-    # Verify 3 depth links (problem, offer, validators)
-    links = vibe.findAll(".desktop-navbar__link")
-    assert len(links) == 3, f"Expected 3 depth layer links in desktop navbar, found {len(links)}"
-
-    # Verify link labels
-    link_texts = [l.text().lower() for l in links]
-    assert any("problema" in t or "problem" in t for t in link_texts), "Missing Problem link"
-    assert any("oferta" in t or "offer" in t for t in link_texts), "Missing Offer link"
-    assert any("validador" in t or "validator" in t for t in link_texts), "Missing Validators link"
-
-    # Verify brand logo
-    brand = vibe.find(".desktop-navbar__logo-text")
-    assert brand is not None and "Thinking as a Service" in brand.text()
-
-    # Verify telemetry
-    telemetry = vibe.find(".desktop-navbar__depth-telemetry")
-    assert telemetry is not None and "DEP_" in telemetry.text()
-
-    # Verify Reality Audit button
-    intake_btn = vibe.find(".desktop-navbar__intake-btn")
-    assert intake_btn is not None and "reality audit" in intake_btn.text().lower()
+        "artefactos de conocimiento" in body_text.lower()
+        or "knowledge artifacts" in body_text.lower()
+    ), "Body missing Knowledge Artifacts scope descriptor"

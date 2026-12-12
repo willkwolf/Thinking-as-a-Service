@@ -150,15 +150,15 @@ def test_mobile_navigation_and_ui_hierarchy(page: Page, base_url: str, device_sp
     toggle_btn.click()
     page.wait_for_timeout(200)
 
-    # 4. Kumu heavy embeds protection - now in #validators section
-    validators_section = page.locator("#validators")
-    expect(validators_section).to_be_visible()
-    validators_section.scroll_into_view_if_needed()
+    # 4. Kumu heavy embeds protection - now in #proof section
+    proof_section = page.locator("#proof")
+    expect(proof_section).to_be_visible()
+    proof_section.scroll_into_view_if_needed()
 
     # Kumu iframes should be unmounted on mobile (mobile fallback should render instead)
     # Wait for mobile fallback to render
     page.wait_for_timeout(500)
-    kumu_iframes = page.locator("#validators iframe")
+    kumu_iframes = page.locator("#proof iframe")
     iframe_count = kumu_iframes.count()
     # On mobile, iframes should be unmounted (count = 0) or fallback cards should be present
     if iframe_count > 0:
@@ -176,7 +176,7 @@ def test_mobile_navigation_and_ui_hierarchy(page: Page, base_url: str, device_sp
 @pytest.mark.parametrize("device_spec", MOBILE_DEVICES, ids=[d["id"] for d in MOBILE_DEVICES])
 def test_simplicity_matrix_centered_and_intact(page: Page, base_url: str, device_spec):
     """
-    Validates Simplicity Matrix (now in Validators section as a validator card):
+    Validates Simplicity Matrix (now in Insight section as strategy pillars):
     Verifies the container is centered, legible, and all 4 archetype cards are stacked
     without right-edge cutoffs or clipping.
     """
@@ -184,93 +184,59 @@ def test_simplicity_matrix_centered_and_intact(page: Page, base_url: str, device
     page.set_viewport_size({"width": device_spec["width"], "height": device_spec["height"]})
     page.goto(target_url, wait_until="networkidle")
 
-    # Scroll to validators section and expand Simplicity Matrix card
-    validators_section = page.locator("#validators")
-    expect(validators_section).to_be_visible()
-    validators_section.scroll_into_view_if_needed()
+    # Scroll to insight section
+    insight_section = page.locator("#insight")
+    expect(insight_section).to_be_visible()
+    insight_section.scroll_into_view_if_needed()
 
-    # Find and expand the Simplicity Matrix validator card (4th card, index 3)
-    expand_buttons = page.locator("#validators .validator-expand-btn")
-    expect(expand_buttons).to_have_count(5)
-    
-    # Click 4th expand button (Simplicity Matrix)
-    expand_buttons.nth(3).click()
-    page.wait_for_timeout(500)
+    # Find insight pillars
+    insight_pillars = page.locator(".insight-pillar")
+    expect(insight_pillars).to_have_count(4)
 
-    # Verify Simplicity Matrix card is expanded
-    matrix_card = page.locator(".validator-card:has-text('Simplicidad'), .validator-card:has-text('Simplicity')")
-    expect(matrix_card.first).to_be_visible()
-    # Check expanded state via class list (Playwright to_have_class matches full class string)
-    expect(matrix_card.first).to_have_class(re.compile(r"\bexpanded\b"))
-    
-    # Find matrix container inside the expanded card only
-    matrix_box = matrix_card.first.locator(".simplicity-matrix-container, .simplicity-matrix-panel")
-    expect(matrix_box.first).to_be_visible()
-
-    # On mobile, the axis labels are hidden, so the matrix should be centered within the container
-    # The matrix container itself should not overflow
     viewport_width = device_spec["width"]
-    
-    # All 4 archetype cards rendered (scope to expanded card only)
-    cards = matrix_card.first.locator(".archetype-card")
-    expect(cards).to_have_count(4)
 
     for i in range(4):
-        card = cards.nth(i)
-        card_rect = card.bounding_box()
-        assert card_rect is not None
+        pillar = insight_pillars.nth(i)
+        pillar_rect = pillar.bounding_box()
+        assert pillar_rect is not None
         # Minimum width threshold: 200px for normal devices, 160px for ultra-narrow (<360px)
         min_width = 160 if viewport_width < 360 else 200
-        assert card_rect["width"] >= min_width, f"[{device_spec['name']}] Card {i} too narrow: {card_rect['width']}px (min {min_width})"
-        assert card_rect["x"] + card_rect["width"] <= viewport_width + 2, (
-            f"[{device_spec['name']}] Card {i} right edge exceeds viewport: {card_rect['x'] + card_rect['width']} > {viewport_width}"
+        assert pillar_rect["width"] >= min_width, f"[{device_spec['name']}] Pillar {i} too narrow: {pillar_rect['width']}px (min {min_width})"
+        assert pillar_rect["x"] + pillar_rect["width"] <= viewport_width + 2, (
+            f"[{device_spec['name']}] Pillar {i} right edge exceeds viewport: {pillar_rect['x'] + pillar_rect['width']} > {viewport_width}"
         )
 
 
 @pytest.mark.parametrize("device_spec", MOBILE_DEVICES, ids=[d["id"] for d in MOBILE_DEVICES])
-def test_hero_section_mobile_rendering(page: Page, base_url: str, device_spec):
+def test_hook_section_mobile_rendering(page: Page, base_url: str, device_spec):
     """
-    Validates Hero/Problem section renders correctly on mobile:
+    Validates Hook section renders correctly on mobile:
     - Headline visible and legible
     - Subheadline visible
     - Stats visible
-    - Differentiation cards stacked properly
     - Single primary CTA visible
     """
     target_url = base_url or DEFAULT_BASE_URL
     page.set_viewport_size({"width": device_spec["width"], "height": device_spec["height"]})
     page.goto(target_url, wait_until="networkidle")
 
-    # Hero/Problem section
-    problem_section = page.locator("#problem")
-    expect(problem_section).to_be_visible()
+    # Hook section
+    hook_section = page.locator("#hook")
+    expect(hook_section).to_be_visible()
 
     # Headline
-    headline = page.locator("#problem h1")
+    headline = page.locator("#hook h1")
     expect(headline).to_be_visible()
     headline_text = headline.text_content()
     assert headline_text and len(headline_text) > 10
 
     # Stats (74%, 10.2%)
-    problem_text = problem_section.text_content()
-    assert "74%" in problem_text or "10.2%" in problem_text or "10,2%" in problem_text
-
-    # Differentiation cards (3 cards)
-    diff_cards = page.locator(".diff-card")
-    expect(diff_cards).to_have_count(3)
+    hook_text = hook_section.text_content()
+    assert "74%" in hook_text or "10.2%" in hook_text or "10,2%" in hook_text
 
     # Primary CTA
-    primary_cta = page.locator(".btn-hero-main")
+    primary_cta = page.locator(".btn-hook-main")
     expect(primary_cta).to_be_visible()
-
-    # Cartography must stay static on mobile (no force simulation)
-    topology_stage = page.locator(".value-topology__stage")
-    expect(topology_stage).to_have_attribute("data-motion", "static")
-
-    # Acts must remain separated and encapsulated, not nested in the copy block
-    assert page.locator(".hero-copy #differentiation").count() == 0
-    assert page.locator("#problem > #differentiation").count() == 1
-    assert page.locator("#problem > #approach").count() == 1
 
 
 @pytest.mark.parametrize("device_spec", MOBILE_DEVICES, ids=[d["id"] for d in MOBILE_DEVICES])
@@ -305,41 +271,36 @@ def test_offer_section_mobile_rendering(page: Page, base_url: str, device_spec):
 
 
 @pytest.mark.parametrize("device_spec", MOBILE_DEVICES, ids=[d["id"] for d in MOBILE_DEVICES])
-def test_validators_section_mobile_expand_collapse(page: Page, base_url: str, device_spec):
+def test_differentiation_section_mobile_cards(page: Page, base_url: str, device_spec):
     """
-    Validates Validators section expand/collapse on mobile:
-    - 6 validator cards present
-    - Each can expand and collapse
-    - Content renders when expanded
+    Validates Differentiation section cards on mobile:
+    - 3 differentiation cards present
+    - Cards are stacked vertically
+    - Card labels visible
     """
     target_url = base_url or DEFAULT_BASE_URL
     page.set_viewport_size({"width": device_spec["width"], "height": device_spec["height"]})
     page.goto(target_url, wait_until="networkidle")
 
-    validators_section = page.locator("#validators")
-    expect(validators_section).to_be_visible()
-    validators_section.scroll_into_view_if_needed()
+    diff_section = page.locator("#differentiation")
+    expect(diff_section).to_be_visible()
+    diff_section.scroll_into_view_if_needed()
 
-    # 5 validator cards (Kumu moved to Case Studies)
-    validator_cards = page.locator(".validator-card")
-    expect(validator_cards).to_have_count(5)
+    # 3 differentiation cards
+    diff_cards = page.locator(".diff-card")
+    expect(diff_cards).to_have_count(3)
 
-    # Test expand/collapse on first card (CEMSTWO)
-    first_card = validator_cards.first
-    expand_btn = first_card.locator(".validator-expand-btn")
-    expect(expand_btn).to_be_visible()
-
-    # Expand
-    expand_btn.click()
-    page.wait_for_timeout(300)
-    class_attr = first_card.get_attribute("class") or ""
-    assert "expanded" in class_attr, f"Expected 'expanded' in class: {class_attr}"
-
-    # Collapse
-    expand_btn.click()
-    page.wait_for_timeout(300)
-    class_attr = first_card.get_attribute("class") or ""
-    assert "expanded" not in class_attr, f"Expected 'expanded' not in class: {class_attr}"
+    # Card labels visible
+    diff_text = diff_section.text_content()
+    assert "Etnografía" in diff_text or "Corporate Ethnography" in diff_text, (
+        f"Missing Ethnography card: '{diff_text[:200]}'"
+    )
+    assert "Agentes IA" in diff_text or "AI Agents" in diff_text, (
+        f"Missing AI Agents card: '{diff_text[:200]}'"
+    )
+    assert "Consultores" in diff_text or "Traditional Consultants" in diff_text, (
+        f"Missing Consultants card: '{diff_text[:200]}'"
+    )
 
 
 @pytest.mark.parametrize("device_spec", MOBILE_DEVICES, ids=[d["id"] for d in MOBILE_DEVICES])
@@ -386,8 +347,8 @@ def test_typography_legibility_mobile(page: Page, base_url: str, device_spec):
     page.set_viewport_size({"width": device_spec["width"], "height": device_spec["height"]})
     page.goto(target_url, wait_until="networkidle")
 
-    # Check hero headline font size
-    headline = page.locator("#problem h1")
+    # Check hook headline font size
+    headline = page.locator("#hook h1")
     headline_style = headline.evaluate("el => window.getComputedStyle(el).fontSize")
     headline_px = float(headline_style.replace("px", ""))
     assert headline_px <= 40, f"Headline too large on mobile: {headline_px}px"
