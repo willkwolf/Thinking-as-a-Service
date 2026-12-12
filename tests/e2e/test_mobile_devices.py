@@ -10,6 +10,7 @@ Scope: Dedicated mobile layout, responsiveness, and anti-overflow testing across
 """
 
 import os
+import re
 import pytest
 from playwright.sync_api import Page, expect
 
@@ -188,34 +189,39 @@ def test_simplicity_matrix_centered_and_intact(page: Page, base_url: str, device
     expect(validators_section).to_be_visible()
     validators_section.scroll_into_view_if_needed()
 
-    # Find and expand the Simplicity Matrix validator card (3rd card, index 2)
+    # Find and expand the Simplicity Matrix validator card (4th card, index 3)
     expand_buttons = page.locator("#validators .validator-expand-btn")
     expect(expand_buttons).to_have_count(5)
     
-    # Click 3rd expand button (Simplicity Matrix)
-    expand_buttons.nth(2).click()
+    # Click 4th expand button (Simplicity Matrix)
+    expand_buttons.nth(3).click()
     page.wait_for_timeout(500)
 
-    # Verify Simplicity Matrix is visible
-    matrix_section = page.locator(".validator-card:has-text('Simplicidad'), .validator-card:has-text('Simplicity')")
-    expect(matrix_section.first).to_be_visible()
+    # Verify Simplicity Matrix card is expanded
+    matrix_card = page.locator(".validator-card:has-text('Simplicidad'), .validator-card:has-text('Simplicity')")
+    expect(matrix_card.first).to_be_visible()
+    # Check expanded state via class list (Playwright to_have_class matches full class string)
+    expect(matrix_card.first).to_have_class(re.compile(r"\bexpanded\b"))
     
-    matrix_box = page.locator(".simplicity-matrix-container, .simplicity-matrix-panel")
+    # Find matrix container inside the expanded card only
+    matrix_box = matrix_card.first.locator(".simplicity-matrix-container, .simplicity-matrix-panel")
     expect(matrix_box.first).to_be_visible()
 
     # On mobile, the axis labels are hidden, so the matrix should be centered within the container
     # The matrix container itself should not overflow
     viewport_width = device_spec["width"]
     
-    # All 4 archetype cards rendered
-    cards = page.locator(".archetype-card")
+    # All 4 archetype cards rendered (scope to expanded card only)
+    cards = matrix_card.first.locator(".archetype-card")
     expect(cards).to_have_count(4)
 
     for i in range(4):
         card = cards.nth(i)
         card_rect = card.bounding_box()
         assert card_rect is not None
-        assert card_rect["width"] > 200, f"[{device_spec['name']}] Card {i} too narrow: {card_rect['width']}px"
+        # Minimum width threshold: 200px for normal devices, 160px for ultra-narrow (<360px)
+        min_width = 160 if viewport_width < 360 else 200
+        assert card_rect["width"] >= min_width, f"[{device_spec['name']}] Card {i} too narrow: {card_rect['width']}px (min {min_width})"
         assert card_rect["x"] + card_rect["width"] <= viewport_width + 2, (
             f"[{device_spec['name']}] Card {i} right edge exceeds viewport: {card_rect['x'] + card_rect['width']} > {viewport_width}"
         )

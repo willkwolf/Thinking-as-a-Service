@@ -1,6 +1,7 @@
+import { useState } from 'react';
 import { useI18n } from '../../hooks/useI18n';
 import { Reveal } from '../ui/Reveal';
-import { ValidatorComponents } from '../validators/ValidatorComponents';
+import { ValidatorHeader, ValidatorDetailPanel } from '../validators/ValidatorItem';
 
 interface ValidatorsSectionProps {
   defaultExpanded?: boolean;
@@ -12,6 +13,14 @@ export function ValidatorsSection({ defaultExpanded = false }: ValidatorsSection
 
   // Filter out 'cases' validator (moved to Case Studies)
   const validators = farming?.validators?.filter((v: any) => v.id !== 'cases') || [];
+
+  const [expandedValidatorId, setExpandedValidatorId] = useState<string | null>(
+    defaultExpanded ? validators[0]?.id || null : null
+  );
+
+  const toggleValidator = (id: string) => {
+    setExpandedValidatorId(prev => prev === id ? null : id);
+  };
 
   return (
     <section id="validators" className="layer layer--validators" aria-labelledby="validators-title">
@@ -33,21 +42,30 @@ export function ValidatorsSection({ defaultExpanded = false }: ValidatorsSection
             </p>
           </header>
 
+          {/* Headers Grid - always visible */}
           <div className="validators-grid" role="list" aria-label={locale === 'es' ? 'Validadores disponibles' : 'Available validators'}>
             {validators.map((validator: any, index: number) => (
               <Reveal key={validator.id} delay={index * 0.06} role="listitem">
-                <div className="validator-item validator-group">
-                  <div className="validator-group__wrapper">
-                    <ValidatorComponents
-                      validator={validator}
-                      locale={locale}
-                      defaultExpanded={defaultExpanded}
-                    />
-                  </div>
-                </div>
+                <ValidatorHeader
+                  validator={validator}
+                  locale={locale}
+                  isExpanded={expandedValidatorId === validator.id}
+                  onToggle={() => toggleValidator(validator.id)}
+                />
               </Reveal>
             ))}
           </div>
+
+          {/* Detail Panel - Full width, appears below grid */}
+          {validators.map((validator: any) => (
+            <ValidatorDetailPanel
+              key={`panel-${validator.id}`}
+              validator={validator}
+              locale={locale}
+              content={content}
+              isVisible={expandedValidatorId === validator.id}
+            />
+          ))}
         </Reveal>
       </div>
     </section>

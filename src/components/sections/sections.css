@@ -766,6 +766,116 @@
 }
 
 /* ==========================================================================
+   VALIDATOR DETAIL PANEL — Full-width breakout panel
+   ========================================================================== */
+
+.validator-detail-panel {
+  overflow: hidden;
+  margin-top: 1.5rem;
+  padding: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  animation: validatorPanelSlide 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes validatorPanelSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.validator-detail-panel__inner {
+  padding: 2rem;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Desktop: panel spans full width (inherits from .full-bleed parent) */
+@media (min-width: 900px) {
+  .validator-detail-panel {
+    margin-left: calc(-1 * max(2rem, env(safe-area-inset-left)));
+    margin-right: calc(-1 * max(2rem, env(safe-area-inset-right)));
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+  
+  .validator-detail-panel__inner {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* Tablet: 2-col grid, panel still full width */
+@media (min-width: 768px) and (max-width: 899px) {
+  .validators-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  
+  .validator-detail-panel {
+    margin-left: calc(-1 * max(1.5rem, env(safe-area-inset-left)));
+    margin-right: calc(-1 * max(1.5rem, env(safe-area-inset-right)));
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+}
+
+/* Mobile: hide panel, use inline accordion instead */
+@media (max-width: 767px) {
+  .validator-detail-panel {
+    display: none !important;
+  }
+  
+  /* Inline accordion for mobile */
+  .validator-card.expanded .validator-card-body {
+    display: block;
+    max-height: 5000px;
+    opacity: 1;
+    padding: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  
+  .validator-card:not(.expanded) .validator-card-body {
+    display: none;
+    max-height: 0;
+    opacity: 0;
+    padding: 0;
+  }
+}
+
+/* Ensure child components in detail panel use full width */
+.validator-detail-panel .cemstwo-section,
+.validator-detail-panel .complexity-explorer,
+.validator-detail-panel .video-module,
+.validator-detail-panel .simplicity-matrix-container,
+.validator-detail-panel .signal-lead,
+.validator-detail-panel .kumu-embeds-wrapper {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin-top: 0;
+}
+
+.validator-detail-panel .complexity-explorer__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 767px) {
+  .validator-detail-panel .complexity-explorer__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
    METHODOLOGY SECTION
    ========================================================================== */
 

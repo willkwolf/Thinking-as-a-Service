@@ -70,6 +70,9 @@ def _expand_cemstwo_validator(page: Page):
     cards = page.locator(".validator-card")
     expect(cards.first).to_have_class(re.compile(r"\bexpanded\b"))
 
+    # Return the detail panel locator for CEMSTWO (contains the visible SVG when expanded)
+    return page.locator("#validator-cemstwo-panel")
+
 
 # -----------------------------------------------------------------------------
 # Justification 1: Cross-Origin Iframe Inspection
@@ -114,21 +117,21 @@ def test_fallback_cemstwo_svg_exact_bounding_box_hover(page: Page, base_url: str
     page.goto(target_url)
 
     # Expand CEMSTWO validator first (it is collapsed by default)
-    _expand_cemstwo_validator(page)
+    detail_panel = _expand_cemstwo_validator(page)
 
-    svg = page.locator(".cemstwo-graph__svg")
+    svg = detail_panel.locator(".cemstwo-graph__svg")
     expect(svg).to_be_visible()
     svg.scroll_into_view_if_needed()
     page.wait_for_timeout(500)
 
-    # Query nodes via semantic aria-label
-    node_t = page.locator(".cemstwo-graph__node-group[aria-label^='T:']")
-    node_e = page.locator(".cemstwo-graph__node-group[aria-label^='E:']")
-    node_c = page.locator(".cemstwo-graph__node-group[aria-label^='C:']")
+    # Query nodes via semantic aria-label (scoped to detail panel)
+    node_t = detail_panel.locator(".cemstwo-graph__node-group[aria-label^='T:']")
+    node_e = detail_panel.locator(".cemstwo-graph__node-group[aria-label^='E:']")
+    node_c = detail_panel.locator(".cemstwo-graph__node-group[aria-label^='C:']")
 
     # Initial state: Node T must be active
     expect(node_t).to_have_class(re.compile(r"\bcemstwo-graph__node-group--active\b"))
-    expect(page.locator(".cemstwo-detail__letter")).to_have_text("T")
+    expect(detail_panel.locator(".cemstwo-detail__letter")).to_have_text("T")
 
     # Precise CDP bounding-box hover on Node E
     box_e = node_e.bounding_box()
@@ -138,7 +141,7 @@ def test_fallback_cemstwo_svg_exact_bounding_box_hover(page: Page, base_url: str
 
     expect(node_e).to_have_class(re.compile(r"\bcemstwo-graph__node-group--active\b"))
     expect(node_t).not_to_have_class(re.compile(r"\bcemstwo-graph__node-group--active\b"))
-    expect(page.locator(".cemstwo-detail__letter")).to_have_text("E")
+    expect(detail_panel.locator(".cemstwo-detail__letter")).to_have_text("E")
 
     # Precise CDP bounding-box hover on Node C
     box_c = node_c.bounding_box()
@@ -148,7 +151,7 @@ def test_fallback_cemstwo_svg_exact_bounding_box_hover(page: Page, base_url: str
 
     expect(node_c).to_have_class(re.compile(r"\bcemstwo-graph__node-group--active\b"))
     expect(node_e).not_to_have_class(re.compile(r"\bcemstwo-graph__node-group--active\b"))
-    expect(page.locator(".cemstwo-detail__letter")).to_have_text("C")
+    expect(detail_panel.locator(".cemstwo-detail__letter")).to_have_text("C")
 
 
 # -----------------------------------------------------------------------------
@@ -219,10 +222,10 @@ def test_fallback_visual_viewport_and_screenshot_capture(page: Page, base_url: s
     page.goto(target_url)
 
     # Expand CEMSTWO validator to access SVG
-    _expand_cemstwo_validator(page)
+    detail_panel = _expand_cemstwo_validator(page)
 
-    # 1. Capture CEMSTWO SVG graph buffer
-    svg = page.locator(".cemstwo-graph__svg")
+    # 1. Capture CEMSTWO SVG graph buffer (from detail panel)
+    svg = detail_panel.locator(".cemstwo-graph__svg")
     svg.scroll_into_view_if_needed()
     page.wait_for_timeout(500)
     svg_png = svg.screenshot()
