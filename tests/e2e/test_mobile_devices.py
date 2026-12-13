@@ -273,10 +273,10 @@ def test_offer_section_mobile_rendering(page: Page, base_url: str, device_spec):
 @pytest.mark.parametrize("device_spec", MOBILE_DEVICES, ids=[d["id"] for d in MOBILE_DEVICES])
 def test_differentiation_section_mobile_cards(page: Page, base_url: str, device_spec):
     """
-    Validates Differentiation section cards on mobile:
-    - 3 differentiation cards present
+    Validates Differentiation section comparison cards on mobile:
+    - 3 comparison cards present
     - Cards are stacked vertically
-    - Card labels visible
+    - Card labels visible (Good For / Limitation / Delta)
     """
     target_url = base_url or DEFAULT_BASE_URL
     page.set_viewport_size({"width": device_spec["width"], "height": device_spec["height"]})
@@ -286,8 +286,8 @@ def test_differentiation_section_mobile_cards(page: Page, base_url: str, device_
     expect(diff_section).to_be_visible()
     diff_section.scroll_into_view_if_needed()
 
-    # 3 differentiation cards
-    diff_cards = page.locator(".diff-card")
+    # 3 comparison cards
+    diff_cards = page.locator(".diff-comparison-card")
     expect(diff_cards).to_have_count(3)
 
     # Card labels visible
@@ -300,6 +300,17 @@ def test_differentiation_section_mobile_cards(page: Page, base_url: str, device_
     )
     assert "Consultores" in diff_text or "Traditional Consultants" in diff_text, (
         f"Missing Consultants card: '{diff_text[:200]}'"
+    )
+
+    # Verify new structure: Good For / Limitation / Delta
+    assert "PARA QUÉ SIRVE" in diff_text or "GOOD FOR" in diff_text, (
+        f"Missing 'Good For' column: '{diff_text[:200]}'"
+    )
+    assert "LÍMITE" in diff_text or "LIMITATION" in diff_text, (
+        f"Missing 'Limitation' column: '{diff_text[:200]}'"
+    )
+    assert "NUESTRO DELTA" in diff_text or "OUR DELTA" in diff_text, (
+        f"Missing 'Our Delta' column: '{diff_text[:200]}'"
     )
 
 

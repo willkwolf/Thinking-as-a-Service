@@ -253,8 +253,8 @@ def test_insight_section(vibe, base_url):
 
 def test_differentiation_section(vibe, base_url):
     """
-    Scenario 6: Differentiation Section - Why Traditional Approaches Fail
-    Verifies differentiation title and 3 contrast cards.
+    Scenario 6: Differentiation Section - Constructive Comparison
+    Verifies differentiation title and 3 comparison cards with goodFor/limitation/delta.
     """
     url = base_url or DEFAULT_BASE_URL
     vibe.go(url)
@@ -267,15 +267,17 @@ def test_differentiation_section(vibe, base_url):
     assert diff_section is not None, "#differentiation section was not found"
     diff_text = diff_section.text()
 
-    assert "fallan" in diff_text or "fail" in diff_text.lower(), (
+    # Title check (new constructive framing)
+    assert "CONSTRUCTIVA" in diff_text.upper() or "CONSTRUCTIVE" in diff_text.upper(), (
         f"Missing differentiation title: '{diff_text[:200]}'"
     )
 
-    # 3 differentiation cards
-    diff_cards = vibe.findAll(".diff-card")
-    assert len(diff_cards) == 3, f"Expected 3 differentiation cards, found {len(diff_cards)}"
+    # 3 comparison cards
+    diff_cards = vibe.findAll(".diff-comparison-card")
+    assert len(diff_cards) == 3, f"Expected 3 comparison cards, found {len(diff_cards)}"
 
-    # Card labels
+    # Verify card labels present
+    diff_text = " ".join([c.text() for c in diff_cards])
     assert "Etnografía" in diff_text or "Corporate Ethnography" in diff_text, (
         f"Missing Ethnography card: '{diff_text[:200]}'"
     )
@@ -284,6 +286,17 @@ def test_differentiation_section(vibe, base_url):
     )
     assert "Consultores" in diff_text or "Traditional Consultants" in diff_text, (
         f"Missing Consultants card: '{diff_text[:200]}'"
+    )
+
+    # Verify new structure: Good For / Limitation / Delta
+    assert "PARA QUÉ SIRVE" in diff_text or "GOOD FOR" in diff_text, (
+        f"Missing 'Good For' column: '{diff_text[:200]}'"
+    )
+    assert "LÍMITE" in diff_text or "LIMITATION" in diff_text, (
+        f"Missing 'Limitation' column: '{diff_text[:200]}'"
+    )
+    assert "NUESTRO DELTA" in diff_text or "OUR DELTA" in diff_text, (
+        f"Missing 'Our Delta' column: '{diff_text[:200]}'"
     )
 
 
