@@ -2,8 +2,9 @@ import { useI18n } from '../../hooks/useI18n';
 import { Reveal } from '../ui/Reveal';
 
 export function AuthoritySection() {
-  const { content } = useI18n();
+  const { content, locale } = useI18n();
   const { signalLead } = content;
+  const isEs = locale === 'es';
 
   return (
     <section
@@ -46,6 +47,16 @@ export function AuthoritySection() {
                 <span className="authority-profile__role">{signalLead.role}</span>
                 <h3>{signalLead.name}</h3>
                 <p className="authority-profile__quote">{signalLead.quote}</p>
+              </div>
+              <div className="authority-profile__credentials">
+                <span className="authority-credential">
+                  <strong>{isEs ? 'PhD' : 'PhD'}</strong>
+                  <span>{isEs ? 'Estrategia y Organizaciones' : 'Strategy & Organizations'}</span>
+                </span>
+                <span className="authority-credential">
+                  <strong>{isEs ? 'Auditor de Realidad' : 'Reality Auditor'}</strong>
+                  <span>{isEs ? 'Reduce ambigüedad donde otros solo ven caos' : 'Reduces ambiguity where others only see chaos'}</span>
+                </span>
               </div>
             </div>
           </Reveal>

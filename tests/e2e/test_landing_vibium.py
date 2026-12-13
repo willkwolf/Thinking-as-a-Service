@@ -166,7 +166,7 @@ def test_evidence_section(vibe, base_url):
     assert evidence_section is not None, "#evidence section was not found"
     evidence_text = evidence_section.text()
 
-    assert "EVIDENCIA" in evidence_text or "Evidence" in evidence_text.upper(), (
+    assert "evidencia" in evidence_text.lower() or "evidence" in evidence_text.lower(), (
         f"Evidence section missing title: '{evidence_text[:200]}'"
     )
 
@@ -228,7 +228,7 @@ def test_insight_section(vibe, base_url):
     assert insight_section is not None, "#insight section was not found"
     insight_text = insight_section.text()
 
-    assert "PUNTO DE INFLEXIÓN" in insight_text or "tipping point" in insight_text.lower(), (
+    assert "punto de inflexión" in insight_text.lower() or "tipping point" in insight_text.lower(), (
         f"Missing tipping point title: '{insight_text[:200]}'"
     )
 
@@ -498,7 +498,7 @@ def test_risk_section(vibe, base_url):
     assert risk_section is not None, "#risk section was not found"
     risk_text = risk_section.text()
 
-    assert "RIESGO OPERATIVO" in risk_text or "Operational Risk" in risk_text, (
+    assert "riesgo operativo" in risk_text.lower() or "operational risk" in risk_text.lower(), (
         f"Missing risk title: '{risk_text[:200]}'"
     )
 
@@ -532,7 +532,7 @@ def test_close_section(vibe, base_url):
     assert "matriz de simplicidad" in close_text.lower() or "simplicity matrix" in close_text.lower(), (
         f"Missing simplicity matrix question: '{close_text[:200]}'"
     )
-    assert "SOLICITAR DIAGNÓSTICO" in close_text or "Request a complexity diagnosis" in close_text, (
+    assert "solicitar diagnóstico" in close_text.lower() or "request a complexity diagnosis" in close_text.lower(), (
         f"Missing close CTA: '{close_text[:200]}'"
     )
 
